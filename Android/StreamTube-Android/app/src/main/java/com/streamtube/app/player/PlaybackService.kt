@@ -1,11 +1,13 @@
 package com.streamtube.app.player
 
 import android.app.PendingIntent
+import android.content.Context
 import android.content.Intent
 import androidx.media3.common.ForwardingPlayer
 import androidx.media3.common.Player
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
+import com.streamtube.app.LocaleHelper
 import com.streamtube.app.MainActivity
 import com.streamtube.app.StreamTubeApp
 
@@ -14,6 +16,9 @@ import com.streamtube.app.StreamTubeApp
  * Bluetooth buttons and Android Auto-style controllers, and background playback.
  */
 class PlaybackService : MediaSessionService() {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.wrap(newBase))
+    }
     private var session: MediaSession? = null
 
     override fun onCreate() {
