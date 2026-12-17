@@ -39,6 +39,9 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity(), ActivityHooks {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.wrap(newBase))
+    }
     private val container get() = (application as StreamTubeApp).container
     private val links = MutableSharedFlow<String>(replay = 1, extraBufferCapacity = 4)
     private val openPlayer = MutableSharedFlow<Unit>(extraBufferCapacity = 2)
@@ -199,9 +202,9 @@ class MainActivity : ComponentActivity(), ActivityHooks {
             .setAspectRatio(Rational((ratio * 1000).toInt(), 1000))
             .setActions(
                 listOf(
-                    remoteAction(android.R.drawable.ic_media_rew, "Back 10 seconds", 1),
-                    if (playing) remoteAction(android.R.drawable.ic_media_pause, "Pause", 2) else remoteAction(android.R.drawable.ic_media_play, "Play", 2),
-                    remoteAction(android.R.drawable.ic_media_ff, "Forward 10 seconds", 3),
+                    remoteAction(android.R.drawable.ic_media_rew, getString(R.string.pip_back_10_seconds), 1),
+                    if (playing) remoteAction(android.R.drawable.ic_media_pause, getString(R.string.pip_pause), 2) else remoteAction(android.R.drawable.ic_media_play, getString(R.string.pip_play), 2),
+                    remoteAction(android.R.drawable.ic_media_ff, getString(R.string.pip_forward_10_seconds), 3),
                 )
             )
         pipSourceRect?.takeIf { !it.isEmpty }?.let { b.setSourceRectHint(it) }

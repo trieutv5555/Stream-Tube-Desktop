@@ -97,6 +97,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.Preferences
 import com.streamtube.app.AppContainer
+import com.streamtube.app.LocaleHelper
 import com.streamtube.app.R
 import com.streamtube.app.BuildConfig
 import com.streamtube.app.data.backup.FullBackup
@@ -225,20 +226,27 @@ private fun generalItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
         PrefItem.Choice("Grid columns", columns.map { it.second }, idx(columns, s.gridColumns), description = "Automatic fits as many columns as the screen width allows.") { e.set(K.gridColumns, columns[it].first) },
         PrefItem.Toggle("Navigation bar labels", "Labels are shown under the icons", "Only icons are shown", s.showNavLabels) { e.set(K.showNavLabels, it) },
         PrefItem.Group(context.getString(R.string.settings_language_group)),
-        PrefItem.Action(
+        PrefItem.Choice(
             context.getString(R.string.settings_app_language),
-            context.getString(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) R.string.settings_app_language_picker else R.string.settings_app_language_system),
+            listOf(
+                context.getString(R.string.app_language_device),
+                context.getString(R.string.app_language_vietnamese),
+                context.getString(R.string.app_language_english),
+            ),
+            when (LocaleHelper.languageTag(context)) {
+                "vi" -> 1
+                "en" -> 2
+                else -> 0
+            },
+            description = context.getString(R.string.settings_app_language_help),
             icon = Icons.Outlined.Translate,
-            enabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU,
-        ) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                val uri = Uri.fromParts("package", context.packageName, null)
-                try {
-                    context.startActivity(Intent(Settings.ACTION_APP_LOCALE_SETTINGS, uri))
-                } catch (_: ActivityNotFoundException) {
-                    e.actions.toast(context.getString(R.string.settings_app_language_unavailable))
-                }
-            }
+        ) { selected ->
+            LocaleHelper.setLanguage(context, when (selected) {
+                1 -> "vi"
+                2 -> "en"
+                else -> ""
+            })
+            (context as? android.app.Activity)?.recreate()
         },
         PrefItem.Choice(
             context.getString(R.string.settings_youtube_language),

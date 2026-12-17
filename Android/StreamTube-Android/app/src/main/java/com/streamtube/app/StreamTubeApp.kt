@@ -1,6 +1,7 @@
 package com.streamtube.app
 
 import android.app.Application
+import android.content.Context
 import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
@@ -14,6 +15,9 @@ import com.streamtube.app.data.net.NewPipeDownloader
 import org.schabi.newpipe.extractor.NewPipe
 
 class StreamTubeApp : Application(), SingletonImageLoader.Factory {
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(LocaleHelper.wrap(base))
+    }
     lateinit var container: AppContainer
         private set
 

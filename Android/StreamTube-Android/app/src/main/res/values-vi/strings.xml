@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Stream Tube</string>
+    <string name="app_language_device">Theo ngôn ngữ thiết bị</string>
+    <string name="app_language_vietnamese">Tiếng Việt</string>
+    <string name="app_language_english">English</string>
+    <string name="settings_app_language_help">Chọn ngôn ngữ hiển thị của ứng dụng.</string>
+    <string name="pip_back_10_seconds">Lùi 10 giây</string>
+    <string name="pip_pause">Tạm dừng</string>
+    <string name="pip_play">Phát</string>
+    <string name="pip_forward_10_seconds">Tiến 10 giây</string>
+</resources>
