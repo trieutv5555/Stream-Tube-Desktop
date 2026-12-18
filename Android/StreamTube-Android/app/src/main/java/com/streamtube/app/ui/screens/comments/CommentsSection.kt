@@ -134,6 +134,11 @@ fun CommentsSection(
     val replies by ctrl.replies.collectAsState()
     val actions = LocalActions.current
     val scope = rememberCoroutineScope()
+    val repliesNotAllowedToast = stringResource(R.string.comment_replies_not_allowed)
+    val commentAddedToast = stringResource(R.string.comment_added_toast)
+    val replyAddedToast = stringResource(R.string.comment_reply_added_toast)
+    val commentEditedToast = stringResource(R.string.comment_edited_toast)
+    val commentDeletedToast = stringResource(R.string.comment_deleted_toast)
     var draft by remember(ctrl) { mutableStateOf<Draft>(Draft.New) }
     var text by rememberSaveable(ctrl.videoId) { mutableStateOf("") }
     var sending by remember { mutableStateOf(false) }
@@ -146,7 +151,7 @@ fun CommentsSection(
     val openSignIn = onSignIn ?: { actions.openAccount() }
     fun startReply(c: WebComment) {
         if (!state.signedIn) { openSignIn(); return }
-        if (c.replyParams == null) { actions.toast(stringResource(R.string.comment_replies_not_allowed)); return }
+        if (c.replyParams == null) { actions.toast(repliesNotAllowedToast); return }
         draft = Draft.Reply(c); text = if (c.author.startsWith("@")) c.author + " " else ""
     }
     fun startEdit(c: WebComment) { draft = Draft.Edit(c); text = c.text }
@@ -206,9 +211,9 @@ fun CommentsSection(
                 scope.launch {
                     try {
                         when (val d = draft) {
-                            Draft.New -> { ctrl.post(body); listState.animateScrollToItem(0); actions.toast(stringResource(R.string.comment_added_toast)) }
-                            is Draft.Reply -> { ctrl.reply(d.to, body); actions.toast(stringResource(R.string.comment_reply_added_toast)) }
-                            is Draft.Edit -> { ctrl.edit(d.comment, body); actions.toast(stringResource(R.string.comment_edited_toast)) }
+                            Draft.New -> { ctrl.post(body); listState.animateScrollToItem(0); actions.toast(commentAddedToast) }
+                            is Draft.Reply -> { ctrl.reply(d.to, body); actions.toast(replyAddedToast) }
+                            is Draft.Edit -> { ctrl.edit(d.comment, body); actions.toast(commentEditedToast) }
                         }
                         text = ""; draft = Draft.New
                     } catch (e: Exception) {
@@ -231,7 +236,7 @@ fun CommentsSection(
                 TextButton(onClick = {
                     deleting = null
                     scope.launch {
-                        try { ctrl.delete(c); actions.toast(stringResource(R.string.comment_deleted_toast)) } catch (e: Exception) { actions.toast(describe(e)) }
+                        try { ctrl.delete(c); actions.toast(commentDeletedToast) } catch (e: Exception) { actions.toast(describe(e)) }
                     }
                 }) { Text(stringResource(R.string.action_delete)) }
             },
@@ -338,6 +343,8 @@ private fun CommentRow(c: WebComment, row: CommentRowActions, small: Boolean = f
     var disliked by remember(c.id) { mutableStateOf(false) }
     val actions = LocalActions.current
     val context = LocalContext.current
+    val clipboardCommentLabel = stringResource(R.string.comments_label)
+    val copiedToast = stringResource(R.string.toast_copied)
     val mine = row.isMine(c)
     val channelUrl = c.authorChannelId?.let(Items::channelUrl)
     Row(Modifier.fillMaxWidth().padding(start = 12.dp, top = 10.dp, bottom = 2.dp)) {
@@ -399,8 +406,8 @@ private fun CommentRow(c: WebComment, row: CommentRowActions, small: Boolean = f
                 if (mine && c.deleteActions.isNotEmpty()) DropdownMenuItem({ Text(stringResource(R.string.action_delete)) }, leadingIcon = { Icon(Icons.Outlined.Delete, null) }, onClick = { menu = false; row.onDelete(c) })
                 DropdownMenuItem({ Text(stringResource(R.string.action_copy_text)) }, leadingIcon = { Icon(Icons.Outlined.ContentCopy, null) }, onClick = {
                     menu = false
-                    (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(stringResource(R.string.comments_label), c.text))
-                    actions.toast(stringResource(R.string.toast_copied))
+                    (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(clipboardCommentLabel, c.text))
+                    actions.toast(copiedToast)
                 })
                 if (channelUrl != null) DropdownMenuItem({ Text(stringResource(R.string.action_go_to_channel)) }, leadingIcon = { Icon(Icons.Outlined.Person, null) }, onClick = { menu = false; actions.openChannel(channelUrl, c.author) })
                 if (mine && c.edit == null && c.deleteActions.isEmpty()) {

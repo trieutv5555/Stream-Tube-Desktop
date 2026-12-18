@@ -99,6 +99,11 @@ fun HistoryScreen() {
     var menu by remember { mutableStateOf(false) }
     var confirmClear by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
+    val historyRemovedToast = stringResource(R.string.history_removed_toast)
+    val undoLabel = stringResource(R.string.action_undo)
+    val historyClearedToast = stringResource(R.string.history_cleared_toast)
+    val todayLabel = stringResource(R.string.history_today)
+    val yesterdayLabel = stringResource(R.string.history_yesterday)
 
     Column(Modifier.fillMaxSize()) {
         BackTopBar(stringResource(R.string.history_title)) {
@@ -161,7 +166,7 @@ fun HistoryScreen() {
                 )
             }
             else -> {
-                val groups = remember(filtered) { filtered.groupBy { dayLabel(it.watchedAt, todayLabel = stringResource(R.string.history_today), yesterdayLabel = stringResource(R.string.history_yesterday)) } }
+                val groups = remember(filtered) { filtered.groupBy { dayLabel(it.watchedAt, todayLabel = todayLabel, yesterdayLabel = yesterdayLabel) } }
                 LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
                     groups.forEach { (label, entries) ->
                         item(key = "h-$label") {
@@ -170,7 +175,7 @@ fun HistoryScreen() {
                         items(entries, key = { it.videoId }) { e ->
                             HistoryItem(e, progress[e.videoId] ?: 0f, Modifier.animateItem()) {
                                 scope.launch { c.library.removeFromHistory(e.videoId) }
-                                actions.toast(stringResource(R.string.history_removed_toast), stringResource(R.string.action_undo)) {
+                                actions.toast(historyRemovedToast, undoLabel) {
                                     scope.launch { c.db.history().upsert(e) }
                                 }
                             }
@@ -188,7 +193,7 @@ fun HistoryScreen() {
             TextButton(onClick = {
                 confirmClear = false
                 scope.launch { c.library.clearHistory() }
-                actions.toast(stringResource(R.string.history_cleared_toast))
+                actions.toast(historyClearedToast)
             }) { Text(stringResource(R.string.action_clear)) }
         },
         dismissButton = { TextButton(onClick = { confirmClear = false }) { Text(stringResource(R.string.action_cancel)) } },

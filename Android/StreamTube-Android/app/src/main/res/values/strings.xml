@@ -56,4 +56,11 @@
     <string name="player_previous">Previous</string>
     <string name="player_next">Next</string>
     <string name="player_fullscreen">Fullscreen</string>
+    <string name="action_like">Like</string>
+    <string name="action_dislike">Dislike</string>
+    <string name="action_reply">Reply</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_copy_text">Copy text</string>
+    <string name="toast_copied">Copied</string>
+    <string name="action_go_to_channel">Go to channel</string>
 </resources>

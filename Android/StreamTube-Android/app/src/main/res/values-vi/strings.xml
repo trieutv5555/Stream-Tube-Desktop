@@ -56,4 +56,11 @@
     <string name="player_previous">Trước đó</string>
     <string name="player_next">Tiếp theo</string>
     <string name="player_fullscreen">Toàn màn hình</string>
+    <string name="action_like">Thích</string>
+    <string name="action_dislike">Không thích</string>
+    <string name="action_reply">Trả lời</string>
+    <string name="action_edit">Chỉnh sửa</string>
+    <string name="action_copy_text">Sao chép văn bản</string>
+    <string name="toast_copied">Đã sao chép</string>
+    <string name="action_go_to_channel">Mở kênh</string>
 </resources>

@@ -370,7 +370,7 @@ fun PlayerControls(
                             onCheckedChange = { on ->
                                 interaction++
                                 uiScope.launch { container.settings.set(com.streamtube.app.data.prefs.K.autoplayNext, on) }
-                                appActions.toast(if (on) stringResource(R.string.player_autoplay_on) else stringResource(R.string.player_autoplay_off))
+                                appActions.toast(if (on) autoplayOnToast else autoplayOffToast)
                             },
                             thumbContent = {
                                 Icon(if (settings.autoplayNext) Icons.Filled.PlayArrow else Icons.Filled.Pause, null, Modifier.size(14.dp))
@@ -386,7 +386,7 @@ fun PlayerControls(
                     IconButton(onClick = {
                         interaction++
                         when {
-                            state.captions.isEmpty() -> appActions.toast(stringResource(R.string.player_captions_unavailable))
+                            state.captions.isEmpty() -> appActions.toast(captionsUnavailableToast)
                             state.selectedCaption != null -> manager.selectCaption(null)
                             else -> manager.selectCaption(state.captions.firstOrNull { it.language?.startsWith(java.util.Locale.getDefault().language) == true }?.id ?: state.captions.first().id)
                         }
