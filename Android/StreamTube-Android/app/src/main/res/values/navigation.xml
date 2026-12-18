@@ -256,4 +256,7 @@
     <string name="account_connect_failed">Couldn&apos;t connect</string>
     <string name="account_web_sign_in_title">Sign in to YouTube</string>
     <string name="account_connecting">Connecting your account…</string>
+    <string name="download_notification_channel_description">Notifications about downloads in progress and completed downloads.</string>
+    <string name="download_notification_progress">Downloading • %1$d%%</string>
+    <string name="download_notification_complete">Download complete</string>
 </resources>

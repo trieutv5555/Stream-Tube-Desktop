@@ -256,4 +256,7 @@
     <string name="account_connect_failed">Không thể kết nối</string>
     <string name="account_web_sign_in_title">Đăng nhập YouTube</string>
     <string name="account_connecting">Đang kết nối tài khoản…</string>
+    <string name="download_notification_channel_description">Thông báo về các lượt tải xuống đang diễn ra và đã hoàn tất.</string>
+    <string name="download_notification_progress">Đang tải • %1$d%%</string>
+    <string name="download_notification_complete">Tải xuống hoàn tất</string>
 </resources>

@@ -207,8 +207,10 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
     }
 
     private fun ensureChannel() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && notifications.getNotificationChannel(CHANNEL) == null) {
-            notifications.createNotificationChannel(NotificationChannel(CHANNEL, "Downloads", NotificationManager.IMPORTANCE_LOW))
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            notifications.createNotificationChannel(NotificationChannel(CHANNEL, applicationContext.getString(R.string.downloads_title), NotificationManager.IMPORTANCE_LOW).apply {
+                description = applicationContext.getString(R.string.download_notification_channel_description)
+            })
         }
     }
 
@@ -222,7 +224,7 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
         val n = NotificationCompat.Builder(applicationContext, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(e.title)
-            .setContentText(if (p >= 0.97f) "Finishing…" else "Downloading • ${(p * 100).toInt()}%")
+            .setContentText(if (p >= 0.97f) applicationContext.getString(R.string.download_finishing) else applicationContext.getString(R.string.download_notification_progress, (p * 100).toInt()))
             .setProgress(100, (p * 100).toInt(), p <= 0f)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
@@ -239,7 +241,7 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
         val n = NotificationCompat.Builder(applicationContext, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(e.title)
-            .setContentText(if (ok) "Download complete" else "Download failed${error?.let { ": $it" } ?: ""}")
+            .setContentText(if (ok) applicationContext.getString(R.string.download_notification_complete) else applicationContext.getString(R.string.download_failed) + (error?.let { ": $it" } ?: "")")
             .setAutoCancel(true)
             .setContentIntent(openApp())
             .build()
