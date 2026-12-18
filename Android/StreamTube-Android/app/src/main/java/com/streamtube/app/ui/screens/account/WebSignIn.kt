@@ -53,6 +53,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.streamtube.app.R
 import androidx.compose.ui.viewinterop.AndroidView
 import com.streamtube.app.data.account.AccountRepository
 import com.streamtube.app.ui.LocalContainer
@@ -134,16 +136,16 @@ fun WebSignInScreen(onDone: (String?) -> Unit) {
             scope.launch {
                 val result = runCatching { c.account.connectWeb(cookies, pageId) }
                 wipeWebViewData(view)
-                onDone(result.fold({ "Connected as ${it.name}" }, { it.message ?: "Couldn't connect" }))
+                onDone(result.fold({ context.getString(R.string.account_connected_as, it.name) }, { it.message ?: context.getString(R.string.account_connect_failed) }))
             }
         }
     }
 
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { onDone(null) }) { Icon(Icons.Filled.Close, "Cancel") }
+            IconButton(onClick = { onDone(null) }) { Icon(Icons.Filled.Close, stringResource(R.string.action_cancel)) }
             Column(Modifier.weight(1f)) {
-                Text("Sign in to YouTube", style = MaterialTheme.typography.titleMedium, maxLines = 1)
+                Text(stringResource(R.string.account_web_sign_in_title), style = MaterialTheme.typography.titleMedium, maxLines = 1)
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     Icon(Icons.Filled.Lock, null, Modifier.size(12.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(host, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -208,7 +210,7 @@ fun WebSignInScreen(onDone: (String?) -> Unit) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         CircularProgressIndicator()
                         Spacer(Modifier.height(16.dp))
-                        Text("Connecting your account…", style = MaterialTheme.typography.bodyLarge)
+                        Text(stringResource(R.string.account_connecting), style = MaterialTheme.typography.bodyLarge)
                     }
                 }
             }

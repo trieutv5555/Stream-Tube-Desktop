@@ -134,7 +134,7 @@ fun AccountScreen(onWebSignIn: () -> Unit) {
             confirmButton = {
                 TextButton(onClick = {
                     confirmSignOut = false
-                    scope.launch { c.account.disconnectWeb(); c.account.signOutTv(); actions.toast("Signed out") }
+                    scope.launch { c.account.disconnectWeb(); c.account.signOutTv(); actions.toast(context.getString(R.string.account_signed_out)) }
                 }) { Text(stringResource(R.string.account_sign_out)) }
             },
             dismissButton = { TextButton(onClick = { confirmSignOut = false }) { Text(stringResource(R.string.action_cancel)) } },
@@ -153,7 +153,7 @@ private fun SignedOut(onWebSignIn: () -> Unit, onCode: () -> Unit, busy: Boolean
         AppLogo()
         Spacer(Modifier.height(8.dp))
         Text(
-            "Sign in to like and dislike, subscribe, comment and reply, and get your own recommendations.",
+            stringResource(R.string.account_sign_in_description),
             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(28.dp))
@@ -179,8 +179,7 @@ private fun PrivacyNote() {
         Icon(Icons.Outlined.Lock, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.width(12.dp))
         Text(
-            "You type your password only on Google's own page; Stream Tube never sees it. What it keeps is encrypted with this device's hardware key store, " +
-                "is never backed up or shared, and is only sent to YouTube and Google over HTTPS. Signing out revokes it.",
+            stringResource(R.string.account_privacy_note),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
@@ -202,7 +201,7 @@ private fun CodeSignIn(dc: DeviceCode, onCancel: () -> Unit, onApproved: (Accoun
             delay(interval)
             val elapsed = System.currentTimeMillis() - started
             left = (1f - elapsed / (dc.expiresInSec * 1000f)).coerceAtLeast(0f)
-            if (left <= 0f) { error = "The code expired."; break }
+            if (left <= 0f) { error = context.getString(R.string.account_code_expired); break }
             try {
                 when (val r = c.account.pollTvSignIn(dc)) {
                     PollResult.Pending -> Unit
@@ -217,10 +216,10 @@ private fun CodeSignIn(dc: DeviceCode, onCancel: () -> Unit, onApproved: (Accoun
     }
 
     Column(Modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("Sign in with a code", style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.account_sign_in_code), style = MaterialTheme.typography.headlineSmall)
         Spacer(Modifier.height(8.dp))
         Text(
-            "On your phone or computer, go to youtube.com/activate, sign in, and enter this code:",
+            stringResource(R.string.account_code_instruction),
             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(24.dp))
@@ -237,7 +236,7 @@ private fun CodeSignIn(dc: DeviceCode, onCancel: () -> Unit, onApproved: (Accoun
             Icon(Icons.AutoMirrored.Outlined.OpenInNew, null, Modifier.size(20.dp)); Spacer(Modifier.width(10.dp)); Text(stringResource(R.string.account_open_activate))
         }
         Spacer(Modifier.height(10.dp))
-        OutlinedButton(onClick = { copy(context, dc.userCode); actions.toast("Code copied") }, modifier = Modifier.fillMaxWidth().height(48.dp), shape = RoundedCornerShape(24.dp)) {
+        OutlinedButton(onClick = { copy(context, dc.userCode); actions.toast(context.getString(R.string.account_code_copied)) }, modifier = Modifier.fillMaxWidth().height(48.dp), shape = RoundedCornerShape(24.dp)) {
             Icon(Icons.Outlined.ContentCopy, null, Modifier.size(20.dp)); Spacer(Modifier.width(10.dp)); Text(stringResource(R.string.account_copy_code))
         }
         Spacer(Modifier.height(24.dp))
@@ -257,7 +256,7 @@ private fun CodeSignIn(dc: DeviceCode, onCancel: () -> Unit, onApproved: (Accoun
 
 private fun copy(context: Context, text: String) {
     // The code alone is useless without the user's approval, so the clipboard is fine for it.
-    (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Code", text))
+    (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(context.getString(R.string.account_code_label), text))
 }
 
 @Composable
