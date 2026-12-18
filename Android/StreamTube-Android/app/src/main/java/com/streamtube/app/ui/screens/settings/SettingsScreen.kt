@@ -205,29 +205,29 @@ fun categoryItems(key: String, s: AppSettings, env: SettingsEnv): List<PrefItem>
 private fun generalItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
     val context = e.context
     val appLocale = context.resources.configuration.locales[0]
-    val themes = listOf("system" to context.getString(R.string.settings_extra_001), "light" to context.getString(R.string.settings_extra_002), "dark" to context.getString(R.string.settings_extra_003))
-    val starts = listOf("home" to context.getString(R.string.settings_extra_004), "shorts" to context.getString(R.string.settings_extra_005), "subscriptions" to context.getString(R.string.settings_extra_006), "library" to context.getString(R.string.settings_extra_007))
-    val columns = listOf(0 to context.getString(R.string.settings_extra_008), 1 to context.getString(R.string.settings_extra_009), 2 to context.getString(R.string.settings_extra_010), 3 to context.getString(R.string.settings_extra_011), 4 to context.getString(R.string.settings_extra_012))
+    val themes = listOf("system" to e.context.getString(R.string.settings_extra_001), "light" to e.context.getString(R.string.settings_extra_002), "dark" to e.context.getString(R.string.settings_extra_003))
+    val starts = listOf("home" to e.context.getString(R.string.settings_extra_004), "shorts" to e.context.getString(R.string.settings_extra_005), "subscriptions" to e.context.getString(R.string.settings_extra_006), "library" to e.context.getString(R.string.settings_extra_007))
+    val columns = listOf(0 to e.context.getString(R.string.settings_extra_008), 1 to e.context.getString(R.string.settings_extra_009), 2 to e.context.getString(R.string.settings_extra_010), 3 to e.context.getString(R.string.settings_extra_011), 4 to e.context.getString(R.string.settings_extra_012))
     return listOf(
-        PrefItem.Group(context.getString(R.string.settings_001)),
-        PrefItem.Choice(context.getString(R.string.settings_002), themes.map { it.second }, idx(themes, s.theme)) { e.set(K.theme, themes[it].first) },
-        PrefItem.Toggle(context.getString(R.string.settings_003), context.getString(R.string.settings_004), context.getString(R.string.settings_005), s.amoled, enabled = s.theme != "light") { e.set(K.amoled, it) },
+        PrefItem.Group(e.context.getString(R.string.settings_001)),
+        PrefItem.Choice(e.context.getString(R.string.settings_002), themes.map { it.second }, idx(themes, s.theme)) { e.set(K.theme, themes[it].first) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_003), e.context.getString(R.string.settings_004), e.context.getString(R.string.settings_005), s.amoled, enabled = s.theme != "light") { e.set(K.amoled, it) },
         PrefItem.Toggle(
-            context.getString(R.string.settings_006), context.getString(R.string.settings_007), context.getString(R.string.settings_008),
+            e.context.getString(R.string.settings_006), e.context.getString(R.string.settings_007), e.context.getString(R.string.settings_008),
             s.dynamicColor, enabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
         ) { e.set(K.dynamicColor, it) },
-        PrefItem.Custom(context.getString(R.string.settings_009), ACCENTS.joinToString(" ") { it.second }) {
+        PrefItem.Custom(e.context.getString(R.string.settings_009), ACCENTS.joinToString(" ") { it.second }) {
             AccentPicker(ACCENTS, s.accent, enabled = !s.dynamicColor) { e.set(K.accent, it) }
         },
-        PrefItem.Toggle(context.getString(R.string.settings_010), context.getString(R.string.settings_011), context.getString(R.string.settings_012), s.roundedThumbnails) { e.set(K.roundedThumbnails, it) },
-        PrefItem.Group(context.getString(R.string.settings_013)),
-        PrefItem.Choice(context.getString(R.string.settings_014), starts.map { it.second }, idx(starts, s.startPage), description = context.getString(R.string.settings_015)) { e.set(K.startPage, starts[it].first) },
-        PrefItem.Choice(context.getString(R.string.settings_016), columns.map { it.second }, idx(columns, s.gridColumns), description = context.getString(R.string.settings_017)) { e.set(K.gridColumns, columns[it].first) },
-        PrefItem.Toggle(context.getString(R.string.settings_018), context.getString(R.string.settings_019), context.getString(R.string.settings_020), s.showNavLabels) { e.set(K.showNavLabels, it) },
-        PrefItem.Group(context.getString(R.string.settings_language_group)),
+        PrefItem.Toggle(e.context.getString(R.string.settings_010), e.context.getString(R.string.settings_011), e.context.getString(R.string.settings_012), s.roundedThumbnails) { e.set(K.roundedThumbnails, it) },
+        PrefItem.Group(e.context.getString(R.string.settings_013)),
+        PrefItem.Choice(e.context.getString(R.string.settings_014), starts.map { it.second }, idx(starts, s.startPage), description = e.context.getString(R.string.settings_015)) { e.set(K.startPage, starts[it].first) },
+        PrefItem.Choice(e.context.getString(R.string.settings_016), columns.map { it.second }, idx(columns, s.gridColumns), description = e.context.getString(R.string.settings_017)) { e.set(K.gridColumns, columns[it].first) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_018), e.context.getString(R.string.settings_019), e.context.getString(R.string.settings_020), s.showNavLabels) { e.set(K.showNavLabels, it) },
+        PrefItem.Group(e.context.getString(R.string.settings_language_group)),
         PrefItem.Action(
-            context.getString(R.string.settings_app_language),
-            context.getString(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) R.string.settings_app_language_picker else R.string.settings_app_language_system),
+            e.context.getString(R.string.settings_app_language),
+            e.context.getString(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) R.string.settings_app_language_picker else R.string.settings_app_language_system),
             icon = Icons.Outlined.Translate,
             enabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU,
         ) {
@@ -236,58 +236,58 @@ private fun generalItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
                 try {
                     context.startActivity(Intent(Settings.ACTION_APP_LOCALE_SETTINGS, uri))
                 } catch (_: ActivityNotFoundException) {
-                    e.actions.toast(context.getString(R.string.settings_app_language_unavailable))
+                    e.actions.toast(e.context.getString(R.string.settings_app_language_unavailable))
                 }
             }
         },
         PrefItem.Choice(
-            context.getString(R.string.settings_youtube_language),
-            LANGUAGES.map { (code, name) -> if (code.isEmpty()) context.getString(R.string.settings_device_language) else name },
-            idx(LANGUAGES, s.contentLanguage), description = context.getString(R.string.settings_youtube_language_summary),
+            e.context.getString(R.string.settings_youtube_language),
+            LANGUAGES.map { (code, name) -> if (code.isEmpty()) e.context.getString(R.string.settings_device_language) else name },
+            idx(LANGUAGES, s.contentLanguage), description = e.context.getString(R.string.settings_youtube_language_summary),
             icon = Icons.Outlined.Translate,
         ) { e.set(K.contentLanguage, LANGUAGES[it].first) },
         PrefItem.Choice(
-            context.getString(R.string.settings_region),
+            e.context.getString(R.string.settings_region),
             REGION_CODES.map { code ->
-                if (code.isEmpty()) context.getString(R.string.settings_automatic)
+                if (code.isEmpty()) e.context.getString(R.string.settings_automatic)
                 else Locale.Builder().setRegion(code).build().getDisplayCountry(appLocale)
             },
-            REGION_CODES.indexOf(s.region).coerceAtLeast(0), description = context.getString(R.string.settings_region_summary),
+            REGION_CODES.indexOf(s.region).coerceAtLeast(0), description = e.context.getString(R.string.settings_region_summary),
             icon = Icons.Outlined.Public,
         ) { e.set(K.region, REGION_CODES[it]) },
     )
 }
 
 private fun contentItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
-    val feeds = listOf("foryou" to context.getString(R.string.settings_extra_013), "subscriptions" to context.getString(R.string.settings_extra_014))
+    val feeds = listOf("foryou" to e.context.getString(R.string.settings_extra_013), "subscriptions" to e.context.getString(R.string.settings_extra_014))
     return listOf(
-        PrefItem.Group(context.getString(R.string.settings_021)),
+        PrefItem.Group(e.context.getString(R.string.settings_021)),
         PrefItem.Choice(
-            context.getString(R.string.settings_022), feeds.map { it.second }, idx(feeds, s.homeFeed),
-            optionDescriptions = listOf(context.getString(R.string.settings_023), context.getString(R.string.settings_024)),
+            e.context.getString(R.string.settings_022), feeds.map { it.second }, idx(feeds, s.homeFeed),
+            optionDescriptions = listOf(e.context.getString(R.string.settings_023), e.context.getString(R.string.settings_024)),
         ) { e.set(K.homeFeed, feeds[it].first) },
-        PrefItem.Toggle(context.getString(R.string.settings_025), context.getString(R.string.settings_026), context.getString(R.string.settings_027), s.hideExplore) { e.set(K.hideExplore, it) },
-        PrefItem.Group(context.getString(R.string.settings_028)),
-        PrefItem.Toggle(context.getString(R.string.settings_029), context.getString(R.string.settings_030), context.getString(R.string.settings_031), s.hideShorts) { e.set(K.hideShorts, it) },
-        PrefItem.Toggle(context.getString(R.string.settings_032), context.getString(R.string.settings_033), context.getString(R.string.settings_034), s.hideShortsNavButton) { e.set(K.hideShortsNavButton, it) },
-        PrefItem.Toggle(context.getString(R.string.settings_035), context.getString(R.string.settings_036), context.getString(R.string.settings_037), s.hideLive) { e.set(K.hideLive, it) },
-        PrefItem.Toggle(context.getString(R.string.settings_038), context.getString(R.string.settings_039), context.getString(R.string.settings_040), s.hideUpcoming) { e.set(K.hideUpcoming, it) },
-        PrefItem.Toggle(context.getString(R.string.settings_041), context.getString(R.string.settings_042), context.getString(R.string.settings_043), s.hideWatched) { e.set(K.hideWatched, it) },
-        PrefItem.Group(context.getString(R.string.settings_044)),
-        PrefItem.Toggle(context.getString(R.string.settings_045), context.getString(R.string.settings_046), context.getString(R.string.settings_047), s.hideChannelAvatars) { e.set(K.hideChannelAvatars, it) },
-        PrefItem.Toggle(context.getString(R.string.settings_048), context.getString(R.string.settings_049), context.getString(R.string.settings_050), s.hideViewCounts) { e.set(K.hideViewCounts, it) },
-        PrefItem.Toggle(context.getString(R.string.settings_051), context.getString(R.string.settings_052), context.getString(R.string.settings_053), s.hideSubscriberCounts) { e.set(K.hideSubscriberCounts, it) },
-        PrefItem.Group(context.getString(R.string.settings_054)),
-        PrefItem.Toggle(context.getString(R.string.settings_055), context.getString(R.string.settings_056), context.getString(R.string.settings_057), s.hideComments) { e.set(K.hideComments, it) },
-        PrefItem.Toggle(context.getString(R.string.settings_058), context.getString(R.string.settings_059), context.getString(R.string.settings_060), s.hideRelated) { e.set(K.hideRelated, it) },
-        PrefItem.Toggle(context.getString(R.string.settings_061), context.getString(R.string.settings_062), context.getString(R.string.settings_063), s.hideDescription) { e.set(K.hideDescription, it) },
-        PrefItem.Toggle(context.getString(R.string.settings_064), context.getString(R.string.settings_065), context.getString(R.string.settings_066), s.hideChapters) { e.set(K.hideChapters, it) },
-        PrefItem.Group(context.getString(R.string.settings_067)),
-        PrefItem.Custom(context.getString(R.string.settings_068), s.blockedKeywords.joinToString(" ")) { BlockedKeywords(s, e) },
-        PrefItem.Custom(context.getString(R.string.settings_069), "unblock") { BlockedChannels(e) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_025), e.context.getString(R.string.settings_026), e.context.getString(R.string.settings_027), s.hideExplore) { e.set(K.hideExplore, it) },
+        PrefItem.Group(e.context.getString(R.string.settings_028)),
+        PrefItem.Toggle(e.context.getString(R.string.settings_029), e.context.getString(R.string.settings_030), e.context.getString(R.string.settings_031), s.hideShorts) { e.set(K.hideShorts, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_032), e.context.getString(R.string.settings_033), e.context.getString(R.string.settings_034), s.hideShortsNavButton) { e.set(K.hideShortsNavButton, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_035), e.context.getString(R.string.settings_036), e.context.getString(R.string.settings_037), s.hideLive) { e.set(K.hideLive, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_038), e.context.getString(R.string.settings_039), e.context.getString(R.string.settings_040), s.hideUpcoming) { e.set(K.hideUpcoming, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_041), e.context.getString(R.string.settings_042), e.context.getString(R.string.settings_043), s.hideWatched) { e.set(K.hideWatched, it) },
+        PrefItem.Group(e.context.getString(R.string.settings_044)),
+        PrefItem.Toggle(e.context.getString(R.string.settings_045), e.context.getString(R.string.settings_046), e.context.getString(R.string.settings_047), s.hideChannelAvatars) { e.set(K.hideChannelAvatars, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_048), e.context.getString(R.string.settings_049), e.context.getString(R.string.settings_050), s.hideViewCounts) { e.set(K.hideViewCounts, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_051), e.context.getString(R.string.settings_052), e.context.getString(R.string.settings_053), s.hideSubscriberCounts) { e.set(K.hideSubscriberCounts, it) },
+        PrefItem.Group(e.context.getString(R.string.settings_054)),
+        PrefItem.Toggle(e.context.getString(R.string.settings_055), e.context.getString(R.string.settings_056), e.context.getString(R.string.settings_057), s.hideComments) { e.set(K.hideComments, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_058), e.context.getString(R.string.settings_059), e.context.getString(R.string.settings_060), s.hideRelated) { e.set(K.hideRelated, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_061), e.context.getString(R.string.settings_062), e.context.getString(R.string.settings_063), s.hideDescription) { e.set(K.hideDescription, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_064), e.context.getString(R.string.settings_065), e.context.getString(R.string.settings_066), s.hideChapters) { e.set(K.hideChapters, it) },
+        PrefItem.Group(e.context.getString(R.string.settings_067)),
+        PrefItem.Custom(e.context.getString(R.string.settings_068), s.blockedKeywords.joinToString(" ")) { BlockedKeywords(s, e) },
+        PrefItem.Custom(e.context.getString(R.string.settings_069), "unblock") { BlockedChannels(e) },
         PrefItem.Action(
-            context.getString(R.string.settings_070),
-            if (s.notInterested.isEmpty()) context.getString(R.string.settings_071) else "${s.notInterested.size} hidden from your feeds. Tap to show them again.",
+            e.context.getString(R.string.settings_070),
+            if (s.notInterested.isEmpty()) e.context.getString(R.string.settings_071) else "${s.notInterested.size} hidden from your feeds. Tap to show them again.",
             Icons.Outlined.RestartAlt,
         ) {
             if (s.notInterested.isNotEmpty()) { e.set(K.notInterested, emptySet()); e.actions.toast("Those videos can show up in your feeds again") }
@@ -296,86 +296,86 @@ private fun contentItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
 }
 
 private fun playerItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
-    val codecs = listOf("auto" to context.getString(R.string.settings_extra_008), "av1" to "AV1", "vp9" to "VP9", "h264" to context.getString(R.string.settings_extra_015))
+    val codecs = listOf("auto" to e.context.getString(R.string.settings_extra_008), "av1" to "AV1", "vp9" to "VP9", "h264" to e.context.getString(R.string.settings_extra_015))
     val timeouts = listOf(2, 3, 4, 5, 8)
-    val miniPlayers = listOf("classic" to context.getString(R.string.settings_extra_016), "youtube" to context.getString(R.string.settings_extra_017))
+    val miniPlayers = listOf("classic" to e.context.getString(R.string.settings_extra_016), "youtube" to e.context.getString(R.string.settings_extra_017))
     return listOf(
-        PrefItem.Group(context.getString(R.string.settings_072)),
-        PrefItem.Choice(context.getString(R.string.settings_073), QUALITIES.map { it.second }, qualityIndex(QUALITIES, s.qualityWifi), description = context.getString(R.string.settings_074)) { e.set(K.qualityWifi, QUALITIES[it].first) },
-        PrefItem.Choice(context.getString(R.string.settings_075), QUALITIES.map { it.second }, qualityIndex(QUALITIES, s.qualityMobile)) { e.set(K.qualityMobile, QUALITIES[it].first) },
-        PrefItem.Toggle(context.getString(R.string.settings_076), context.getString(R.string.settings_077), context.getString(R.string.settings_078), s.rememberQuality) { e.set(K.rememberQuality, it) },
+        PrefItem.Group(e.context.getString(R.string.settings_072)),
+        PrefItem.Choice(e.context.getString(R.string.settings_073), QUALITIES.map { it.second }, qualityIndex(QUALITIES, s.qualityWifi), description = e.context.getString(R.string.settings_074)) { e.set(K.qualityWifi, QUALITIES[it].first) },
+        PrefItem.Choice(e.context.getString(R.string.settings_075), QUALITIES.map { it.second }, qualityIndex(QUALITIES, s.qualityMobile)) { e.set(K.qualityMobile, QUALITIES[it].first) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_076), e.context.getString(R.string.settings_077), e.context.getString(R.string.settings_078), s.rememberQuality) { e.set(K.rememberQuality, it) },
         PrefItem.Choice(
-            context.getString(R.string.settings_079), codecs.map { it.second }, idx(codecs, s.preferredCodec),
-            optionDescriptions = listOf(context.getString(R.string.settings_080), context.getString(R.string.settings_081), context.getString(R.string.settings_082), context.getString(R.string.settings_083)),
+            e.context.getString(R.string.settings_079), codecs.map { it.second }, idx(codecs, s.preferredCodec),
+            optionDescriptions = listOf(e.context.getString(R.string.settings_080), e.context.getString(R.string.settings_081), e.context.getString(R.string.settings_082), e.context.getString(R.string.settings_083)),
         ) { e.set(K.preferredCodec, codecs[it].first) },
-        PrefItem.Group(context.getString(R.string.settings_084)),
+        PrefItem.Group(e.context.getString(R.string.settings_084)),
         floatChoice("Default speed", SPEEDS, s.defaultSpeed, { Format.speed(it) }) { e.set(K.defaultSpeed, it) },
-        PrefItem.Toggle(context.getString(R.string.settings_085), context.getString(R.string.settings_086), context.getString(R.string.settings_087), s.rememberSpeedPerChannel) { e.set(K.rememberSpeedPerChannel, it) },
-        PrefItem.Toggle(context.getString(R.string.settings_088), context.getString(R.string.settings_089), context.getString(R.string.settings_090), s.autoplayNext) { e.set(K.autoplayNext, it) },
-        PrefItem.Toggle(context.getString(R.string.settings_091), context.getString(R.string.settings_092), context.getString(R.string.settings_093), s.showEndScreens) { e.set(K.showEndScreens, it) },
-        PrefItem.Toggle(context.getString(R.string.settings_094), context.getString(R.string.settings_095), context.getString(R.string.settings_096), s.loop) { e.set(K.loop, it) },
-        PrefItem.Toggle(context.getString(R.string.settings_097), context.getString(R.string.settings_098), context.getString(R.string.settings_099), s.resumePlayback) { e.set(K.resumePlayback, it) },
-        PrefItem.Toggle(context.getString(R.string.settings_100), context.getString(R.string.settings_101), context.getString(R.string.settings_102), s.audioOnly) { e.set(K.audioOnly, it) },
-        PrefItem.Toggle(context.getString(R.string.settings_103), context.getString(R.string.settings_104), context.getString(R.string.settings_105), s.forceOriginalAudio) { e.set(K.forceOriginalAudio, it) },
-        PrefItem.Group(context.getString(R.string.settings_106)),
-        PrefItem.Toggle(context.getString(R.string.settings_107), context.getString(R.string.settings_108), context.getString(R.string.settings_109), s.backgroundPlay) { e.set(K.backgroundPlay, it) },
-        PrefItem.Toggle(context.getString(R.string.settings_110), context.getString(R.string.settings_111), context.getString(R.string.settings_112), s.autoPip) { e.set(K.autoPip, it) },
-        PrefItem.Group(context.getString(R.string.settings_113)),
+        PrefItem.Toggle(e.context.getString(R.string.settings_085), e.context.getString(R.string.settings_086), e.context.getString(R.string.settings_087), s.rememberSpeedPerChannel) { e.set(K.rememberSpeedPerChannel, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_088), e.context.getString(R.string.settings_089), e.context.getString(R.string.settings_090), s.autoplayNext) { e.set(K.autoplayNext, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_091), e.context.getString(R.string.settings_092), e.context.getString(R.string.settings_093), s.showEndScreens) { e.set(K.showEndScreens, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_094), e.context.getString(R.string.settings_095), e.context.getString(R.string.settings_096), s.loop) { e.set(K.loop, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_097), e.context.getString(R.string.settings_098), e.context.getString(R.string.settings_099), s.resumePlayback) { e.set(K.resumePlayback, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_100), e.context.getString(R.string.settings_101), e.context.getString(R.string.settings_102), s.audioOnly) { e.set(K.audioOnly, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_103), e.context.getString(R.string.settings_104), e.context.getString(R.string.settings_105), s.forceOriginalAudio) { e.set(K.forceOriginalAudio, it) },
+        PrefItem.Group(e.context.getString(R.string.settings_106)),
+        PrefItem.Toggle(e.context.getString(R.string.settings_107), e.context.getString(R.string.settings_108), e.context.getString(R.string.settings_109), s.backgroundPlay) { e.set(K.backgroundPlay, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_110), e.context.getString(R.string.settings_111), e.context.getString(R.string.settings_112), s.autoPip) { e.set(K.autoPip, it) },
+        PrefItem.Group(e.context.getString(R.string.settings_113)),
         PrefItem.Choice(
-            context.getString(R.string.settings_114), miniPlayers.map { it.second }, idx(miniPlayers, s.miniPlayerStyle),
-            optionDescriptions = listOf(context.getString(R.string.settings_115), context.getString(R.string.settings_116)),
+            e.context.getString(R.string.settings_114), miniPlayers.map { it.second }, idx(miniPlayers, s.miniPlayerStyle),
+            optionDescriptions = listOf(e.context.getString(R.string.settings_115), e.context.getString(R.string.settings_116)),
         ) { e.set(K.miniPlayerStyle, miniPlayers[it].first) },
-        PrefItem.Toggle(context.getString(R.string.settings_117), context.getString(R.string.settings_118), context.getString(R.string.settings_119), s.rotateToFullscreen) { e.set(K.rotateToFullscreen, it) },
-        PrefItem.Choice(context.getString(R.string.settings_120), timeouts.map { "$it seconds" }, timeouts.indexOf(s.controlsTimeoutSec).coerceAtLeast(1)) { e.set(K.controlsTimeoutSec, timeouts[it]) },
-        PrefItem.Toggle(context.getString(R.string.settings_121), context.getString(R.string.settings_122), context.getString(R.string.settings_123), s.showTitleInPlayer) { e.set(K.showTitleInPlayer, it) },
-        PrefItem.Toggle(context.getString(R.string.settings_124), context.getString(R.string.settings_125), context.getString(R.string.settings_126), s.seekbarThumbnails) { e.set(K.seekbarThumbnails, it) },
-        PrefItem.Toggle(context.getString(R.string.settings_127), context.getString(R.string.settings_128), context.getString(R.string.settings_129), s.seekbarChapters) { e.set(K.seekbarChapters, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_117), e.context.getString(R.string.settings_118), e.context.getString(R.string.settings_119), s.rotateToFullscreen) { e.set(K.rotateToFullscreen, it) },
+        PrefItem.Choice(e.context.getString(R.string.settings_120), timeouts.map { "$it seconds" }, timeouts.indexOf(s.controlsTimeoutSec).coerceAtLeast(1)) { e.set(K.controlsTimeoutSec, timeouts[it]) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_121), e.context.getString(R.string.settings_122), e.context.getString(R.string.settings_123), s.showTitleInPlayer) { e.set(K.showTitleInPlayer, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_124), e.context.getString(R.string.settings_125), e.context.getString(R.string.settings_126), s.seekbarThumbnails) { e.set(K.seekbarThumbnails, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_127), e.context.getString(R.string.settings_128), e.context.getString(R.string.settings_129), s.seekbarChapters) { e.set(K.seekbarChapters, it) },
     )
 }
 
 private fun gestureItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
     val seeks = listOf(5, 10, 15, 20, 30)
     return listOf(
-        PrefItem.Group(context.getString(R.string.settings_130)),
-        PrefItem.Choice(context.getString(R.string.settings_131), seeks.map { "$it seconds" }, seeks.indexOf(s.doubleTapSeekSec).coerceAtLeast(1), description = context.getString(R.string.settings_132)) { e.set(K.doubleTapSeekSec, seeks[it]) },
-        PrefItem.Toggle(context.getString(R.string.settings_133), context.getString(R.string.settings_134), context.getString(R.string.settings_135), s.holdForSpeed) { e.set(K.holdForSpeed, it) },
+        PrefItem.Group(e.context.getString(R.string.settings_130)),
+        PrefItem.Choice(e.context.getString(R.string.settings_131), seeks.map { "$it seconds" }, seeks.indexOf(s.doubleTapSeekSec).coerceAtLeast(1), description = e.context.getString(R.string.settings_132)) { e.set(K.doubleTapSeekSec, seeks[it]) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_133), e.context.getString(R.string.settings_134), e.context.getString(R.string.settings_135), s.holdForSpeed) { e.set(K.holdForSpeed, it) },
         floatChoice("Hold speed", HOLD_SPEEDS, s.holdSpeed, { Format.speed(it) }, enabled = s.holdForSpeed) { e.set(K.holdSpeed, it) },
-        PrefItem.Group(context.getString(R.string.settings_136)),
-        PrefItem.Toggle(context.getString(R.string.settings_137), context.getString(R.string.settings_138), context.getString(R.string.settings_139), s.swipeBrightness) { e.set(K.swipeBrightness, it) },
-        PrefItem.Toggle(context.getString(R.string.settings_140), context.getString(R.string.settings_141), context.getString(R.string.settings_142), s.swipeVolume) { e.set(K.swipeVolume, it) },
-        PrefItem.Toggle(context.getString(R.string.settings_143), context.getString(R.string.settings_144), context.getString(R.string.settings_145), s.swipeToDismissFullscreen) { e.set(K.swipeToDismissFullscreen, it) },
+        PrefItem.Group(e.context.getString(R.string.settings_136)),
+        PrefItem.Toggle(e.context.getString(R.string.settings_137), e.context.getString(R.string.settings_138), e.context.getString(R.string.settings_139), s.swipeBrightness) { e.set(K.swipeBrightness, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_140), e.context.getString(R.string.settings_141), e.context.getString(R.string.settings_142), s.swipeVolume) { e.set(K.swipeVolume, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_143), e.context.getString(R.string.settings_144), e.context.getString(R.string.settings_145), s.swipeToDismissFullscreen) { e.set(K.swipeToDismissFullscreen, it) },
     )
 }
 
 private fun captionItems(s: AppSettings, e: SettingsEnv): List<PrefItem> = listOf(
-    PrefItem.Toggle(context.getString(R.string.settings_146), context.getString(R.string.settings_147), context.getString(R.string.settings_148), s.captionsByDefault) { e.set(K.captionsByDefault, it) },
-    PrefItem.Choice(context.getString(R.string.settings_149), LANGUAGES.map { if (it.first.isEmpty()) context.getString(R.string.settings_150) else it.second }, idx(LANGUAGES, s.captionLanguage), description = context.getString(R.string.settings_151)) { e.set(K.captionLanguage, LANGUAGES[it].first) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_146), e.context.getString(R.string.settings_147), e.context.getString(R.string.settings_148), s.captionsByDefault) { e.set(K.captionsByDefault, it) },
+    PrefItem.Choice(e.context.getString(R.string.settings_149), LANGUAGES.map { if (it.first.isEmpty()) e.context.getString(R.string.settings_150) else it.second }, idx(LANGUAGES, s.captionLanguage), description = e.context.getString(R.string.settings_151)) { e.set(K.captionLanguage, LANGUAGES[it].first) },
     floatChoice("Caption size", CAPTION_SIZES, s.captionScale, { if (it == 1f) "100% (default)" else "${(it * 100).toInt()}%" }) { e.set(K.captionScale, it) },
-    PrefItem.Toggle(context.getString(R.string.settings_152), context.getString(R.string.settings_153), context.getString(R.string.settings_154), s.captionBackground) { e.set(K.captionBackground, it) },
-    PrefItem.Custom(context.getString(R.string.settings_155), "") { CaptionPreview(s) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_152), e.context.getString(R.string.settings_153), e.context.getString(R.string.settings_154), s.captionBackground) { e.set(K.captionBackground, it) },
+    PrefItem.Custom(e.context.getString(R.string.settings_155), "") { CaptionPreview(s) },
 )
 
 private fun shortsItems(s: AppSettings, e: SettingsEnv): List<PrefItem> = listOf(
-    PrefItem.Toggle(context.getString(R.string.settings_156), context.getString(R.string.settings_157), context.getString(R.string.settings_158), s.shortsAutoAdvance) { e.set(K.shortsAutoAdvance, it) },
-    PrefItem.Toggle(context.getString(R.string.settings_159), context.getString(R.string.settings_160), context.getString(R.string.settings_161), s.shortsFullscreen) { e.set(K.shortsFullscreen, it) },
-    PrefItem.Toggle(context.getString(R.string.settings_162), context.getString(R.string.settings_163), context.getString(R.string.settings_164), s.shortsInRegularPlayer) { e.set(K.shortsInRegularPlayer, it) },
-    PrefItem.Toggle(context.getString(R.string.settings_165), context.getString(R.string.settings_166), context.getString(R.string.settings_167), s.rydShorts, enabled = s.rydEnabled) { e.set(K.rydShorts, it) },
-    PrefItem.Toggle(context.getString(R.string.settings_029), context.getString(R.string.settings_168), context.getString(R.string.settings_031), s.hideShorts) { e.set(K.hideShorts, it) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_156), e.context.getString(R.string.settings_157), e.context.getString(R.string.settings_158), s.shortsAutoAdvance) { e.set(K.shortsAutoAdvance, it) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_159), e.context.getString(R.string.settings_160), e.context.getString(R.string.settings_161), s.shortsFullscreen) { e.set(K.shortsFullscreen, it) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_162), e.context.getString(R.string.settings_163), e.context.getString(R.string.settings_164), s.shortsInRegularPlayer) { e.set(K.shortsInRegularPlayer, it) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_165), e.context.getString(R.string.settings_166), e.context.getString(R.string.settings_167), s.rydShorts, enabled = s.rydEnabled) { e.set(K.rydShorts, it) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_029), e.context.getString(R.string.settings_168), e.context.getString(R.string.settings_031), s.hideShorts) { e.set(K.hideShorts, it) },
 )
 
 private fun sponsorBlockItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
     val actions = SegmentAction.entries
     val mins = listOf(0f, 1f, 2f, 3f, 5f, 10f)
     val items = mutableListOf<PrefItem>(
-        PrefItem.Toggle(context.getString(R.string.settings_169), context.getString(R.string.settings_170), context.getString(R.string.settings_171), s.sbEnabled) { e.set(K.sbEnabled, it) },
-        PrefItem.Custom(context.getString(R.string.settings_172), context.getString(R.string.settings_173)) {
+        PrefItem.Toggle(e.context.getString(R.string.settings_169), e.context.getString(R.string.settings_170), e.context.getString(R.string.settings_171), s.sbEnabled) { e.set(K.sbEnabled, it) },
+        PrefItem.Custom(e.context.getString(R.string.settings_172), e.context.getString(R.string.settings_173)) {
             Text(
                 "SponsorBlock is a crowdsourced database of sponsor segments, intros and other parts of videos you may want to skip. Videos are looked up by a short hash prefix, so the server never learns what you watch.",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
             )
         },
-        PrefItem.Group(context.getString(R.string.settings_174)),
+        PrefItem.Group(e.context.getString(R.string.settings_174)),
     )
     SbCategory.entries.forEach { cat ->
         items += PrefItem.Choice(
@@ -385,28 +385,28 @@ private fun sponsorBlockItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
         ) { e.scope.launch { e.c.settings.setSbAction(cat, actions[it]) } }
     }
     items += listOf(
-        PrefItem.Group(context.getString(R.string.settings_175)),
-        PrefItem.Toggle(context.getString(R.string.settings_176), context.getString(R.string.settings_177), context.getString(R.string.settings_178), s.sbShowToast, enabled = s.sbEnabled) { e.set(K.sbShowToast, it) },
-        PrefItem.Choice(context.getString(R.string.settings_179), mins.map { if (it == 0f) context.getString(R.string.settings_180) else "${it.toInt()} seconds" }, mins.indexOf(s.sbMinDuration).coerceAtLeast(0), description = context.getString(R.string.settings_181), enabled = s.sbEnabled) { e.set(K.sbMinDuration, mins[it]) },
-        PrefItem.Group(context.getString(R.string.settings_182)),
-        PrefItem.Custom(context.getString(R.string.settings_183), "stats time saved") { SponsorBlockStats(s, e) },
-        PrefItem.Action(context.getString(R.string.settings_184), context.getString(R.string.settings_185), Icons.Outlined.ContentCopy) { e.copy("Private ID", s.sbUserId) },
-        PrefItem.Input(context.getString(R.string.settings_186), "", context.getString(R.string.settings_187), context.getString(R.string.settings_188)) { v ->
+        PrefItem.Group(e.context.getString(R.string.settings_175)),
+        PrefItem.Toggle(e.context.getString(R.string.settings_176), e.context.getString(R.string.settings_177), e.context.getString(R.string.settings_178), s.sbShowToast, enabled = s.sbEnabled) { e.set(K.sbShowToast, it) },
+        PrefItem.Choice(e.context.getString(R.string.settings_179), mins.map { if (it == 0f) e.context.getString(R.string.settings_180) else "${it.toInt()} seconds" }, mins.indexOf(s.sbMinDuration).coerceAtLeast(0), description = e.context.getString(R.string.settings_181), enabled = s.sbEnabled) { e.set(K.sbMinDuration, mins[it]) },
+        PrefItem.Group(e.context.getString(R.string.settings_182)),
+        PrefItem.Custom(e.context.getString(R.string.settings_183), "stats time saved") { SponsorBlockStats(s, e) },
+        PrefItem.Action(e.context.getString(R.string.settings_184), e.context.getString(R.string.settings_185), Icons.Outlined.ContentCopy) { e.copy("Private ID", s.sbUserId) },
+        PrefItem.Input(e.context.getString(R.string.settings_186), "", e.context.getString(R.string.settings_187), e.context.getString(R.string.settings_188)) { v ->
             if (v.length >= 30) e.set(K.sbUserId, v) else e.actions.toast("A private ID has at least 30 characters")
         },
-        PrefItem.Action(context.getString(R.string.settings_189), context.getString(R.string.settings_190), Icons.Outlined.Refresh, confirm = context.getString(R.string.settings_191)) {
+        PrefItem.Action(e.context.getString(R.string.settings_189), e.context.getString(R.string.settings_190), Icons.Outlined.Refresh, confirm = e.context.getString(R.string.settings_191)) {
             e.set(K.sbUserId, SponsorBlock.newUserId()); e.actions.toast("New SponsorBlock ID created")
         },
-        PrefItem.Input(context.getString(R.string.settings_192), s.sbServer, s.sbServer, "https://sponsor.ajay.app") { v -> e.set(K.sbServer, v.ifBlank { AppSettings().sbServer }.trimEnd('/')) },
+        PrefItem.Input(e.context.getString(R.string.settings_192), s.sbServer, s.sbServer, "https://sponsor.ajay.app") { v -> e.set(K.sbServer, v.ifBlank { AppSettings().sbServer }.trimEnd('/')) },
     )
     return items
 }
 
 private fun rydItems(s: AppSettings, e: SettingsEnv): List<PrefItem> = listOf(
-    PrefItem.Toggle(context.getString(R.string.settings_193), context.getString(R.string.settings_194), context.getString(R.string.settings_195), s.rydEnabled) { e.set(K.rydEnabled, it) },
-    PrefItem.Toggle(context.getString(R.string.settings_196), context.getString(R.string.settings_197), context.getString(R.string.settings_198), s.rydPercentage, enabled = s.rydEnabled) { e.set(K.rydPercentage, it) },
-    PrefItem.Toggle(context.getString(R.string.settings_165), context.getString(R.string.settings_199), context.getString(R.string.settings_167), s.rydShorts, enabled = s.rydEnabled) { e.set(K.rydShorts, it) },
-    PrefItem.Custom(context.getString(R.string.settings_200), "returnyoutubedislike.com") {
+    PrefItem.Toggle(e.context.getString(R.string.settings_193), e.context.getString(R.string.settings_194), e.context.getString(R.string.settings_195), s.rydEnabled) { e.set(K.rydEnabled, it) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_196), e.context.getString(R.string.settings_197), e.context.getString(R.string.settings_198), s.rydPercentage, enabled = s.rydEnabled) { e.set(K.rydPercentage, it) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_165), e.context.getString(R.string.settings_199), e.context.getString(R.string.settings_167), s.rydShorts, enabled = s.rydEnabled) { e.set(K.rydShorts, it) },
+    PrefItem.Custom(e.context.getString(R.string.settings_200), "returnyoutubedislike.com") {
         Text(
             "Dislike counts come from returnyoutubedislikeapi.com. They're estimated from archived data and extension users' votes, so they aren't exact.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -416,36 +416,36 @@ private fun rydItems(s: AppSettings, e: SettingsEnv): List<PrefItem> = listOf(
 )
 
 private fun deArrowItems(s: AppSettings, e: SettingsEnv): List<PrefItem> = listOf(
-    PrefItem.Toggle(context.getString(R.string.settings_201), context.getString(R.string.settings_202), context.getString(R.string.settings_203), s.daTitles) { e.set(K.daTitles, it) },
-    PrefItem.Toggle(context.getString(R.string.settings_204), context.getString(R.string.settings_205), context.getString(R.string.settings_206), s.daThumbnails) { e.set(K.daThumbnails, it) },
-    PrefItem.Group(context.getString(R.string.settings_207)),
-    PrefItem.Input(context.getString(R.string.settings_208), s.daServer, s.daServer, "https://sponsor.ajay.app") { e.set(K.daServer, it.ifBlank { AppSettings().daServer }.trimEnd('/')) },
-    PrefItem.Input(context.getString(R.string.settings_209), s.daThumbServer, s.daThumbServer, "https://dearrow-thumb.ajay.app") { e.set(K.daThumbServer, it.ifBlank { AppSettings().daThumbServer }.trimEnd('/')) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_201), e.context.getString(R.string.settings_202), e.context.getString(R.string.settings_203), s.daTitles) { e.set(K.daTitles, it) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_204), e.context.getString(R.string.settings_205), e.context.getString(R.string.settings_206), s.daThumbnails) { e.set(K.daThumbnails, it) },
+    PrefItem.Group(e.context.getString(R.string.settings_207)),
+    PrefItem.Input(e.context.getString(R.string.settings_208), s.daServer, s.daServer, "https://sponsor.ajay.app") { e.set(K.daServer, it.ifBlank { AppSettings().daServer }.trimEnd('/')) },
+    PrefItem.Input(e.context.getString(R.string.settings_209), s.daThumbServer, s.daThumbServer, "https://dearrow-thumb.ajay.app") { e.set(K.daThumbServer, it.ifBlank { AppSettings().daThumbServer }.trimEnd('/')) },
 )
 
 private fun downloadItems(s: AppSettings, e: SettingsEnv): List<PrefItem> = listOf(
-    PrefItem.Choice(context.getString(R.string.settings_210), DL_QUALITIES.map { it.second }, qualityIndex(DL_QUALITIES, s.dlQuality), description = context.getString(R.string.settings_211)) { e.set(K.dlQuality, DL_QUALITIES[it].first) },
-    PrefItem.Toggle(context.getString(R.string.settings_100), context.getString(R.string.settings_212), context.getString(R.string.settings_213), s.dlAudioOnly) { e.set(K.dlAudioOnly, it) },
-    PrefItem.Toggle(context.getString(R.string.settings_214), context.getString(R.string.settings_215), context.getString(R.string.settings_216), s.dlWifiOnly) { e.set(K.dlWifiOnly, it) },
+    PrefItem.Choice(e.context.getString(R.string.settings_210), DL_QUALITIES.map { it.second }, qualityIndex(DL_QUALITIES, s.dlQuality), description = e.context.getString(R.string.settings_211)) { e.set(K.dlQuality, DL_QUALITIES[it].first) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_100), e.context.getString(R.string.settings_212), e.context.getString(R.string.settings_213), s.dlAudioOnly) { e.set(K.dlAudioOnly, it) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_214), e.context.getString(R.string.settings_215), e.context.getString(R.string.settings_216), s.dlWifiOnly) { e.set(K.dlWifiOnly, it) },
     PrefItem.Toggle(
-        context.getString(R.string.settings_217), context.getString(R.string.settings_218), context.getString(R.string.settings_219),
+        e.context.getString(R.string.settings_217), e.context.getString(R.string.settings_218), e.context.getString(R.string.settings_219),
         s.dlPublicFolder, enabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q,
     ) { e.set(K.dlPublicFolder, it) },
-    PrefItem.Action(context.getString(R.string.settings_220), null, Icons.AutoMirrored.Outlined.ArrowForward) { e.actions.openDownloads() },
+    PrefItem.Action(e.context.getString(R.string.settings_220), null, Icons.AutoMirrored.Outlined.ArrowForward) { e.actions.openDownloads() },
 )
 
 private fun privacyItems(s: AppSettings, e: SettingsEnv): List<PrefItem> = listOf(
-    PrefItem.Group(context.getString(R.string.settings_221)),
-    PrefItem.Toggle(context.getString(R.string.settings_222), context.getString(R.string.settings_223), context.getString(R.string.settings_224), s.saveWatchHistory) { e.set(K.saveWatchHistory, it) },
-    PrefItem.Action(context.getString(R.string.settings_225), context.getString(R.string.settings_226), Icons.Outlined.DeleteOutline, destructive = true, confirm = context.getString(R.string.settings_227)) {
+    PrefItem.Group(e.context.getString(R.string.settings_221)),
+    PrefItem.Toggle(e.context.getString(R.string.settings_222), e.context.getString(R.string.settings_223), e.context.getString(R.string.settings_224), s.saveWatchHistory) { e.set(K.saveWatchHistory, it) },
+    PrefItem.Action(e.context.getString(R.string.settings_225), e.context.getString(R.string.settings_226), Icons.Outlined.DeleteOutline, destructive = true, confirm = e.context.getString(R.string.settings_227)) {
         e.scope.launch { e.c.library.clearHistory(); e.actions.toast("Watch history cleared") }
     },
-    PrefItem.Group(context.getString(R.string.settings_228)),
-    PrefItem.Toggle(context.getString(R.string.settings_229), context.getString(R.string.settings_230), context.getString(R.string.settings_231), s.saveSearchHistory) { e.set(K.saveSearchHistory, it) },
-    PrefItem.Action(context.getString(R.string.settings_232), null, Icons.Outlined.DeleteOutline, destructive = true, confirm = context.getString(R.string.settings_233)) {
+    PrefItem.Group(e.context.getString(R.string.settings_228)),
+    PrefItem.Toggle(e.context.getString(R.string.settings_229), e.context.getString(R.string.settings_230), e.context.getString(R.string.settings_231), s.saveSearchHistory) { e.set(K.saveSearchHistory, it) },
+    PrefItem.Action(e.context.getString(R.string.settings_232), null, Icons.Outlined.DeleteOutline, destructive = true, confirm = e.context.getString(R.string.settings_233)) {
         e.scope.launch { e.c.library.clearSearches(); e.actions.toast("Search history cleared") }
     },
-    PrefItem.Custom(context.getString(R.string.settings_234), "account google") {
+    PrefItem.Custom(e.context.getString(R.string.settings_234), "account google") {
         Text(
             "Stream Tube has no account. Everything (subscriptions, history, playlists) stays on this device. Video pages are fetched straight from YouTube; SponsorBlock and DeArrow use hash prefixes so they don't learn what you watch.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -455,24 +455,24 @@ private fun privacyItems(s: AppSettings, e: SettingsEnv): List<PrefItem> = listO
 )
 
 private fun backupItems(e: SettingsEnv): List<PrefItem> = listOf(
-    PrefItem.Group(context.getString(R.string.settings_235)),
-    PrefItem.Action(context.getString(R.string.settings_236), context.getString(R.string.settings_237), Icons.Outlined.FileDownload) { e.pickImport() },
-    PrefItem.Action(context.getString(R.string.settings_238), context.getString(R.string.settings_239), Icons.Outlined.RestartAlt) { e.pickRestore() },
-    PrefItem.Group(context.getString(R.string.settings_240)),
-    PrefItem.Action(context.getString(R.string.settings_241), context.getString(R.string.settings_242), Icons.Outlined.FileUpload) { e.export(ExportKind.NewPipe) },
-    PrefItem.Action(context.getString(R.string.settings_243), context.getString(R.string.settings_244), Icons.Outlined.FileUpload) { e.export(ExportKind.Opml) },
-    PrefItem.Action(context.getString(R.string.settings_245), context.getString(R.string.settings_246), Icons.Outlined.FileUpload) { e.export(ExportKind.Takeout) },
-    PrefItem.Action(context.getString(R.string.settings_247), context.getString(R.string.settings_248), Icons.Outlined.FileUpload) { e.export(ExportKind.Full) },
+    PrefItem.Group(e.context.getString(R.string.settings_235)),
+    PrefItem.Action(e.context.getString(R.string.settings_236), e.context.getString(R.string.settings_237), Icons.Outlined.FileDownload) { e.pickImport() },
+    PrefItem.Action(e.context.getString(R.string.settings_238), e.context.getString(R.string.settings_239), Icons.Outlined.RestartAlt) { e.pickRestore() },
+    PrefItem.Group(e.context.getString(R.string.settings_240)),
+    PrefItem.Action(e.context.getString(R.string.settings_241), e.context.getString(R.string.settings_242), Icons.Outlined.FileUpload) { e.export(ExportKind.NewPipe) },
+    PrefItem.Action(e.context.getString(R.string.settings_243), e.context.getString(R.string.settings_244), Icons.Outlined.FileUpload) { e.export(ExportKind.Opml) },
+    PrefItem.Action(e.context.getString(R.string.settings_245), e.context.getString(R.string.settings_246), Icons.Outlined.FileUpload) { e.export(ExportKind.Takeout) },
+    PrefItem.Action(e.context.getString(R.string.settings_247), e.context.getString(R.string.settings_248), Icons.Outlined.FileUpload) { e.export(ExportKind.Full) },
 )
 
 private fun networkItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
-    val types = listOf("none" to context.getString(R.string.settings_extra_018), "http" to context.getString(R.string.settings_extra_019), "socks" to context.getString(R.string.settings_extra_020))
+    val types = listOf("none" to e.context.getString(R.string.settings_extra_018), "http" to e.context.getString(R.string.settings_extra_019), "socks" to e.context.getString(R.string.settings_extra_020))
     return listOf(
-        PrefItem.Toggle(context.getString(R.string.settings_249), context.getString(R.string.settings_250), context.getString(R.string.settings_251), s.ipv4Only) { e.set(K.ipv4Only, it) },
-        PrefItem.Group(context.getString(R.string.settings_252)),
-        PrefItem.Choice(context.getString(R.string.settings_253), types.map { it.second }, idx(types, s.proxyType)) { e.set(K.proxyType, types[it].first) },
-        PrefItem.Input(context.getString(R.string.settings_254), s.proxyHost, s.proxyHost.ifBlank { context.getString(R.string.settings_255) }, "127.0.0.1", enabled = s.proxyType != "none") { e.set(K.proxyHost, it) },
-        PrefItem.Input(context.getString(R.string.settings_256), if (s.proxyPort > 0) s.proxyPort.toString() else "", if (s.proxyPort > 0) s.proxyPort.toString() else context.getString(R.string.settings_255), "8080", numeric = true, enabled = s.proxyType != "none") {
+        PrefItem.Toggle(e.context.getString(R.string.settings_249), e.context.getString(R.string.settings_250), e.context.getString(R.string.settings_251), s.ipv4Only) { e.set(K.ipv4Only, it) },
+        PrefItem.Group(e.context.getString(R.string.settings_252)),
+        PrefItem.Choice(e.context.getString(R.string.settings_253), types.map { it.second }, idx(types, s.proxyType)) { e.set(K.proxyType, types[it].first) },
+        PrefItem.Input(e.context.getString(R.string.settings_254), s.proxyHost, s.proxyHost.ifBlank { e.context.getString(R.string.settings_255) }, "127.0.0.1", enabled = s.proxyType != "none") { e.set(K.proxyHost, it) },
+        PrefItem.Input(e.context.getString(R.string.settings_256), if (s.proxyPort > 0) s.proxyPort.toString() else "", if (s.proxyPort > 0) s.proxyPort.toString() else e.context.getString(R.string.settings_255), "8080", numeric = true, enabled = s.proxyType != "none") {
             e.set(K.proxyPort, it.toIntOrNull()?.coerceIn(0, 65535) ?: 0)
         },
     )
@@ -480,18 +480,18 @@ private fun networkItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
 
 private fun aboutItems(s: AppSettings, e: SettingsEnv): List<PrefItem> = listOf(
     PrefItem.Custom("Stream Tube", "version") { AboutHeader() },
-    PrefItem.Group(context.getString(R.string.settings_257)),
-    PrefItem.Custom(context.getString(R.string.settings_258), "check update") { UpdateStatusRow(e) },
-    PrefItem.Toggle(context.getString(R.string.settings_259), context.getString(R.string.settings_260), context.getString(R.string.settings_261), s.checkUpdates) { e.set(K.checkUpdates, it) },
-    PrefItem.Toggle(context.getString(R.string.settings_262), context.getString(R.string.settings_263), context.getString(R.string.settings_264), s.deleteApkAfterInstall) { e.set(K.deleteApkAfterInstall, it) },
-    PrefItem.Group(context.getString(R.string.settings_265)),
-    PrefItem.Action(context.getString(R.string.settings_266), context.getString(R.string.settings_267)) { e.actions.openUrl("https://github.com/TeamNewPipe/NewPipeExtractor") },
+    PrefItem.Group(e.context.getString(R.string.settings_257)),
+    PrefItem.Custom(e.context.getString(R.string.settings_258), "check update") { UpdateStatusRow(e) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_259), e.context.getString(R.string.settings_260), e.context.getString(R.string.settings_261), s.checkUpdates) { e.set(K.checkUpdates, it) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_262), e.context.getString(R.string.settings_263), e.context.getString(R.string.settings_264), s.deleteApkAfterInstall) { e.set(K.deleteApkAfterInstall, it) },
+    PrefItem.Group(e.context.getString(R.string.settings_265)),
+    PrefItem.Action(e.context.getString(R.string.settings_266), e.context.getString(R.string.settings_267)) { e.actions.openUrl("https://github.com/TeamNewPipe/NewPipeExtractor") },
     PrefItem.Action("SponsorBlock", "sponsor.ajay.app") { e.actions.openUrl("https://sponsor.ajay.app") },
     PrefItem.Action("Return YouTube Dislike", "returnyoutubedislike.com") { e.actions.openUrl("https://returnyoutubedislike.com") },
     PrefItem.Action("DeArrow", "dearrow.ajay.app") { e.actions.openUrl("https://dearrow.ajay.app") },
-    PrefItem.Action(context.getString(R.string.settings_268), context.getString(R.string.settings_269)) {},
-    PrefItem.Group(context.getString(R.string.settings_270)),
-    PrefItem.Action(context.getString(R.string.settings_271), context.getString(R.string.settings_272), Icons.Outlined.RestartAlt, destructive = true, confirm = context.getString(R.string.settings_273)) {
+    PrefItem.Action(e.context.getString(R.string.settings_268), e.context.getString(R.string.settings_269)) {},
+    PrefItem.Group(e.context.getString(R.string.settings_270)),
+    PrefItem.Action(e.context.getString(R.string.settings_271), e.context.getString(R.string.settings_272), Icons.Outlined.RestartAlt, destructive = true, confirm = e.context.getString(R.string.settings_273)) {
         e.scope.launch {
             val id = e.c.settings.current.sbUserId
             e.c.settings.resetAll()
