@@ -65,6 +65,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.streamtube.app.R
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -210,13 +212,13 @@ fun SearchScreen(initial: String?) {
                     modifier = Modifier.weight(1f).focusRequester(focus).onFocusChanged { if (it.isFocused) editing = true },
                     decorationBox = { inner ->
                         Box(contentAlignment = Alignment.CenterStart) {
-                            if (field.text.isEmpty()) Text("Search or paste a YouTube link", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
+                            if (field.text.isEmpty()) Text(stringResource(R.string.search_hint), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
                             inner()
                         }
                     },
                 )
                 if (field.text.isNotEmpty()) IconButton(onClick = { field = TextFieldValue(""); vm.input.value = ""; editing = true; focus.requestFocus() }) {
-                    Icon(Icons.Filled.Close, "Clear", Modifier.size(20.dp))
+                    Icon(Icons.Filled.Close, stringResource(R.string.action_clear), Modifier.size(20.dp))
                 }
             }
         }
@@ -233,9 +235,9 @@ fun SearchScreen(initial: String?) {
         AlertDialog(
             onDismissRequest = { confirmDelete = null },
             title = { Text(q) },
-            text = { Text("Remove from search history?") },
-            confirmButton = { TextButton(onClick = { vm.deleteHistory(q); confirmDelete = null }) { Text("Remove") } },
-            dismissButton = { TextButton(onClick = { confirmDelete = null }) { Text("Cancel") } },
+            text = { Text(stringResource(R.string.search_remove_history_title)) },
+            confirmButton = { TextButton(onClick = { vm.deleteHistory(q); confirmDelete = null }) { Text(stringResource(R.string.action_remove)) } },
+            dismissButton = { TextButton(onClick = { confirmDelete = null }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
 }
@@ -292,7 +294,7 @@ private fun Results(vm: SearchViewModel) {
         when {
             state.loading && state.items.isEmpty() -> Column { repeat(4) { VideoCardSkeleton() } }
             state.error != null && state.items.isEmpty() -> ErrorState(state.error!!, onRetry = { vm.retry() })
-            state.loaded && items.isEmpty() -> StateMessage(Icons.Outlined.SearchOff, "No results", "Try different keywords or remove filters.")
+            state.loaded && items.isEmpty() -> StateMessage(Icons.Outlined.SearchOff, stringResource(R.string.search_no_results), stringResource(R.string.search_try_other_terms))
             else -> LazyColumn(state = listState, contentPadding = PaddingValues(bottom = 16.dp)) {
                 items(items, key = { it.key }) { item ->
                     when (item) {
@@ -318,7 +320,7 @@ private fun FilterButton(active: Int, onClick: () -> Unit) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             val tint = if (active > 0) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.onSurface
-            Icon(Icons.Outlined.Tune, "Search filters", Modifier.size(18.dp), tint = tint)
+            Icon(Icons.Outlined.Tune, stringResource(R.string.search_filters), Modifier.size(18.dp), tint = tint)
             if (active > 0) { Spacer(Modifier.width(4.dp)); Text("$active", style = MaterialTheme.typography.labelLarge, color = tint) }
         }
     }

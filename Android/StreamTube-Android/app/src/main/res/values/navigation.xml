@@ -18,4 +18,18 @@
     <string name="home_empty">Nothing here yet</string>
     <string name="home_subscribe">Subscribe to channels and their new videos from the last two weeks show up here.</string>
     <string name="home_refresh">Pull down to refresh.</string>
+    <string name="search_hint">Search or paste a YouTube link</string>
+    <string name="action_clear">Clear</string>
+    <string name="search_remove_history_title">Remove from search history?</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="search_no_results">No results</string>
+    <string name="search_try_other_terms">Try different keywords or remove filters.</string>
+    <string name="search_filters">Search filters</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_ok">OK</string>
+    <string name="settings_accent_color">Accent color</string>
+    <string name="settings_custom">Custom</string>
+    <string name="settings_wallpaper_colors">Using your wallpaper colors</string>
 </resources>

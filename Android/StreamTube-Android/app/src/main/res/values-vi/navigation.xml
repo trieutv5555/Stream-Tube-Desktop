@@ -18,4 +18,18 @@
     <string name="home_empty">Chưa có nội dung</string>
     <string name="home_subscribe">Đăng ký các kênh để xem video mới của họ trong hai tuần gần đây tại đây.</string>
     <string name="home_refresh">Kéo xuống để làm mới.</string>
+    <string name="search_hint">Tìm kiếm hoặc dán liên kết YouTube</string>
+    <string name="action_clear">Xóa</string>
+    <string name="search_remove_history_title">Xóa mục này khỏi lịch sử tìm kiếm?</string>
+    <string name="action_remove">Xóa</string>
+    <string name="action_cancel">Hủy</string>
+    <string name="search_no_results">Không có kết quả</string>
+    <string name="search_try_other_terms">Hãy thử từ khóa khác hoặc bỏ bớt bộ lọc.</string>
+    <string name="search_filters">Bộ lọc tìm kiếm</string>
+    <string name="action_save">Lưu</string>
+    <string name="action_delete">Xóa</string>
+    <string name="action_ok">OK</string>
+    <string name="settings_accent_color">Màu nhấn</string>
+    <string name="settings_custom">Tùy chỉnh</string>
+    <string name="settings_wallpaper_colors">Đang dùng màu từ hình nền</string>
 </resources>
