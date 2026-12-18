@@ -146,7 +146,7 @@ fun PlayerSettingsSheet(
                         Header(stringResource(R.string.player_sleep_timer), isLandscape) { page = Page.Main }
                         Choice(stringResource(R.string.player_off), null, state.sleepAt == 0L && !state.sleepAtEnd, isLandscape) { manager.setSleepTimer(0); onDismiss() }
                         listOf(10, 15, 20, 30, 45, 60).forEach { m -> Choice(stringResource(R.string.player_minutes, m), null, false, isLandscape) { manager.setSleepTimer(m); onDismiss() } }
-                        Choice("End of video", null, state.sleepAtEnd, isLandscape) { manager.setSleepTimer(-1); onDismiss() }
+                        Choice(stringResource(R.string.player_end_of_video), null, state.sleepAtEnd, isLandscape) { manager.setSleepTimer(-1); onDismiss() }
                     }
                 }
             }
