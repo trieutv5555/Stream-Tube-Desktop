@@ -139,4 +139,11 @@
     <string name="player_skip_highlight">Bỏ qua đến đoạn nổi bật</string>
     <string name="player_skip_segment">Bỏ qua phân đoạn</string>
     <string name="player_seconds">%1$d giây</string>
+    <string name="action_rename">Đổi tên</string>
+    <string name="playlist_share_youtube_link">Chia sẻ bằng liên kết YouTube</string>
+    <string name="playlist_remove_all_videos">Xóa tất cả video</string>
+    <string name="playlist_delete">Xóa danh sách phát</string>
+    <string name="playlist_play_all">Phát tất cả</string>
+    <string name="playlist_shuffle">Phát ngẫu nhiên</string>
+    <string name="playlist_rename">Đổi tên danh sách phát</string>
 </resources>
