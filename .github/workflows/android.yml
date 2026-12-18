@@ -26,6 +26,14 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v5
 
+      - name: Check Android translation resources
+        run: python3 scripts/check_android_localization.py
+
+      - name: Build debug APK (PR validation)
+        if: github.event_name == 'pull_request'
+        working-directory: Android/StreamTube-Android
+        run: ./gradlew assembleDebug --no-daemon --build-cache
+
       - name: Decode and normalize release keystore
         if: github.event_name != 'pull_request'
         env:
