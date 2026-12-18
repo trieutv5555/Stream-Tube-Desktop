@@ -152,6 +152,7 @@ fun PlayerControls(
     val settings = LocalSettings.current
     val progress by manager.progress.collectAsState()
     val context = LocalContext.current
+    val autoplayDescription = stringResource(R.string.player_autoplay)
     var visible by remember { mutableStateOf(true) }
     var interaction by remember { mutableIntStateOf(0) }
     var scrubMs by remember { mutableStateOf<Long?>(null) }
@@ -379,7 +380,7 @@ fun PlayerControls(
                                 uncheckedTrackColor = Color.White.copy(alpha = 0.2f), uncheckedThumbColor = Color.White.copy(alpha = 0.9f),
                                 uncheckedIconColor = Color.Black, uncheckedBorderColor = Color.Transparent,
                             ),
-                            modifier = Modifier.scale(0.72f).semantics { contentDescription = stringResource(R.string.player_autoplay) },
+                            modifier = Modifier.scale(0.72f).semantics { contentDescription = autoplayDescription },
                         )
                     }
                     IconButton(onClick = {
