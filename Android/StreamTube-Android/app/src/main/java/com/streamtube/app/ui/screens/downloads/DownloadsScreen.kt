@@ -54,6 +54,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.streamtube.app.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -69,15 +71,15 @@ import com.streamtube.app.ui.theme.StreamTubeTheme
 import com.streamtube.app.util.Format
 import kotlinx.coroutines.launch
 
-internal fun statusText(d: DownloadEntity): String = when (d.status) {
-    DownloadEntity.QUEUED -> "Waiting to download…"
+internal fun statusText(d: DownloadEntity, context: android.content.Context): String = when (d.status) {
+    DownloadEntity.QUEUED -> context.getString(R.string.download_waiting)
     DownloadEntity.RUNNING -> buildString {
         append("${(d.progress * 100).toInt()}%")
         if (d.totalBytes > 0) append(" of ${Format.bytes(d.totalBytes)}")
     }
-    DownloadEntity.MERGING -> "Finishing…"
+    DownloadEntity.MERGING -> context.getString(R.string.download_finishing)
     DownloadEntity.DONE -> Format.meta(d.qualityLabel, if (d.totalBytes > 0) Format.bytes(d.totalBytes) else null)
-    DownloadEntity.FAILED -> d.error ?: "Download failed"
+    DownloadEntity.FAILED -> d.error ?: context.getString(R.string.download_failed)
     else -> d.status
 }
 
@@ -95,8 +97,8 @@ fun DownloadsScreen() {
         val uri = c.downloads.uriFor(d) ?: return
         val intent = Intent(Intent.ACTION_VIEW).setDataAndType(uri, d.mimeType ?: if (d.audioOnly) "audio/*" else "video/*")
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
-        try { context.startActivity(Intent.createChooser(intent, "Open with").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-        catch (_: ActivityNotFoundException) { actions.toast("No app can open this file") }
+        try { context.startActivity(Intent.createChooser(intent, context.getString(R.string.download_open_with)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+        catch (_: ActivityNotFoundException) { actions.toast(context.getString(R.string.download_no_app)) }
     }
 
     fun shareFile(d: DownloadEntity) {
@@ -107,16 +109,16 @@ fun DownloadsScreen() {
     }
 
     Column(Modifier.fillMaxSize()) {
-        BackTopBar("Downloads", list?.let { l -> l.count { it.status == DownloadEntity.DONE }.takeIf { it > 0 }?.let { "$it downloaded • ${Format.bytes(l.filter { d -> d.status == DownloadEntity.DONE }.sumOf { d -> d.totalBytes })}" } })
+        BackTopBar(stringResource(R.string.downloads_title), list?.let { l -> l.count { it.status == DownloadEntity.DONE }.takeIf { it > 0 }?.let { "$it downloaded • ${Format.bytes(l.filter { d -> d.status == DownloadEntity.DONE }.sumOf { d -> d.totalBytes })}" } })
         val all = list
-        if (all != null && all.isNotEmpty()) ChipRow(listOf("All", "Videos", "Audio"), chip, { chip = it }, Modifier.padding(bottom = 6.dp))
+        if (all != null && all.isNotEmpty()) ChipRow(listOf(stringResource(R.string.filter_all), stringResource(R.string.download_videos), stringResource(R.string.download_audio)), chip, { chip = it }, Modifier.padding(bottom = 6.dp))
         val shown = remember(all, chip) {
             all.orEmpty().filter { when (chip) { 1 -> !it.audioOnly; 2 -> it.audioOnly; else -> true } }
         }
         when {
             all == null -> Unit
             shown.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                StateMessage(Icons.Outlined.Download, "No downloads", "Download videos or audio from the menu of any video, or from the watch page.")
+                StateMessage(Icons.Outlined.Download, stringResource(R.string.download_empty_title), stringResource(R.string.download_empty_message))
             }
             else -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
                 items(shown, key = { it.id }) { d ->
@@ -143,10 +145,10 @@ fun DownloadsScreen() {
     confirmDelete?.let { d ->
         AlertDialog(
             onDismissRequest = { confirmDelete = null },
-            title = { Text(if (d.status == DownloadEntity.DONE) "Delete download?" else "Cancel download?") },
+            title = { Text(stringResource(if (d.status == DownloadEntity.DONE) R.string.download_delete_title else R.string.download_cancel_title)) },
             text = { Text("\"${d.title}\" will be removed from this device.") },
-            confirmButton = { TextButton(onClick = { confirmDelete = null; scope.launch { c.downloads.delete(d) } }) { Text("Delete") } },
-            dismissButton = { TextButton(onClick = { confirmDelete = null }) { Text("Keep") } },
+            confirmButton = { TextButton(onClick = { confirmDelete = null; scope.launch { c.downloads.delete(d) } }) { Text(stringResource(R.string.action_delete)) } },
+            dismissButton = { TextButton(onClick = { confirmDelete = null }) { Text(stringResource(R.string.action_keep)) } },
         )
     }
 }
@@ -175,7 +177,7 @@ private fun DownloadRow(
                 Icon(if (failed) Icons.Outlined.ErrorOutline else Icons.Outlined.Download, null, tint = Color.White)
             } else {
                 Box(Modifier.align(Alignment.BottomEnd).padding(4.dp).background(Color.Black.copy(alpha = 0.75f), RoundedCornerShape(4.dp)).padding(horizontal = 4.dp, vertical = 1.dp)) {
-                    if (d.audioOnly) Icon(Icons.Outlined.Headphones, "Audio", tint = Color.White, modifier = Modifier.size(14.dp))
+                    if (d.audioOnly) Icon(Icons.Outlined.Headphones, stringResource(R.string.download_audio), tint = Color.White, modifier = Modifier.size(14.dp))
                     else Text(Format.duration(d.durationSec), color = Color.White, style = MaterialTheme.typography.labelSmall)
                 }
             }
@@ -193,7 +195,7 @@ private fun DownloadRow(
                         else LinearProgressIndicator(Modifier.fillMaxWidth().padding(vertical = 4.dp))
                     }
                     Text(
-                        statusText(d), style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                        statusText(d, LocalContext.current), style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis,
                         color = if (failed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                         fontWeight = if (failed) FontWeight.Medium else FontWeight.Normal,
                     )
@@ -201,15 +203,15 @@ private fun DownloadRow(
             }
         }
         Box {
-            IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, "More", Modifier.size(20.dp)) }
+            IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, stringResource(R.string.action_more), Modifier.size(20.dp)) }
             DropdownMenu(menu, { menu = false }) {
                 if (done) {
-                    DropdownMenuItem({ Text("Play") }, { menu = false; onOpen() }, leadingIcon = { Icon(Icons.Outlined.PlayArrow, null) })
-                    DropdownMenuItem({ Text("Open with…") }, { menu = false; onOpenExternally() }, leadingIcon = { Icon(Icons.AutoMirrored.Outlined.OpenInNew, null) })
-                    DropdownMenuItem({ Text("Share file") }, { menu = false; onShare() }, leadingIcon = { Icon(Icons.Outlined.Share, null) })
+                    DropdownMenuItem({ Text(stringResource(R.string.action_play)) }, { menu = false; onOpen() }, leadingIcon = { Icon(Icons.Outlined.PlayArrow, null) })
+                    DropdownMenuItem({ Text(stringResource(R.string.download_open_with)) }, { menu = false; onOpenExternally() }, leadingIcon = { Icon(Icons.AutoMirrored.Outlined.OpenInNew, null) })
+                    DropdownMenuItem({ Text(stringResource(R.string.download_share_file)) }, { menu = false; onShare() }, leadingIcon = { Icon(Icons.Outlined.Share, null) })
                 }
-                if (failed) DropdownMenuItem({ Text("Retry") }, { menu = false; onRetry() }, leadingIcon = { Icon(Icons.Outlined.Refresh, null) })
-                DropdownMenuItem({ Text(if (done || failed) "Delete" else "Cancel") }, { menu = false; onDelete() }, leadingIcon = { Icon(Icons.Outlined.Delete, null) })
+                if (failed) DropdownMenuItem({ Text(stringResource(R.string.action_retry)) }, { menu = false; onRetry() }, leadingIcon = { Icon(Icons.Outlined.Refresh, null) })
+                DropdownMenuItem({ Text(stringResource(if (done || failed) R.string.action_delete else R.string.action_cancel)) }, { menu = false; onDelete() }, leadingIcon = { Icon(Icons.Outlined.Delete, null) })
             }
         }
     }
