@@ -135,4 +135,8 @@
     <string name="comments_empty">No comments yet. Start the conversation.</string>
     <string name="comment_delete_title">Delete comment?</string>
     <string name="comment_delete_message">Delete your comment permanently?</string>
+    <string name="player_autoplay">Autoplay</string>
+    <string name="player_skip_highlight">Skip to highlight</string>
+    <string name="player_skip_segment">Skip segment</string>
+    <string name="player_seconds">%1$d seconds</string>
 </resources>

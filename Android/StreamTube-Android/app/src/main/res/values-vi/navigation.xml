@@ -135,4 +135,8 @@
     <string name="comments_empty">Chưa có bình luận. Hãy bắt đầu cuộc trò chuyện.</string>
     <string name="comment_delete_title">Xóa bình luận?</string>
     <string name="comment_delete_message">Bạn có chắc muốn xóa vĩnh viễn bình luận này?</string>
+    <string name="player_autoplay">Tự động phát</string>
+    <string name="player_skip_highlight">Bỏ qua đến đoạn nổi bật</string>
+    <string name="player_skip_segment">Bỏ qua phân đoạn</string>
+    <string name="player_seconds">%1$d giây</string>
 </resources>

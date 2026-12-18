@@ -98,6 +98,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.streamtube.app.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
@@ -377,7 +379,7 @@ fun PlayerControls(
                                 uncheckedTrackColor = Color.White.copy(alpha = 0.2f), uncheckedThumbColor = Color.White.copy(alpha = 0.9f),
                                 uncheckedIconColor = Color.Black, uncheckedBorderColor = Color.Transparent,
                             ),
-                            modifier = Modifier.scale(0.72f).semantics { contentDescription = "Autoplay" },
+                            modifier = Modifier.scale(0.72f).semantics { contentDescription = stringResource(R.string.player_autoplay) },
                         )
                     }
                     IconButton(onClick = {
@@ -510,7 +512,7 @@ fun PlayerControls(
                 Row(Modifier.padding(start = 12.dp, end = 8.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(8.dp).clip(CircleShape).background(Color(seg?.category?.color ?: 0xFF00D400)))
                     Spacer(Modifier.width(8.dp))
-                    Text(if (seg?.isHighlight == true) "Skip to highlight" else "Skip ${seg?.category?.label?.lowercase() ?: "segment"}", fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                    Text(if (seg?.isHighlight == true) stringResource(R.string.player_skip_highlight) else stringResource(R.string.player_skip_segment), fontSize = 14.sp, fontWeight = FontWeight.Medium)
                     Icon(Icons.Rounded.KeyboardDoubleArrowRight, null, Modifier.size(20.dp))
                 }
             }
@@ -521,7 +523,7 @@ fun PlayerControls(
             Column(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.85f)).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                 Text(err, color = Color.White, style = MaterialTheme.typography.bodyMedium, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                 Spacer(Modifier.height(12.dp))
-                TextButton(onClick = { manager.retry() }) { Text("Retry", color = Color.White, fontWeight = FontWeight.SemiBold) }
+                TextButton(onClick = { manager.retry() }) { Text(stringResource(R.string.action_retry), color = Color.White, fontWeight = FontWeight.SemiBold) }
             }
         }
     }
@@ -534,7 +536,7 @@ private fun SeekRipple(seconds: Int, forward: Boolean) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Chevrons(forward)
             Spacer(Modifier.height(4.dp))
-            Text("$seconds seconds", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+            Text(stringResource(R.string.player_seconds, seconds), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Medium)
         }
     }
 }
