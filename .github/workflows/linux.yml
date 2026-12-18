@@ -11,6 +11,8 @@ on:
       - "Android/**"
       - "ANDROID_LOCALIZATION.md"
       - "scripts/check_android_localization.py"
+      - "scripts/check_android_hardcoded_strings.py"
+      - "scripts/android_localization_baseline.txt"
       - "docs/screenshots/android*.png"
       - ".github/workflows/android.yml"
       - ".github/workflows/android-release.yml"
