@@ -36,7 +36,7 @@ jobs:
           script: |
             const branch = process.env.TARGET_BRANCH;
             const tag = process.env.RELEASE_TAG;
-            if (!/^android-v\\d+\\.\\d+\\.\\d+$/.test(tag)) {
+            if (!/^android-v\d+\.\d+\.\d+$/.test(tag)) {
               core.setFailed("Invalid tag. Expected android-vMAJOR.MINOR.PATCH.");
               return;
             }
@@ -51,7 +51,7 @@ jobs:
               ref: branch
             });
             const source = Buffer.from(file.data.content, "base64").toString("utf8");
-            const match = source.match(/versionName\\s*=\\s*"([^"]+)"/);
+            const match = source.match(/versionName\s*=\s*"([^"]+)"/);
             if (!match) {
               core.setFailed("Could not read versionName from the selected branch.");
               return;
