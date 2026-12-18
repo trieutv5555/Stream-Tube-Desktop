@@ -68,11 +68,25 @@ jobs:
               ref: `heads/${branch}`
             });
             const sha = branchRef.data.object.sha;
-            await github.rest.git.createRef({
-              ...context.repo,
-              ref: `refs/tags/${tag}`,
-              sha
-            });
+            try {
+              const existing = await github.rest.git.getRef({
+                ...context.repo,
+                ref: `tags/${tag}`
+              });
+              if (existing.data.object.sha !== sha) {
+                core.setFailed(`Tag ${tag} already exists but points to a different commit.`);
+                return;
+              }
+              core.info(`Tag ${tag} already exists at the requested commit; continuing release build.`);
+            } catch (error) {
+              if (error.status !== 404) throw error;
+              await github.rest.git.createRef({
+                ...context.repo,
+                ref: `refs/tags/${tag}`,
+                sha
+              });
+              core.info(`Created tag ${tag} at ${sha}`);
+            }
             core.setOutput("tag", tag);
             core.setOutput("sha", sha);
             core.info(`Created ${tag} at ${sha}`);
