@@ -5,6 +5,16 @@ on:
     branches: [main]
     paths: ["src/**", "Cargo.toml", "Cargo.lock", "build.rs", "assets/**", "installer/**", ".github/workflows/windows.yml"]
   pull_request:
+    # Android-only edits do not need desktop builds. Any mixed/shared change
+    # still runs Linux and Windows because not every changed file is ignored.
+    paths-ignore:
+      - "Android/**"
+      - "ANDROID_LOCALIZATION.md"
+      - "scripts/check_android_localization.py"
+      - "docs/screenshots/android*.png"
+      - ".github/workflows/android.yml"
+      - ".github/workflows/android-release.yml"
+      - ".github/workflows/generate-release-key.yml"
   workflow_dispatch:
     inputs:
       package:
