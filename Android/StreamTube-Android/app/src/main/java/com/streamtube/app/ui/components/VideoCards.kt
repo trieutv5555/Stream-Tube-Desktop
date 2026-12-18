@@ -310,7 +310,7 @@ fun ChannelRow(channel: ChannelItem, modifier: Modifier = Modifier, subscribed: 
             }
             val meta = Format.meta(
                 if (s.hideSubscriberCounts) null else Format.subscribers(channel.subscribers),
-                channel.videoCount.takeIf { it > 0 }?.let { "$it videos" },
+                channel.videoCount.takeIf { it > 0 }?.let { stringResource(R.string.playlist_video_count, it) },
             )
             if (meta.isNotBlank()) Text(meta, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (subscribed != null && onToggleSubscribe != null) {
@@ -340,7 +340,7 @@ fun PlaylistRow(playlist: PlaylistItem, modifier: Modifier = Modifier) {
             Text(playlist.name, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Spacer(Modifier.height(4.dp))
             Text(
-                Format.meta(playlist.uploader.ifBlank { null }, if (playlist.isMix) "Mix" else "Playlist"),
+                Format.meta(playlist.uploader.ifBlank { null }, if (playlist.isMix) stringResource(R.string.playlist_mix) else stringResource(R.string.playlist_label)),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1,
             )
         }
