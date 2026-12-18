@@ -51,9 +51,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.platform.LocalContext
-import com.streamtube.app.R
 import com.streamtube.app.ui.theme.StreamTubeTheme
 
 /** One row of a settings page. [search] is the text the settings search matches. */
@@ -256,8 +253,8 @@ private fun InputRow(p: PrefItem.Input) {
                     modifier = Modifier.fillMaxWidth(),
                 )
             },
-            confirmButton = { TextButton(onClick = { p.onSave(text.trim()); open = false }) { Text(stringResource(R.string.action_save)) } },
-            dismissButton = { TextButton(onClick = { open = false }) { Text(stringResource(R.string.action_cancel)) } },
+            confirmButton = { TextButton(onClick = { p.onSave(text.trim()); open = false }) { Text("Save") } },
+            dismissButton = { TextButton(onClick = { open = false }) { Text("Cancel") } },
         )
     }
 }
@@ -275,7 +272,7 @@ private fun ActionRow(p: PrefItem.Action) {
         onDismissRequest = { confirming = false },
         title = { Text(p.title) },
         text = { Text(p.confirm.orEmpty()) },
-        confirmButton = { TextButton(onClick = { confirming = false; p.onClick() }) { Text(if (p.destructive) stringResource(R.string.action_delete) else stringResource(R.string.action_ok)) } },
+        confirmButton = { TextButton(onClick = { confirming = false; p.onClick() }) { Text(if (p.destructive) "Delete" else "OK") } },
         dismissButton = { TextButton(onClick = { confirming = false }) { Text("Cancel") } },
     )
 }
@@ -285,9 +282,9 @@ private fun ActionRow(p: PrefItem.Action) {
 internal fun AccentPicker(colors: List<Pair<Long, String>>, selected: Long, enabled: Boolean, onPick: (Long) -> Unit) {
     val alpha by animateFloatAsState(if (enabled) 1f else 0.38f, label = "accentAlpha")
     Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp).alpha(alpha)) {
-        Text(stringResource(R.string.settings_accent_color), style = MaterialTheme.typography.bodyLarge)
+        Text("Accent color", style = MaterialTheme.typography.bodyLarge)
         Text(
-            if (enabled) colors.firstOrNull { it.first == selected }?.second ?: stringResource(R.string.settings_custom) else stringResource(R.string.settings_wallpaper_colors),
+            if (enabled) colors.firstOrNull { it.first == selected }?.second ?: "Custom" else "Using your wallpaper colors",
             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.size(12.dp))
