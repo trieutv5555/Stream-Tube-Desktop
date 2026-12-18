@@ -26,21 +26,53 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v5
 
-      - name: Decode release keystore
+      - name: Decode and normalize release keystore
         if: github.event_name != 'pull_request'
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
           set -euo pipefail
-          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
-            echo "::error::ANDROID_KEYSTORE_BASE64 is not configured."
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ] || [ -z "$ANDROID_STORE_PASSWORD" ] || [ -z "$ANDROID_KEY_PASSWORD" ] || [ -z "$ANDROID_KEY_ALIAS" ]; then
+            echo "::error::One or more release signing secrets are missing."
             exit 1
           fi
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
-          if [ ! -s "$RUNNER_TEMP/release.jks" ]; then
+
+          source_keystore="$RUNNER_TEMP/release-upload"
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$source_keystore"
+          if [ ! -s "$source_keystore" ]; then
             echo "::error::Decoded keystore is empty."
             exit 1
           fi
+
+          store_type="$(keytool -list -v -keystore "$source_keystore" -storepass "$ANDROID_STORE_PASSWORD" 2>&1 | sed -n 's/^Keystore type: //p' | head -n1)"
+          case "$store_type" in
+            PKCS12)
+              echo "Detected PKCS12 keystore; converting to JKS for Android release signing."
+              # PKCS12 uses the store password to decrypt its private key. The
+              # conversion assigns the configured key password to the JKS entry.
+              keytool -importkeystore -noprompt \
+                -srckeystore "$source_keystore" -srcstoretype PKCS12 \
+                -srcstorepass "$ANDROID_STORE_PASSWORD" \
+                -srckeypass "$ANDROID_STORE_PASSWORD" \
+                -srcalias "$ANDROID_KEY_ALIAS" \
+                -destkeystore "$RUNNER_TEMP/release.jks" -deststoretype JKS \
+                -deststorepass "$ANDROID_STORE_PASSWORD" \
+                -destkeypass "$ANDROID_KEY_PASSWORD" \
+                -destalias "$ANDROID_KEY_ALIAS"
+              ;;
+            JKS)
+              echo "Detected JKS keystore; using it without conversion."
+              cp "$source_keystore" "$RUNNER_TEMP/release.jks"
+              ;;
+            *)
+              echo "::error::Unsupported or unrecognized keystore type: ${store_type:-unknown}"
+              exit 1
+              ;;
+          esac
+
           echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
 
       - name: Validate release signing key
