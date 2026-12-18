@@ -132,7 +132,7 @@ fun LocalPlaylistScreen(id: Long) {
     Column(Modifier.fillMaxSize()) {
         BackTopBar("") {
             Box {
-                IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, "More") }
+                IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, stringResource(R.string.action_more)) }
                 DropdownMenu(menu, { menu = false }) {
                     if (!system) DropdownMenuItem({ Text(stringResource(R.string.action_rename)) }, { menu = false; renaming = true }, leadingIcon = { Icon(Icons.Outlined.Edit, null) })
                     DropdownMenuItem({ Text(stringResource(R.string.playlist_share_youtube_link)) }, {
@@ -153,7 +153,7 @@ fun LocalPlaylistScreen(id: Long) {
                     Spacer(Modifier.height(4.dp))
                     val dur = order.sumOf { it.durationSec }
                     Text(
-                        Format.meta("Private", "${order.size} videos", if (dur > 0) Format.duration(dur) else null),
+                        Format.meta(stringResource(R.string.playlist_private), stringResource(R.string.playlist_video_count, order.size), if (dur > 0) Format.duration(dur) else null),
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Spacer(Modifier.height(14.dp))
@@ -168,7 +168,7 @@ fun LocalPlaylistScreen(id: Long) {
                 }
             }
             if (videos != null && order.isEmpty()) item(key = "empty") {
-                StateMessage(Icons.Outlined.VideoLibrary, "No videos yet", "Save videos here from the menu of any video.")
+                StateMessage(Icons.Outlined.VideoLibrary, stringResource(R.string.playlist_no_videos_title), stringResource(R.string.playlist_no_videos_message))
             }
             itemsIndexed(order, key = { _, v -> v.videoId }, contentType = { _, _ -> "video" }) { _, v ->
                 val dragging = reorder.draggingKey == v.videoId
@@ -197,7 +197,7 @@ fun LocalPlaylistScreen(id: Long) {
                                     )
                                 },
                                 contentAlignment = Alignment.Center,
-                            ) { Icon(Icons.Outlined.DragHandle, "Hold and drag to reorder", tint = MaterialTheme.colorScheme.onSurfaceVariant) }
+                            ) { Icon(Icons.Outlined.DragHandle, stringResource(R.string.playlist_reorder_accessibility), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
                         },
                         onClick = { actions.playVideo(video, items, name) },
                     )
@@ -211,8 +211,8 @@ fun LocalPlaylistScreen(id: Long) {
     }
     if (deleting) AlertDialog(
         onDismissRequest = { deleting = false },
-        title = { Text(if (system) "Remove all videos?" else "Delete \"$name\"?") },
-        text = { Text(if (system) "Every video will be removed from $name." else "The playlist and its list of videos will be deleted. This can't be undone.") },
+        title = { Text(if (system) stringResource(R.string.playlist_remove_all_confirm_title) else stringResource(R.string.playlist_delete_confirm_title, name)) },
+        text = { Text(if (system) stringResource(R.string.playlist_remove_all_confirm_message, name) else stringResource(R.string.playlist_delete_confirm_message)) },
         confirmButton = {
             TextButton(onClick = {
                 deleting = false
@@ -220,8 +220,8 @@ fun LocalPlaylistScreen(id: Long) {
                     if (system) c.db.playlists().clearVideos(id)
                     else { c.library.deletePlaylist(id); actions.back() }
                 }
-            }) { Text(if (system) "Remove" else "Delete") }
+            }) { Text(if (system) stringResource(R.string.action_remove) else stringResource(R.string.action_delete)) }
         },
-        dismissButton = { TextButton(onClick = { deleting = false }) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = { deleting = false }) { Text(stringResource(R.string.action_cancel)) } },
     )
 }

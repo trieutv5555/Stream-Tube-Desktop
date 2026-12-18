@@ -146,7 +146,7 @@ fun CommentsSection(
     val openSignIn = onSignIn ?: { actions.openAccount() }
     fun startReply(c: WebComment) {
         if (!state.signedIn) { openSignIn(); return }
-        if (c.replyParams == null) { actions.toast("YouTube doesn't allow replies to this comment"); return }
+        if (c.replyParams == null) { actions.toast(stringResource(R.string.comment_replies_not_allowed)); return }
         draft = Draft.Reply(c); text = if (c.author.startsWith("@")) c.author + " " else ""
     }
     fun startEdit(c: WebComment) { draft = Draft.Edit(c); text = c.text }
@@ -206,9 +206,9 @@ fun CommentsSection(
                 scope.launch {
                     try {
                         when (val d = draft) {
-                            Draft.New -> { ctrl.post(body); listState.animateScrollToItem(0); actions.toast("Comment added") }
-                            is Draft.Reply -> { ctrl.reply(d.to, body); actions.toast("Reply added") }
-                            is Draft.Edit -> { ctrl.edit(d.comment, body); actions.toast("Comment edited") }
+                            Draft.New -> { ctrl.post(body); listState.animateScrollToItem(0); actions.toast(stringResource(R.string.comment_added_toast)) }
+                            is Draft.Reply -> { ctrl.reply(d.to, body); actions.toast(stringResource(R.string.comment_reply_added_toast)) }
+                            is Draft.Edit -> { ctrl.edit(d.comment, body); actions.toast(stringResource(R.string.comment_edited_toast)) }
                         }
                         text = ""; draft = Draft.New
                     } catch (e: Exception) {
@@ -231,7 +231,7 @@ fun CommentsSection(
                 TextButton(onClick = {
                     deleting = null
                     scope.launch {
-                        try { ctrl.delete(c); actions.toast("Comment deleted") } catch (e: Exception) { actions.toast(describe(e)) }
+                        try { ctrl.delete(c); actions.toast(stringResource(R.string.comment_deleted_toast)) } catch (e: Exception) { actions.toast(describe(e)) }
                     }
                 }) { Text(stringResource(R.string.action_delete)) }
             },
@@ -318,13 +318,13 @@ private fun RepliesBlock(c: WebComment, rs: RepliesUi?, ctrl: CommentsController
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(Icons.Rounded.KeyboardArrowDown, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.primary); Spacer(Modifier.width(6.dp))
-                        Text(if (n.isNotEmpty()) "$n ${if (n == "1") "reply" else "replies"}" else "Replies", fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
+                        Text(if (n.isNotEmpty()) stringResource(R.string.comments_replies_count, n) else stringResource(R.string.comments_replies), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
                     }
                 }
                 else -> {
-                    if (rs.error != null) TextButton(onClick = { ctrl.loadReplies(c) }) { Text("Couldn't load replies. Retry") }
-                    if (rs.next != null) TextButton(onClick = { ctrl.loadReplies(c) }) { Text("Show more replies", fontWeight = FontWeight.SemiBold) }
-                    if (rs.items.isNotEmpty() && c.repliesToken != null) TextButton(onClick = { ctrl.collapseReplies(c) }) { Icon(Icons.Rounded.KeyboardArrowUp, null); Text("Hide replies") }
+                    if (rs.error != null) TextButton(onClick = { ctrl.loadReplies(c) }) { Text(stringResource(R.string.comments_replies_retry)) }
+                    if (rs.next != null) TextButton(onClick = { ctrl.loadReplies(c) }) { Text(stringResource(R.string.comments_show_more_replies), fontWeight = FontWeight.SemiBold) }
+                    if (rs.items.isNotEmpty() && c.repliesToken != null) TextButton(onClick = { ctrl.collapseReplies(c) }) { Icon(Icons.Rounded.KeyboardArrowUp, null); Text(stringResource(R.string.comments_hide_replies)) }
                 }
             }
         }
@@ -346,7 +346,7 @@ private fun CommentRow(c: WebComment, row: CommentRowActions, small: Boolean = f
         Column(Modifier.weight(1f)) {
             if (c.pinned) Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.PushPin, null, Modifier.size(12.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(" Pinned", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(" " + stringResource(R.string.comments_pinned), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 val authorMod = if (c.isCreator) Modifier.clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.25f)).padding(horizontal = 6.dp) else Modifier
@@ -375,10 +375,10 @@ private fun CommentRow(c: WebComment, row: CommentRowActions, small: Boolean = f
                 )
             }
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp)) {
-                ReactButton(if (c.liked) Icons.Filled.ThumbUp else Icons.Outlined.ThumbUp, "Like", c.liked) { row.onLike(c) }
+                ReactButton(if (c.liked) Icons.Filled.ThumbUp else Icons.Outlined.ThumbUp, stringResource(R.string.action_like), c.liked) { row.onLike(c) }
                 if (c.likes.isNotBlank()) Text(c.likes, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.width(4.dp))
-                ReactButton(if (disliked) Icons.Filled.ThumbDown else Icons.Outlined.ThumbDown, "Dislike", disliked) {
+                ReactButton(if (disliked) Icons.Filled.ThumbDown else Icons.Outlined.ThumbDown, stringResource(R.string.action_dislike), disliked) {
                     // YouTube keeps comment dislikes private; like the official app, it only shows on your side.
                     if (c.liked && !disliked) row.onLike(c)
                     disliked = !disliked
@@ -388,23 +388,23 @@ private fun CommentRow(c: WebComment, row: CommentRowActions, small: Boolean = f
                     CreatorHeartBadge(row.creatorAvatar)
                 }
                 Spacer(Modifier.width(4.dp))
-                ReactButton(Icons.Outlined.ChatBubbleOutline, "Reply", false) { row.onReply(c) }
+                ReactButton(Icons.Outlined.ChatBubbleOutline, stringResource(R.string.action_reply), false) { row.onReply(c) }
             }
         }
         Box {
-            IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, "Comment actions", Modifier.size(18.dp)) }
+            IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, stringResource(R.string.comment_actions), Modifier.size(18.dp)) }
             DropdownMenu(menu, { menu = false }) {
-                DropdownMenuItem({ Text("Reply") }, leadingIcon = { Icon(Icons.Outlined.ChatBubbleOutline, null) }, onClick = { menu = false; row.onReply(c) })
-                if (mine && c.edit != null) DropdownMenuItem({ Text("Edit") }, leadingIcon = { Icon(Icons.Outlined.Edit, null) }, onClick = { menu = false; row.onEdit(c) })
-                if (mine && c.deleteActions.isNotEmpty()) DropdownMenuItem({ Text("Delete") }, leadingIcon = { Icon(Icons.Outlined.Delete, null) }, onClick = { menu = false; row.onDelete(c) })
-                DropdownMenuItem({ Text("Copy text") }, leadingIcon = { Icon(Icons.Outlined.ContentCopy, null) }, onClick = {
+                DropdownMenuItem({ Text(stringResource(R.string.action_reply)) }, leadingIcon = { Icon(Icons.Outlined.ChatBubbleOutline, null) }, onClick = { menu = false; row.onReply(c) })
+                if (mine && c.edit != null) DropdownMenuItem({ Text(stringResource(R.string.action_edit)) }, leadingIcon = { Icon(Icons.Outlined.Edit, null) }, onClick = { menu = false; row.onEdit(c) })
+                if (mine && c.deleteActions.isNotEmpty()) DropdownMenuItem({ Text(stringResource(R.string.action_delete)) }, leadingIcon = { Icon(Icons.Outlined.Delete, null) }, onClick = { menu = false; row.onDelete(c) })
+                DropdownMenuItem({ Text(stringResource(R.string.action_copy_text)) }, leadingIcon = { Icon(Icons.Outlined.ContentCopy, null) }, onClick = {
                     menu = false
-                    (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Comment", c.text))
-                    actions.toast("Copied")
+                    (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(stringResource(R.string.comments_label), c.text))
+                    actions.toast(stringResource(R.string.toast_copied))
                 })
-                if (channelUrl != null) DropdownMenuItem({ Text("Go to channel") }, leadingIcon = { Icon(Icons.Outlined.Person, null) }, onClick = { menu = false; actions.openChannel(channelUrl, c.author) })
+                if (channelUrl != null) DropdownMenuItem({ Text(stringResource(R.string.action_go_to_channel)) }, leadingIcon = { Icon(Icons.Outlined.Person, null) }, onClick = { menu = false; actions.openChannel(channelUrl, c.author) })
                 if (mine && c.edit == null && c.deleteActions.isEmpty()) {
-                    DropdownMenuItem({ Text("Edit or delete after refreshing", color = MaterialTheme.colorScheme.onSurfaceVariant) }, enabled = false, onClick = {})
+                    DropdownMenuItem({ Text(stringResource(R.string.comment_refresh_before_edit), color = MaterialTheme.colorScheme.onSurfaceVariant) }, enabled = false, onClick = {})
                 }
             }
         }
@@ -439,7 +439,7 @@ private fun Composer(
                     style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f),
                     maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
-                IconButton(onClick = onCancel, modifier = Modifier.size(32.dp)) { Icon(Icons.Outlined.Close, "Cancel", Modifier.size(18.dp)) }
+                IconButton(onClick = onCancel, modifier = Modifier.size(32.dp)) { Icon(Icons.Outlined.Close, stringResource(R.string.action_cancel), Modifier.size(18.dp)) }
             }
         }
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -455,7 +455,7 @@ private fun Composer(
                 Box(
                     Modifier.weight(1f).clip(RoundedCornerShape(20.dp)).background(StreamTubeTheme.extra.chip).padding(horizontal = 14.dp, vertical = 10.dp),
                 ) {
-                    if (text.isEmpty()) Text(if (draft is Draft.Reply) "Add a reply…" else "Add a comment…", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+                    if (text.isEmpty()) Text(if (draft is Draft.Reply) stringResource(R.string.comment_add_reply_hint) else stringResource(R.string.comment_add_hint), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
                     BasicTextField(
                         text, { if (it.length <= 10_000) onText(it) },
                         textStyle = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
@@ -466,7 +466,7 @@ private fun Composer(
                 Spacer(Modifier.width(4.dp))
                 IconButton(onClick = { keyboard?.hide(); onSend() }, enabled = text.isNotBlank() && !sending) {
                     if (sending) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-                    else Icon(Icons.AutoMirrored.Filled.Send, "Send", tint = if (text.isNotBlank()) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                    else Icon(Icons.AutoMirrored.Filled.Send, stringResource(R.string.action_send), tint = if (text.isNotBlank()) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
@@ -476,7 +476,7 @@ private fun Composer(
 @Composable
 private fun CreatorHeartBadge(avatarUrl: String?) {
     if (avatarUrl.isNullOrBlank()) {
-        Icon(Icons.Filled.Favorite, "Hearted by creator", Modifier.size(16.dp), tint = Color(0xFFFF3B5C))
+        Icon(Icons.Filled.Favorite, stringResource(R.string.comment_hearted_by_creator), Modifier.size(16.dp), tint = Color(0xFFFF3B5C))
         return
     }
     Box(Modifier.size(width = 22.dp, height = 20.dp)) {

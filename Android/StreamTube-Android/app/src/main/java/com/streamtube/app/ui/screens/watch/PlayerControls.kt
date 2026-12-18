@@ -351,7 +351,7 @@ fun PlayerControls(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Box(Modifier.padding(6.dp)) {
-                        CircleButton(Icons.Rounded.KeyboardArrowDown, "Minimize", 40.dp) { if (fullscreen) onToggleFullscreen() else onCollapse() }
+                        CircleButton(Icons.Rounded.KeyboardArrowDown, stringResource(R.string.player_minimize), 40.dp) { if (fullscreen) onToggleFullscreen() else onCollapse() }
                     }
                     if (fullscreen && settings.showTitleInPlayer) {
                         Column(Modifier.weight(1f).padding(start = 4.dp).clip(RoundedCornerShape(8.dp)).clickable { interaction++; onTitleClick() }.padding(horizontal = 4.dp, vertical = 2.dp)) {
@@ -370,7 +370,7 @@ fun PlayerControls(
                             onCheckedChange = { on ->
                                 interaction++
                                 uiScope.launch { container.settings.set(com.streamtube.app.data.prefs.K.autoplayNext, on) }
-                                appActions.toast(if (on) "Autoplay is on" else "Autoplay is off")
+                                appActions.toast(if (on) stringResource(R.string.player_autoplay_on) else stringResource(R.string.player_autoplay_off))
                             },
                             thumbContent = {
                                 Icon(if (settings.autoplayNext) Icons.Filled.PlayArrow else Icons.Filled.Pause, null, Modifier.size(14.dp))
@@ -386,23 +386,23 @@ fun PlayerControls(
                     IconButton(onClick = {
                         interaction++
                         when {
-                            state.captions.isEmpty() -> appActions.toast("Captions aren't available for this video")
+                            state.captions.isEmpty() -> appActions.toast(stringResource(R.string.player_captions_unavailable))
                             state.selectedCaption != null -> manager.selectCaption(null)
                             else -> manager.selectCaption(state.captions.firstOrNull { it.language?.startsWith(java.util.Locale.getDefault().language) == true }?.id ?: state.captions.first().id)
                         }
                     }, modifier = Modifier.size(40.dp)) {
                         Icon(
-                            if (state.selectedCaption != null) Icons.Filled.ClosedCaption else Icons.Outlined.ClosedCaptionOff, "Captions",
+                            if (state.selectedCaption != null) Icons.Filled.ClosedCaption else Icons.Outlined.ClosedCaptionOff, stringResource(R.string.player_captions),
                             tint = Color.White.copy(alpha = if (state.captions.isEmpty()) 0.5f else 1f), modifier = Modifier.size(22.dp),
                         )
                     }
-                    IconButton(onClick = { interaction++; onOpenSettings() }, modifier = Modifier.size(40.dp)) { Icon(Icons.Rounded.Settings, "Settings", tint = Color.White, modifier = Modifier.size(22.dp)) }
+                    IconButton(onClick = { interaction++; onOpenSettings() }, modifier = Modifier.size(40.dp)) { Icon(Icons.Rounded.Settings, stringResource(R.string.action_settings), tint = Color.White, modifier = Modifier.size(22.dp)) }
                     }
                 }
 
                 // Center row
                 Row(Modifier.align(Alignment.Center), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (fullscreen) 56.dp else 36.dp)) {
-                    CircleButton(Icons.Rounded.SkipPrevious, "Previous", 52.dp, enabled = state.hasPrevious || progress.positionMs > 3000) { manager.previous(); interaction++ }
+                    CircleButton(Icons.Rounded.SkipPrevious, stringResource(R.string.player_previous), 52.dp, enabled = state.hasPrevious || progress.positionMs > 3000) { manager.previous(); interaction++ }
                     Box(Modifier.size(68.dp), contentAlignment = Alignment.Center) {
                         if (state.buffering || state.loading) {
                             CircularProgressIndicator(color = Color.White, strokeWidth = 3.dp, modifier = Modifier.size(52.dp))
@@ -415,13 +415,13 @@ fun PlayerControls(
                                 ) { s ->
                                     Icon(
                                         when (s) { 2 -> Icons.Rounded.Replay; 1 -> Icons.Rounded.Pause; else -> Icons.Rounded.PlayArrow },
-                                        if (s == 1) "Pause" else "Play", tint = Color.White, modifier = Modifier.size(44.dp),
+                                        if (s == 1) stringResource(R.string.pip_pause) else stringResource(R.string.pip_play), tint = Color.White, modifier = Modifier.size(44.dp),
                                     )
                                 }
                             }
                         }
                     }
-                    CircleButton(Icons.Rounded.SkipNext, "Next", 52.dp, enabled = state.hasNext) { manager.next(); interaction++ }
+                    CircleButton(Icons.Rounded.SkipNext, stringResource(R.string.player_next), 52.dp, enabled = state.hasNext) { manager.next(); interaction++ }
                 }
 
                 // Bottom row: time, chapter, fullscreen (fullscreen icon pinned to the right)
@@ -456,7 +456,7 @@ fun PlayerControls(
                             }
                         }
                         Box(Modifier.padding(end = 4.dp)) {
-                            CircleButton(if (fullscreen) Icons.Rounded.FullscreenExit else Icons.Rounded.Fullscreen, "Fullscreen", 40.dp) { interaction++; onToggleFullscreen() }
+                            CircleButton(if (fullscreen) Icons.Rounded.FullscreenExit else Icons.Rounded.Fullscreen, stringResource(R.string.player_fullscreen), 40.dp) { interaction++; onToggleFullscreen() }
                         }
                     }
                     if (fullscreen && state.current?.isLive != true) {
