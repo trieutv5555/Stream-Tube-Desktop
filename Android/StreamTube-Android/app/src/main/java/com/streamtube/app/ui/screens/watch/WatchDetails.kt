@@ -468,7 +468,7 @@ fun DescriptionPanel(d: VideoDetails, votesLikes: Long, onLink: (String) -> Unit
                         Text(d.tags.take(12).joinToString("  ") { "#" + it.replace(" ", "") }, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary)
                     }
                 }
-                val extra = listOfNotNull(d.category?.let { context.getString(R.string.ui_watch_category, it) }, d.license?.let { context.getString(R.string.ui_watch_license, it) })
+                val extra = listOfNotNull(d.category?.let { stringResource(R.string.ui_watch_category, it) }, d.license?.let { stringResource(R.string.ui_watch_license, it) })
                 if (extra.isNotEmpty()) {
                     Spacer(Modifier.height(12.dp))
                     Text(extra.joinToString("\n"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
