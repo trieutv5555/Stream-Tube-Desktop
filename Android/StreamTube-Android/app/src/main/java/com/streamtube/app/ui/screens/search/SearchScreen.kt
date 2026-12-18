@@ -1,5 +1,7 @@
 package com.streamtube.app.ui.screens.search
 
+import com.streamtube.app.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -194,7 +196,7 @@ fun SearchScreen(initial: String?) {
 
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().statusBarsPadding().height(56.dp).padding(end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { actions.back() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
+            IconButton(onClick = { actions.back() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.ui_controls_back)) }
             Row(
                 Modifier.weight(1f).height(40.dp).clip(RoundedCornerShape(20.dp)).background(StreamTubeTheme.extra.chip).padding(start = 16.dp, end = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -210,13 +212,13 @@ fun SearchScreen(initial: String?) {
                     modifier = Modifier.weight(1f).focusRequester(focus).onFocusChanged { if (it.isFocused) editing = true },
                     decorationBox = { inner ->
                         Box(contentAlignment = Alignment.CenterStart) {
-                            if (field.text.isEmpty()) Text("Search or paste a YouTube link", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
+                            if (field.text.isEmpty()) Text(stringResource(R.string.ui_search_placeholder), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
                             inner()
                         }
                     },
                 )
                 if (field.text.isNotEmpty()) IconButton(onClick = { field = TextFieldValue(""); vm.input.value = ""; editing = true; focus.requestFocus() }) {
-                    Icon(Icons.Filled.Close, "Clear", Modifier.size(20.dp))
+                    Icon(Icons.Filled.Close, stringResource(R.string.ui_common_clear), Modifier.size(20.dp))
                 }
             }
         }
@@ -233,9 +235,9 @@ fun SearchScreen(initial: String?) {
         AlertDialog(
             onDismissRequest = { confirmDelete = null },
             title = { Text(q) },
-            text = { Text("Remove from search history?") },
-            confirmButton = { TextButton(onClick = { vm.deleteHistory(q); confirmDelete = null }) { Text("Remove") } },
-            dismissButton = { TextButton(onClick = { confirmDelete = null }) { Text("Cancel") } },
+            text = { Text(stringResource(R.string.ui_search_remove_history_title)) },
+            confirmButton = { TextButton(onClick = { vm.deleteHistory(q); confirmDelete = null }) { Text(stringResource(R.string.ui_common_remove)) } },
+            dismissButton = { TextButton(onClick = { confirmDelete = null }) { Text(stringResource(R.string.ui_common_cancel)) } },
         )
     }
 }
@@ -268,7 +270,7 @@ private fun SuggestionRow(icon: androidx.compose.ui.graphics.vector.ImageVector,
             } else append(q)
         }
         Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f), maxLines = 2)
-        IconButton(onClick = onFill) { Icon(Icons.AutoMirrored.Outlined.CallMade, "Use", Modifier.size(20.dp).then(Modifier), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
+        IconButton(onClick = onFill) { Icon(Icons.AutoMirrored.Outlined.CallMade, stringResource(R.string.ui_search_use), Modifier.size(20.dp).then(Modifier), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
 }
 
@@ -292,7 +294,7 @@ private fun Results(vm: SearchViewModel) {
         when {
             state.loading && state.items.isEmpty() -> Column { repeat(4) { VideoCardSkeleton() } }
             state.error != null && state.items.isEmpty() -> ErrorState(state.error!!, onRetry = { vm.retry() })
-            state.loaded && items.isEmpty() -> StateMessage(Icons.Outlined.SearchOff, "No results", "Try different keywords or remove filters.")
+            state.loaded && items.isEmpty() -> StateMessage(Icons.Outlined.SearchOff, stringResource(R.string.ui_search_no_results), stringResource(R.string.ui_search_no_results_hint))
             else -> LazyColumn(state = listState, contentPadding = PaddingValues(bottom = 16.dp)) {
                 items(items, key = { it.key }) { item ->
                     when (item) {
@@ -318,7 +320,7 @@ private fun FilterButton(active: Int, onClick: () -> Unit) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             val tint = if (active > 0) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.onSurface
-            Icon(Icons.Outlined.Tune, "Search filters", Modifier.size(18.dp), tint = tint)
+            Icon(Icons.Outlined.Tune, stringResource(R.string.ui_search_filters), Modifier.size(18.dp), tint = tint)
             if (active > 0) { Spacer(Modifier.width(4.dp)); Text("$active", style = MaterialTheme.typography.labelLarge, color = tint) }
         }
     }

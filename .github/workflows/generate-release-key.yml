@@ -26,6 +26,7 @@ jobs:
           key_alias="streamtube"
 
           keytool -genkeypair -v \
+            -storetype JKS \
             -keystore key-output/streamtube-release.jks \
             -storepass "$store_password" \
             -keypass "$key_password" \

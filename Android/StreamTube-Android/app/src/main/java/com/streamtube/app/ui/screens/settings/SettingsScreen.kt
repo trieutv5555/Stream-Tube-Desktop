@@ -205,29 +205,29 @@ fun categoryItems(key: String, s: AppSettings, env: SettingsEnv): List<PrefItem>
 private fun generalItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
     val context = e.context
     val appLocale = context.resources.configuration.locales[0]
-    val themes = listOf("system" to "Follow system", "light" to "Light", "dark" to "Dark")
-    val starts = listOf("home" to "Home", "shorts" to "Shorts", "subscriptions" to "Subscriptions", "library" to "You")
-    val columns = listOf(0 to "Automatic", 1 to "1 column", 2 to "2 columns", 3 to "3 columns", 4 to "4 columns")
+    val themes = listOf("system" to e.context.getString(R.string.settings_extra_001), "light" to e.context.getString(R.string.settings_extra_002), "dark" to e.context.getString(R.string.settings_extra_003))
+    val starts = listOf("home" to e.context.getString(R.string.settings_extra_004), "shorts" to e.context.getString(R.string.settings_extra_005), "subscriptions" to e.context.getString(R.string.settings_extra_006), "library" to e.context.getString(R.string.settings_extra_007))
+    val columns = listOf(0 to e.context.getString(R.string.settings_extra_008), 1 to e.context.getString(R.string.settings_extra_009), 2 to e.context.getString(R.string.settings_extra_010), 3 to e.context.getString(R.string.settings_extra_011), 4 to e.context.getString(R.string.settings_extra_012))
     return listOf(
-        PrefItem.Group("Appearance"),
-        PrefItem.Choice("Theme", themes.map { it.second }, idx(themes, s.theme)) { e.set(K.theme, themes[it].first) },
-        PrefItem.Toggle("Pure black dark theme", "Uses true black backgrounds, which saves power on OLED screens", "Uses YouTube's dark gray", s.amoled, enabled = s.theme != "light") { e.set(K.amoled, it) },
+        PrefItem.Group(e.context.getString(R.string.settings_001)),
+        PrefItem.Choice(e.context.getString(R.string.settings_002), themes.map { it.second }, idx(themes, s.theme)) { e.set(K.theme, themes[it].first) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_003), e.context.getString(R.string.settings_004), e.context.getString(R.string.settings_005), s.amoled, enabled = s.theme != "light") { e.set(K.amoled, it) },
         PrefItem.Toggle(
-            "Material You colors", "Colors come from your wallpaper", "Uses the accent color below",
+            e.context.getString(R.string.settings_006), e.context.getString(R.string.settings_007), e.context.getString(R.string.settings_008),
             s.dynamicColor, enabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
         ) { e.set(K.dynamicColor, it) },
-        PrefItem.Custom("Accent color", ACCENTS.joinToString(" ") { it.second }) {
+        PrefItem.Custom(e.context.getString(R.string.settings_009), ACCENTS.joinToString(" ") { it.second }) {
             AccentPicker(ACCENTS, s.accent, enabled = !s.dynamicColor) { e.set(K.accent, it) }
         },
-        PrefItem.Toggle("Rounded thumbnails", "Thumbnails have rounded corners", "Thumbnails reach the screen edges", s.roundedThumbnails) { e.set(K.roundedThumbnails, it) },
-        PrefItem.Group("Layout"),
-        PrefItem.Choice("Start page", starts.map { it.second }, idx(starts, s.startPage), description = "The tab Stream Tube opens on.") { e.set(K.startPage, starts[it].first) },
-        PrefItem.Choice("Grid columns", columns.map { it.second }, idx(columns, s.gridColumns), description = "Automatic fits as many columns as the screen width allows.") { e.set(K.gridColumns, columns[it].first) },
-        PrefItem.Toggle("Navigation bar labels", "Labels are shown under the icons", "Only icons are shown", s.showNavLabels) { e.set(K.showNavLabels, it) },
-        PrefItem.Group(context.getString(R.string.settings_language_group)),
+        PrefItem.Toggle(e.context.getString(R.string.settings_010), e.context.getString(R.string.settings_011), e.context.getString(R.string.settings_012), s.roundedThumbnails) { e.set(K.roundedThumbnails, it) },
+        PrefItem.Group(e.context.getString(R.string.settings_013)),
+        PrefItem.Choice(e.context.getString(R.string.settings_014), starts.map { it.second }, idx(starts, s.startPage), description = e.context.getString(R.string.settings_015)) { e.set(K.startPage, starts[it].first) },
+        PrefItem.Choice(e.context.getString(R.string.settings_016), columns.map { it.second }, idx(columns, s.gridColumns), description = e.context.getString(R.string.settings_017)) { e.set(K.gridColumns, columns[it].first) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_018), e.context.getString(R.string.settings_019), e.context.getString(R.string.settings_020), s.showNavLabels) { e.set(K.showNavLabels, it) },
+        PrefItem.Group(e.context.getString(R.string.settings_language_group)),
         PrefItem.Action(
-            context.getString(R.string.settings_app_language),
-            context.getString(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) R.string.settings_app_language_picker else R.string.settings_app_language_system),
+            e.context.getString(R.string.settings_app_language),
+            e.context.getString(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) R.string.settings_app_language_picker else R.string.settings_app_language_system),
             icon = Icons.Outlined.Translate,
             enabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU,
         ) {
@@ -236,58 +236,58 @@ private fun generalItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
                 try {
                     context.startActivity(Intent(Settings.ACTION_APP_LOCALE_SETTINGS, uri))
                 } catch (_: ActivityNotFoundException) {
-                    e.actions.toast(context.getString(R.string.settings_app_language_unavailable))
+                    e.actions.toast(e.context.getString(R.string.settings_app_language_unavailable))
                 }
             }
         },
         PrefItem.Choice(
-            context.getString(R.string.settings_youtube_language),
-            LANGUAGES.map { (code, name) -> if (code.isEmpty()) context.getString(R.string.settings_device_language) else name },
-            idx(LANGUAGES, s.contentLanguage), description = context.getString(R.string.settings_youtube_language_summary),
+            e.context.getString(R.string.settings_youtube_language),
+            LANGUAGES.map { (code, name) -> if (code.isEmpty()) e.context.getString(R.string.settings_device_language) else name },
+            idx(LANGUAGES, s.contentLanguage), description = e.context.getString(R.string.settings_youtube_language_summary),
             icon = Icons.Outlined.Translate,
         ) { e.set(K.contentLanguage, LANGUAGES[it].first) },
         PrefItem.Choice(
-            context.getString(R.string.settings_region),
+            e.context.getString(R.string.settings_region),
             REGION_CODES.map { code ->
-                if (code.isEmpty()) context.getString(R.string.settings_automatic)
+                if (code.isEmpty()) e.context.getString(R.string.settings_automatic)
                 else Locale.Builder().setRegion(code).build().getDisplayCountry(appLocale)
             },
-            REGION_CODES.indexOf(s.region).coerceAtLeast(0), description = context.getString(R.string.settings_region_summary),
+            REGION_CODES.indexOf(s.region).coerceAtLeast(0), description = e.context.getString(R.string.settings_region_summary),
             icon = Icons.Outlined.Public,
         ) { e.set(K.region, REGION_CODES[it]) },
     )
 }
 
 private fun contentItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
-    val feeds = listOf("foryou" to "For you", "subscriptions" to "Subscriptions only")
+    val feeds = listOf("foryou" to e.context.getString(R.string.settings_extra_013), "subscriptions" to e.context.getString(R.string.settings_extra_014))
     return listOf(
-        PrefItem.Group("Home"),
+        PrefItem.Group(e.context.getString(R.string.settings_021)),
         PrefItem.Choice(
-            "Home feed", feeds.map { it.second }, idx(feeds, s.homeFeed),
-            optionDescriptions = listOf("Related to what you watch, mixed with new uploads from subscriptions", "Only the latest videos from channels you follow"),
+            e.context.getString(R.string.settings_022), feeds.map { it.second }, idx(feeds, s.homeFeed),
+            optionDescriptions = listOf(e.context.getString(R.string.settings_023), e.context.getString(R.string.settings_024)),
         ) { e.set(K.homeFeed, feeds[it].first) },
-        PrefItem.Toggle("Hide Explore chips", "Home shows only All and Recently uploaded", "Home shows Gaming, Music, Podcasts, Live and Movies", s.hideExplore) { e.set(K.hideExplore, it) },
-        PrefItem.Group("Hidden videos"),
-        PrefItem.Toggle("Hide Shorts", "Shorts are hidden from feeds, search and the Shorts shelf", "Shorts are shown", s.hideShorts) { e.set(K.hideShorts, it) },
-        PrefItem.Toggle("Hide Shorts button", "The Shorts tab is removed from the navigation bar", "The Shorts tab is shown", s.hideShortsNavButton) { e.set(K.hideShortsNavButton, it) },
-        PrefItem.Toggle("Hide live streams", "Live streams are hidden from feeds", "Live streams are shown", s.hideLive) { e.set(K.hideLive, it) },
-        PrefItem.Toggle("Hide upcoming / premieres", "Scheduled videos are hidden", "Scheduled videos are shown", s.hideUpcoming) { e.set(K.hideUpcoming, it) },
-        PrefItem.Toggle("Hide watched videos", "Videos in your history are hidden from feeds", "Watched videos show a progress bar", s.hideWatched) { e.set(K.hideWatched, it) },
-        PrefItem.Group("Video details"),
-        PrefItem.Toggle("Hide channel avatars", "Feeds show no channel pictures", "Channel pictures are shown", s.hideChannelAvatars) { e.set(K.hideChannelAvatars, it) },
-        PrefItem.Toggle("Hide view counts", "View counts are hidden", "View counts are shown", s.hideViewCounts) { e.set(K.hideViewCounts, it) },
-        PrefItem.Toggle("Hide subscriber counts", "Subscriber counts are hidden", "Subscriber counts are shown", s.hideSubscriberCounts) { e.set(K.hideSubscriberCounts, it) },
-        PrefItem.Group("Watch page"),
-        PrefItem.Toggle("Hide comments", "The comments section is hidden", "Comments are shown", s.hideComments) { e.set(K.hideComments, it) },
-        PrefItem.Toggle("Hide related videos", "No suggestions under the video", "Related videos are shown", s.hideRelated) { e.set(K.hideRelated, it) },
-        PrefItem.Toggle("Hide description", "The description box is hidden", "The description box is shown", s.hideDescription) { e.set(K.hideDescription, it) },
-        PrefItem.Toggle("Hide chapters", "Chapters are hidden from the page and the seek bar", "Chapters are shown", s.hideChapters) { e.set(K.hideChapters, it) },
-        PrefItem.Group("Filters"),
-        PrefItem.Custom("Blocked keywords", s.blockedKeywords.joinToString(" ")) { BlockedKeywords(s, e) },
-        PrefItem.Custom("Blocked channels", "unblock") { BlockedChannels(e) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_025), e.context.getString(R.string.settings_026), e.context.getString(R.string.settings_027), s.hideExplore) { e.set(K.hideExplore, it) },
+        PrefItem.Group(e.context.getString(R.string.settings_028)),
+        PrefItem.Toggle(e.context.getString(R.string.settings_029), e.context.getString(R.string.settings_030), e.context.getString(R.string.settings_031), s.hideShorts) { e.set(K.hideShorts, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_032), e.context.getString(R.string.settings_033), e.context.getString(R.string.settings_034), s.hideShortsNavButton) { e.set(K.hideShortsNavButton, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_035), e.context.getString(R.string.settings_036), e.context.getString(R.string.settings_037), s.hideLive) { e.set(K.hideLive, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_038), e.context.getString(R.string.settings_039), e.context.getString(R.string.settings_040), s.hideUpcoming) { e.set(K.hideUpcoming, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_041), e.context.getString(R.string.settings_042), e.context.getString(R.string.settings_043), s.hideWatched) { e.set(K.hideWatched, it) },
+        PrefItem.Group(e.context.getString(R.string.settings_044)),
+        PrefItem.Toggle(e.context.getString(R.string.settings_045), e.context.getString(R.string.settings_046), e.context.getString(R.string.settings_047), s.hideChannelAvatars) { e.set(K.hideChannelAvatars, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_048), e.context.getString(R.string.settings_049), e.context.getString(R.string.settings_050), s.hideViewCounts) { e.set(K.hideViewCounts, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_051), e.context.getString(R.string.settings_052), e.context.getString(R.string.settings_053), s.hideSubscriberCounts) { e.set(K.hideSubscriberCounts, it) },
+        PrefItem.Group(e.context.getString(R.string.settings_054)),
+        PrefItem.Toggle(e.context.getString(R.string.settings_055), e.context.getString(R.string.settings_056), e.context.getString(R.string.settings_057), s.hideComments) { e.set(K.hideComments, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_058), e.context.getString(R.string.settings_059), e.context.getString(R.string.settings_060), s.hideRelated) { e.set(K.hideRelated, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_061), e.context.getString(R.string.settings_062), e.context.getString(R.string.settings_063), s.hideDescription) { e.set(K.hideDescription, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_064), e.context.getString(R.string.settings_065), e.context.getString(R.string.settings_066), s.hideChapters) { e.set(K.hideChapters, it) },
+        PrefItem.Group(e.context.getString(R.string.settings_067)),
+        PrefItem.Custom(e.context.getString(R.string.settings_068), s.blockedKeywords.joinToString(" ")) { BlockedKeywords(s, e) },
+        PrefItem.Custom(e.context.getString(R.string.settings_069), "unblock") { BlockedChannels(e) },
         PrefItem.Action(
-            "Videos marked Not interested",
-            if (s.notInterested.isEmpty()) "None" else "${s.notInterested.size} hidden from your feeds. Tap to show them again.",
+            e.context.getString(R.string.settings_070),
+            if (s.notInterested.isEmpty()) e.context.getString(R.string.settings_071) else "${s.notInterested.size} hidden from your feeds. Tap to show them again.",
             Icons.Outlined.RestartAlt,
         ) {
             if (s.notInterested.isNotEmpty()) { e.set(K.notInterested, emptySet()); e.actions.toast("Those videos can show up in your feeds again") }
@@ -296,86 +296,86 @@ private fun contentItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
 }
 
 private fun playerItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
-    val codecs = listOf("auto" to "Automatic", "av1" to "AV1", "vp9" to "VP9", "h264" to "H.264 (AVC)")
+    val codecs = listOf("auto" to e.context.getString(R.string.settings_extra_008), "av1" to "AV1", "vp9" to "VP9", "h264" to e.context.getString(R.string.settings_extra_015))
     val timeouts = listOf(2, 3, 4, 5, 8)
-    val miniPlayers = listOf("classic" to "Docked bar (Classic)", "youtube" to "Floating window (YouTube)")
+    val miniPlayers = listOf("classic" to e.context.getString(R.string.settings_extra_016), "youtube" to e.context.getString(R.string.settings_extra_017))
     return listOf(
-        PrefItem.Group("Quality"),
-        PrefItem.Choice("Default quality on Wi-Fi", QUALITIES.map { it.second }, qualityIndex(QUALITIES, s.qualityWifi), description = "Maximum resolution to start videos at.") { e.set(K.qualityWifi, QUALITIES[it].first) },
-        PrefItem.Choice("Default quality on mobile data", QUALITIES.map { it.second }, qualityIndex(QUALITIES, s.qualityMobile)) { e.set(K.qualityMobile, QUALITIES[it].first) },
-        PrefItem.Toggle("Remember last quality", "The quality you pick becomes the default", "Each video starts at the default quality", s.rememberQuality) { e.set(K.rememberQuality, it) },
+        PrefItem.Group(e.context.getString(R.string.settings_072)),
+        PrefItem.Choice(e.context.getString(R.string.settings_073), QUALITIES.map { it.second }, qualityIndex(QUALITIES, s.qualityWifi), description = e.context.getString(R.string.settings_074)) { e.set(K.qualityWifi, QUALITIES[it].first) },
+        PrefItem.Choice(e.context.getString(R.string.settings_075), QUALITIES.map { it.second }, qualityIndex(QUALITIES, s.qualityMobile)) { e.set(K.qualityMobile, QUALITIES[it].first) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_076), e.context.getString(R.string.settings_077), e.context.getString(R.string.settings_078), s.rememberQuality) { e.set(K.rememberQuality, it) },
         PrefItem.Choice(
-            "Preferred codec", codecs.map { it.second }, idx(codecs, s.preferredCodec),
-            optionDescriptions = listOf("Picks what your device decodes best", "Best quality per bit; needs hardware support for smooth playback", "Widely supported, up to 4K", "Most compatible, max 1080p, least battery use"),
+            e.context.getString(R.string.settings_079), codecs.map { it.second }, idx(codecs, s.preferredCodec),
+            optionDescriptions = listOf(e.context.getString(R.string.settings_080), e.context.getString(R.string.settings_081), e.context.getString(R.string.settings_082), e.context.getString(R.string.settings_083)),
         ) { e.set(K.preferredCodec, codecs[it].first) },
-        PrefItem.Group("Playback"),
+        PrefItem.Group(e.context.getString(R.string.settings_084)),
         floatChoice("Default speed", SPEEDS, s.defaultSpeed, { Format.speed(it) }) { e.set(K.defaultSpeed, it) },
-        PrefItem.Toggle("Remember speed per channel", "Each channel keeps the speed you last used", "Every video starts at the default speed", s.rememberSpeedPerChannel) { e.set(K.rememberSpeedPerChannel, it) },
-        PrefItem.Toggle("Autoplay next video", "The next video in the queue or Up next plays", "Playback stops at the end", s.autoplayNext) { e.set(K.autoplayNext, it) },
-        PrefItem.Toggle("End screen cards", "The creator's suggested videos and channel show over the last seconds", "End screen cards are hidden", s.showEndScreens) { e.set(K.showEndScreens, it) },
-        PrefItem.Toggle("Loop videos by default", "Videos repeat", "Videos play once", s.loop) { e.set(K.loop, it) },
-        PrefItem.Toggle("Resume where you left off", "Videos continue from where you stopped", "Videos start from the beginning", s.resumePlayback) { e.set(K.resumePlayback, it) },
-        PrefItem.Toggle("Audio only by default", "Videos start as audio, saving data", "Videos start with picture", s.audioOnly) { e.set(K.audioOnly, it) },
-        PrefItem.Toggle("Force original audio", "Plays the original language instead of auto-dubbed tracks", "Uses YouTube's default audio track", s.forceOriginalAudio) { e.set(K.forceOriginalAudio, it) },
-        PrefItem.Group("Background & picture-in-picture"),
-        PrefItem.Toggle("Background play", "Keeps playing with the screen off or in other apps", "Pauses when you leave the app", s.backgroundPlay) { e.set(K.backgroundPlay, it) },
-        PrefItem.Toggle("Picture-in-picture", "Leaving the app during playback opens a small window", "Leaving the app doesn't open a window", s.autoPip) { e.set(K.autoPip, it) },
-        PrefItem.Group("Player layout"),
+        PrefItem.Toggle(e.context.getString(R.string.settings_085), e.context.getString(R.string.settings_086), e.context.getString(R.string.settings_087), s.rememberSpeedPerChannel) { e.set(K.rememberSpeedPerChannel, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_088), e.context.getString(R.string.settings_089), e.context.getString(R.string.settings_090), s.autoplayNext) { e.set(K.autoplayNext, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_091), e.context.getString(R.string.settings_092), e.context.getString(R.string.settings_093), s.showEndScreens) { e.set(K.showEndScreens, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_094), e.context.getString(R.string.settings_095), e.context.getString(R.string.settings_096), s.loop) { e.set(K.loop, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_097), e.context.getString(R.string.settings_098), e.context.getString(R.string.settings_099), s.resumePlayback) { e.set(K.resumePlayback, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_100), e.context.getString(R.string.settings_101), e.context.getString(R.string.settings_102), s.audioOnly) { e.set(K.audioOnly, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_103), e.context.getString(R.string.settings_104), e.context.getString(R.string.settings_105), s.forceOriginalAudio) { e.set(K.forceOriginalAudio, it) },
+        PrefItem.Group(e.context.getString(R.string.settings_106)),
+        PrefItem.Toggle(e.context.getString(R.string.settings_107), e.context.getString(R.string.settings_108), e.context.getString(R.string.settings_109), s.backgroundPlay) { e.set(K.backgroundPlay, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_110), e.context.getString(R.string.settings_111), e.context.getString(R.string.settings_112), s.autoPip) { e.set(K.autoPip, it) },
+        PrefItem.Group(e.context.getString(R.string.settings_113)),
         PrefItem.Choice(
-            "Mini player style", miniPlayers.map { it.second }, idx(miniPlayers, s.miniPlayerStyle),
-            optionDescriptions = listOf("A full-width bar above the tabs, with title and buttons", "A small video you can drag, pinch to resize and tuck into the screen edge, like the YouTube app"),
+            e.context.getString(R.string.settings_114), miniPlayers.map { it.second }, idx(miniPlayers, s.miniPlayerStyle),
+            optionDescriptions = listOf(e.context.getString(R.string.settings_115), e.context.getString(R.string.settings_116)),
         ) { e.set(K.miniPlayerStyle, miniPlayers[it].first) },
-        PrefItem.Toggle("Rotate to fullscreen", "Turning the phone sideways opens fullscreen", "Fullscreen opens only from its button", s.rotateToFullscreen) { e.set(K.rotateToFullscreen, it) },
-        PrefItem.Choice("Hide controls after", timeouts.map { "$it seconds" }, timeouts.indexOf(s.controlsTimeoutSec).coerceAtLeast(1)) { e.set(K.controlsTimeoutSec, timeouts[it]) },
-        PrefItem.Toggle("Show video title in player", "The title shows in the top corner of the player", "The player shows no title", s.showTitleInPlayer) { e.set(K.showTitleInPlayer, it) },
-        PrefItem.Toggle("Seek bar preview thumbnails", "Dragging the seek bar shows a preview frame", "Dragging shows only the time", s.seekbarThumbnails) { e.set(K.seekbarThumbnails, it) },
-        PrefItem.Toggle("Chapters on the seek bar", "The seek bar is split at chapters", "The seek bar is one line", s.seekbarChapters) { e.set(K.seekbarChapters, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_117), e.context.getString(R.string.settings_118), e.context.getString(R.string.settings_119), s.rotateToFullscreen) { e.set(K.rotateToFullscreen, it) },
+        PrefItem.Choice(e.context.getString(R.string.settings_120), timeouts.map { "$it seconds" }, timeouts.indexOf(s.controlsTimeoutSec).coerceAtLeast(1)) { e.set(K.controlsTimeoutSec, timeouts[it]) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_121), e.context.getString(R.string.settings_122), e.context.getString(R.string.settings_123), s.showTitleInPlayer) { e.set(K.showTitleInPlayer, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_124), e.context.getString(R.string.settings_125), e.context.getString(R.string.settings_126), s.seekbarThumbnails) { e.set(K.seekbarThumbnails, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_127), e.context.getString(R.string.settings_128), e.context.getString(R.string.settings_129), s.seekbarChapters) { e.set(K.seekbarChapters, it) },
     )
 }
 
 private fun gestureItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
     val seeks = listOf(5, 10, 15, 20, 30)
     return listOf(
-        PrefItem.Group("Taps"),
-        PrefItem.Choice("Double-tap to seek", seeks.map { "$it seconds" }, seeks.indexOf(s.doubleTapSeekSec).coerceAtLeast(1), description = "Double-tap the left or right side of the player to jump back or ahead. Tap again to add more.") { e.set(K.doubleTapSeekSec, seeks[it]) },
-        PrefItem.Toggle("Hold for speed", "Touch and hold the player to play faster", "Holding does nothing", s.holdForSpeed) { e.set(K.holdForSpeed, it) },
+        PrefItem.Group(e.context.getString(R.string.settings_130)),
+        PrefItem.Choice(e.context.getString(R.string.settings_131), seeks.map { "$it seconds" }, seeks.indexOf(s.doubleTapSeekSec).coerceAtLeast(1), description = e.context.getString(R.string.settings_132)) { e.set(K.doubleTapSeekSec, seeks[it]) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_133), e.context.getString(R.string.settings_134), e.context.getString(R.string.settings_135), s.holdForSpeed) { e.set(K.holdForSpeed, it) },
         floatChoice("Hold speed", HOLD_SPEEDS, s.holdSpeed, { Format.speed(it) }, enabled = s.holdForSpeed) { e.set(K.holdSpeed, it) },
-        PrefItem.Group("Swipe controls (fullscreen)"),
-        PrefItem.Toggle("Swipe for brightness", "Swipe up or down on the left side to change brightness", "Swiping on the left side does nothing", s.swipeBrightness) { e.set(K.swipeBrightness, it) },
-        PrefItem.Toggle("Swipe for volume", "Swipe up or down on the right side to change volume", "Swiping on the right side does nothing", s.swipeVolume) { e.set(K.swipeVolume, it) },
-        PrefItem.Toggle("Swipe down to exit fullscreen", "Swiping down in the middle leaves fullscreen", "Use the button to leave fullscreen", s.swipeToDismissFullscreen) { e.set(K.swipeToDismissFullscreen, it) },
+        PrefItem.Group(e.context.getString(R.string.settings_136)),
+        PrefItem.Toggle(e.context.getString(R.string.settings_137), e.context.getString(R.string.settings_138), e.context.getString(R.string.settings_139), s.swipeBrightness) { e.set(K.swipeBrightness, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_140), e.context.getString(R.string.settings_141), e.context.getString(R.string.settings_142), s.swipeVolume) { e.set(K.swipeVolume, it) },
+        PrefItem.Toggle(e.context.getString(R.string.settings_143), e.context.getString(R.string.settings_144), e.context.getString(R.string.settings_145), s.swipeToDismissFullscreen) { e.set(K.swipeToDismissFullscreen, it) },
     )
 }
 
 private fun captionItems(s: AppSettings, e: SettingsEnv): List<PrefItem> = listOf(
-    PrefItem.Toggle("Captions on by default", "Captions turn on when a video has them", "Turn captions on from the player", s.captionsByDefault) { e.set(K.captionsByDefault, it) },
-    PrefItem.Choice("Preferred language", LANGUAGES.map { if (it.first.isEmpty()) "Same as the app" else it.second }, idx(LANGUAGES, s.captionLanguage), description = "Used when captions turn on automatically. Auto-generated captions are used if no others exist.") { e.set(K.captionLanguage, LANGUAGES[it].first) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_146), e.context.getString(R.string.settings_147), e.context.getString(R.string.settings_148), s.captionsByDefault) { e.set(K.captionsByDefault, it) },
+    PrefItem.Choice(e.context.getString(R.string.settings_149), LANGUAGES.map { if (it.first.isEmpty()) e.context.getString(R.string.settings_150) else it.second }, idx(LANGUAGES, s.captionLanguage), description = e.context.getString(R.string.settings_151)) { e.set(K.captionLanguage, LANGUAGES[it].first) },
     floatChoice("Caption size", CAPTION_SIZES, s.captionScale, { if (it == 1f) "100% (default)" else "${(it * 100).toInt()}%" }) { e.set(K.captionScale, it) },
-    PrefItem.Toggle("Caption background", "Captions sit on a dark box", "Captions have an outline and no box", s.captionBackground) { e.set(K.captionBackground, it) },
-    PrefItem.Custom("Preview", "") { CaptionPreview(s) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_152), e.context.getString(R.string.settings_153), e.context.getString(R.string.settings_154), s.captionBackground) { e.set(K.captionBackground, it) },
+    PrefItem.Custom(e.context.getString(R.string.settings_155), "") { CaptionPreview(s) },
 )
 
 private fun shortsItems(s: AppSettings, e: SettingsEnv): List<PrefItem> = listOf(
-    PrefItem.Toggle("Play next automatically", "The next Short plays when one ends", "Shorts loop until you swipe", s.shortsAutoAdvance) { e.set(K.shortsAutoAdvance, it) },
-    PrefItem.Toggle("Full screen Shorts", "The navigation bar and system bars hide while you watch Shorts; go back to leave", "The navigation bar stays below Shorts", s.shortsFullscreen) { e.set(K.shortsFullscreen, it) },
-    PrefItem.Toggle("Open Shorts in the regular player", "Shorts open like normal videos, with the seek bar and settings", "Shorts open in the vertical Shorts player", s.shortsInRegularPlayer) { e.set(K.shortsInRegularPlayer, it) },
-    PrefItem.Toggle("Dislikes on Shorts", "Return YouTube Dislike counts show on Shorts", "Shorts show no dislike count", s.rydShorts, enabled = s.rydEnabled) { e.set(K.rydShorts, it) },
-    PrefItem.Toggle("Hide Shorts", "Shorts are hidden from feeds and search", "Shorts are shown", s.hideShorts) { e.set(K.hideShorts, it) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_156), e.context.getString(R.string.settings_157), e.context.getString(R.string.settings_158), s.shortsAutoAdvance) { e.set(K.shortsAutoAdvance, it) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_159), e.context.getString(R.string.settings_160), e.context.getString(R.string.settings_161), s.shortsFullscreen) { e.set(K.shortsFullscreen, it) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_162), e.context.getString(R.string.settings_163), e.context.getString(R.string.settings_164), s.shortsInRegularPlayer) { e.set(K.shortsInRegularPlayer, it) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_165), e.context.getString(R.string.settings_166), e.context.getString(R.string.settings_167), s.rydShorts, enabled = s.rydEnabled) { e.set(K.rydShorts, it) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_029), e.context.getString(R.string.settings_168), e.context.getString(R.string.settings_031), s.hideShorts) { e.set(K.hideShorts, it) },
 )
 
 private fun sponsorBlockItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
     val actions = SegmentAction.entries
     val mins = listOf(0f, 1f, 2f, 3f, 5f, 10f)
     val items = mutableListOf<PrefItem>(
-        PrefItem.Toggle("Enable SponsorBlock", "Segments are skipped or shown as you choose below", "SponsorBlock is off", s.sbEnabled) { e.set(K.sbEnabled, it) },
-        PrefItem.Custom("About SponsorBlock", "crowdsourced") {
+        PrefItem.Toggle(e.context.getString(R.string.settings_169), e.context.getString(R.string.settings_170), e.context.getString(R.string.settings_171), s.sbEnabled) { e.set(K.sbEnabled, it) },
+        PrefItem.Custom(e.context.getString(R.string.settings_172), e.context.getString(R.string.settings_173)) {
             Text(
                 "SponsorBlock is a crowdsourced database of sponsor segments, intros and other parts of videos you may want to skip. Videos are looked up by a short hash prefix, so the server never learns what you watch.",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
             )
         },
-        PrefItem.Group("Segments"),
+        PrefItem.Group(e.context.getString(R.string.settings_174)),
     )
     SbCategory.entries.forEach { cat ->
         items += PrefItem.Choice(
@@ -385,28 +385,28 @@ private fun sponsorBlockItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
         ) { e.scope.launch { e.c.settings.setSbAction(cat, actions[it]) } }
     }
     items += listOf(
-        PrefItem.Group("Behavior"),
-        PrefItem.Toggle("Show skip notifications", "A message with Undo appears after a skip", "Segments are skipped silently", s.sbShowToast, enabled = s.sbEnabled) { e.set(K.sbShowToast, it) },
-        PrefItem.Choice("Minimum segment duration", mins.map { if (it == 0f) "No minimum" else "${it.toInt()} seconds" }, mins.indexOf(s.sbMinDuration).coerceAtLeast(0), description = "Shorter segments are ignored.", enabled = s.sbEnabled) { e.set(K.sbMinDuration, mins[it]) },
-        PrefItem.Group("Your contributions"),
-        PrefItem.Custom("Your SponsorBlock stats", "stats time saved") { SponsorBlockStats(s, e) },
-        PrefItem.Action("Private user ID", "Tap to copy. Keep it secret: it lets anyone submit as you.", Icons.Outlined.ContentCopy) { e.copy("Private ID", s.sbUserId) },
-        PrefItem.Input("Change private user ID", "", "Paste an ID from another device to keep your stats", "At least 30 characters") { v ->
+        PrefItem.Group(e.context.getString(R.string.settings_175)),
+        PrefItem.Toggle(e.context.getString(R.string.settings_176), e.context.getString(R.string.settings_177), e.context.getString(R.string.settings_178), s.sbShowToast, enabled = s.sbEnabled) { e.set(K.sbShowToast, it) },
+        PrefItem.Choice(e.context.getString(R.string.settings_179), mins.map { if (it == 0f) e.context.getString(R.string.settings_180) else "${it.toInt()} seconds" }, mins.indexOf(s.sbMinDuration).coerceAtLeast(0), description = e.context.getString(R.string.settings_181), enabled = s.sbEnabled) { e.set(K.sbMinDuration, mins[it]) },
+        PrefItem.Group(e.context.getString(R.string.settings_182)),
+        PrefItem.Custom(e.context.getString(R.string.settings_183), "stats time saved") { SponsorBlockStats(s, e) },
+        PrefItem.Action(e.context.getString(R.string.settings_184), e.context.getString(R.string.settings_185), Icons.Outlined.ContentCopy) { e.copy("Private ID", s.sbUserId) },
+        PrefItem.Input(e.context.getString(R.string.settings_186), "", e.context.getString(R.string.settings_187), e.context.getString(R.string.settings_188)) { v ->
             if (v.length >= 30) e.set(K.sbUserId, v) else e.actions.toast("A private ID has at least 30 characters")
         },
-        PrefItem.Action("Generate a new ID", "Starts fresh stats", Icons.Outlined.Refresh, confirm = "Your current ID will be replaced. Copy it first if you want to keep your stats.") {
+        PrefItem.Action(e.context.getString(R.string.settings_189), e.context.getString(R.string.settings_190), Icons.Outlined.Refresh, confirm = e.context.getString(R.string.settings_191)) {
             e.set(K.sbUserId, SponsorBlock.newUserId()); e.actions.toast("New SponsorBlock ID created")
         },
-        PrefItem.Input("Server", s.sbServer, s.sbServer, "https://sponsor.ajay.app") { v -> e.set(K.sbServer, v.ifBlank { AppSettings().sbServer }.trimEnd('/')) },
+        PrefItem.Input(e.context.getString(R.string.settings_192), s.sbServer, s.sbServer, "https://sponsor.ajay.app") { v -> e.set(K.sbServer, v.ifBlank { AppSettings().sbServer }.trimEnd('/')) },
     )
     return items
 }
 
 private fun rydItems(s: AppSettings, e: SettingsEnv): List<PrefItem> = listOf(
-    PrefItem.Toggle("Show dislikes", "Dislike counts appear next to the dislike button", "Dislike counts are hidden", s.rydEnabled) { e.set(K.rydEnabled, it) },
-    PrefItem.Toggle("Show as percentage", "Dislikes show as a percentage of votes", "Dislikes show as a number", s.rydPercentage, enabled = s.rydEnabled) { e.set(K.rydPercentage, it) },
-    PrefItem.Toggle("Dislikes on Shorts", "Shorts show dislike counts", "Shorts show no dislike count", s.rydShorts, enabled = s.rydEnabled) { e.set(K.rydShorts, it) },
-    PrefItem.Custom("About", "returnyoutubedislike.com") {
+    PrefItem.Toggle(e.context.getString(R.string.settings_193), e.context.getString(R.string.settings_194), e.context.getString(R.string.settings_195), s.rydEnabled) { e.set(K.rydEnabled, it) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_196), e.context.getString(R.string.settings_197), e.context.getString(R.string.settings_198), s.rydPercentage, enabled = s.rydEnabled) { e.set(K.rydPercentage, it) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_165), e.context.getString(R.string.settings_199), e.context.getString(R.string.settings_167), s.rydShorts, enabled = s.rydEnabled) { e.set(K.rydShorts, it) },
+    PrefItem.Custom(e.context.getString(R.string.settings_200), "returnyoutubedislike.com") {
         Text(
             "Dislike counts come from returnyoutubedislikeapi.com. They're estimated from archived data and extension users' votes, so they aren't exact.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -416,36 +416,36 @@ private fun rydItems(s: AppSettings, e: SettingsEnv): List<PrefItem> = listOf(
 )
 
 private fun deArrowItems(s: AppSettings, e: SettingsEnv): List<PrefItem> = listOf(
-    PrefItem.Toggle("DeArrow titles", "Clickbait titles are replaced with community ones", "Original video titles", s.daTitles) { e.set(K.daTitles, it) },
-    PrefItem.Toggle("DeArrow thumbnails", "Thumbnails are replaced with a frame from the video", "Original thumbnails", s.daThumbnails) { e.set(K.daThumbnails, it) },
-    PrefItem.Group("Servers"),
-    PrefItem.Input("API server", s.daServer, s.daServer, "https://sponsor.ajay.app") { e.set(K.daServer, it.ifBlank { AppSettings().daServer }.trimEnd('/')) },
-    PrefItem.Input("Thumbnail server", s.daThumbServer, s.daThumbServer, "https://dearrow-thumb.ajay.app") { e.set(K.daThumbServer, it.ifBlank { AppSettings().daThumbServer }.trimEnd('/')) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_201), e.context.getString(R.string.settings_202), e.context.getString(R.string.settings_203), s.daTitles) { e.set(K.daTitles, it) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_204), e.context.getString(R.string.settings_205), e.context.getString(R.string.settings_206), s.daThumbnails) { e.set(K.daThumbnails, it) },
+    PrefItem.Group(e.context.getString(R.string.settings_207)),
+    PrefItem.Input(e.context.getString(R.string.settings_208), s.daServer, s.daServer, "https://sponsor.ajay.app") { e.set(K.daServer, it.ifBlank { AppSettings().daServer }.trimEnd('/')) },
+    PrefItem.Input(e.context.getString(R.string.settings_209), s.daThumbServer, s.daThumbServer, "https://dearrow-thumb.ajay.app") { e.set(K.daThumbServer, it.ifBlank { AppSettings().daThumbServer }.trimEnd('/')) },
 )
 
 private fun downloadItems(s: AppSettings, e: SettingsEnv): List<PrefItem> = listOf(
-    PrefItem.Choice("Default quality", DL_QUALITIES.map { it.second }, qualityIndex(DL_QUALITIES, s.dlQuality), description = "Video and audio are downloaded separately and joined into one MP4.") { e.set(K.dlQuality, DL_QUALITIES[it].first) },
-    PrefItem.Toggle("Audio only by default", "Downloads save just the audio (M4A)", "Downloads save video with audio", s.dlAudioOnly) { e.set(K.dlAudioOnly, it) },
-    PrefItem.Toggle("Download on Wi-Fi only", "Downloads wait for an unmetered network", "Downloads use any network", s.dlWifiOnly) { e.set(K.dlWifiOnly, it) },
+    PrefItem.Choice(e.context.getString(R.string.settings_210), DL_QUALITIES.map { it.second }, qualityIndex(DL_QUALITIES, s.dlQuality), description = e.context.getString(R.string.settings_211)) { e.set(K.dlQuality, DL_QUALITIES[it].first) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_100), e.context.getString(R.string.settings_212), e.context.getString(R.string.settings_213), s.dlAudioOnly) { e.set(K.dlAudioOnly, it) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_214), e.context.getString(R.string.settings_215), e.context.getString(R.string.settings_216), s.dlWifiOnly) { e.set(K.dlWifiOnly, it) },
     PrefItem.Toggle(
-        "Save to Downloads folder", "Files go to Download/Stream Tube, visible to other apps", "Files stay private to Stream Tube",
+        e.context.getString(R.string.settings_217), e.context.getString(R.string.settings_218), e.context.getString(R.string.settings_219),
         s.dlPublicFolder, enabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q,
     ) { e.set(K.dlPublicFolder, it) },
-    PrefItem.Action("Open downloads", null, Icons.AutoMirrored.Outlined.ArrowForward) { e.actions.openDownloads() },
+    PrefItem.Action(e.context.getString(R.string.settings_220), null, Icons.AutoMirrored.Outlined.ArrowForward) { e.actions.openDownloads() },
 )
 
 private fun privacyItems(s: AppSettings, e: SettingsEnv): List<PrefItem> = listOf(
-    PrefItem.Group("Watch history"),
-    PrefItem.Toggle("Save watch history", "Kept on this device, and in your YouTube history when signed in with the TV code", "Watch history is paused", s.saveWatchHistory) { e.set(K.saveWatchHistory, it) },
-    PrefItem.Action("Clear watch history", "Removes every watched video and resume position", Icons.Outlined.DeleteOutline, destructive = true, confirm = "All watch history will be deleted. This can't be undone.") {
+    PrefItem.Group(e.context.getString(R.string.settings_221)),
+    PrefItem.Toggle(e.context.getString(R.string.settings_222), e.context.getString(R.string.settings_223), e.context.getString(R.string.settings_224), s.saveWatchHistory) { e.set(K.saveWatchHistory, it) },
+    PrefItem.Action(e.context.getString(R.string.settings_225), e.context.getString(R.string.settings_226), Icons.Outlined.DeleteOutline, destructive = true, confirm = e.context.getString(R.string.settings_227)) {
         e.scope.launch { e.c.library.clearHistory(); e.actions.toast("Watch history cleared") }
     },
-    PrefItem.Group("Search history"),
-    PrefItem.Toggle("Save search history", "Searches are suggested again later", "Searches aren't saved", s.saveSearchHistory) { e.set(K.saveSearchHistory, it) },
-    PrefItem.Action("Clear search history", null, Icons.Outlined.DeleteOutline, destructive = true, confirm = "All saved searches will be deleted.") {
+    PrefItem.Group(e.context.getString(R.string.settings_228)),
+    PrefItem.Toggle(e.context.getString(R.string.settings_229), e.context.getString(R.string.settings_230), e.context.getString(R.string.settings_231), s.saveSearchHistory) { e.set(K.saveSearchHistory, it) },
+    PrefItem.Action(e.context.getString(R.string.settings_232), null, Icons.Outlined.DeleteOutline, destructive = true, confirm = e.context.getString(R.string.settings_233)) {
         e.scope.launch { e.c.library.clearSearches(); e.actions.toast("Search history cleared") }
     },
-    PrefItem.Custom("Privacy", "account google") {
+    PrefItem.Custom(e.context.getString(R.string.settings_234), "account google") {
         Text(
             "Stream Tube has no account. Everything (subscriptions, history, playlists) stays on this device. Video pages are fetched straight from YouTube; SponsorBlock and DeArrow use hash prefixes so they don't learn what you watch.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -455,24 +455,24 @@ private fun privacyItems(s: AppSettings, e: SettingsEnv): List<PrefItem> = listO
 )
 
 private fun backupItems(e: SettingsEnv): List<PrefItem> = listOf(
-    PrefItem.Group("Import"),
-    PrefItem.Action("Import subscriptions", "Google Takeout CSV, NewPipe JSON, FreeTube, OPML or a Stream Tube backup", Icons.Outlined.FileDownload) { e.pickImport() },
-    PrefItem.Action("Restore full backup", "Subscriptions, history, playlists and settings", Icons.Outlined.RestartAlt) { e.pickRestore() },
-    PrefItem.Group("Export"),
-    PrefItem.Action("Export subscriptions (NewPipe JSON)", "Works with NewPipe, LibreTube, Tubular and others", Icons.Outlined.FileUpload) { e.export(ExportKind.NewPipe) },
-    PrefItem.Action("Export subscriptions (OPML)", "For RSS readers", Icons.Outlined.FileUpload) { e.export(ExportKind.Opml) },
-    PrefItem.Action("Export subscriptions (YouTube CSV)", "The format of Google Takeout", Icons.Outlined.FileUpload) { e.export(ExportKind.Takeout) },
-    PrefItem.Action("Export full backup", "Everything Stream Tube stores, in one file", Icons.Outlined.FileUpload) { e.export(ExportKind.Full) },
+    PrefItem.Group(e.context.getString(R.string.settings_235)),
+    PrefItem.Action(e.context.getString(R.string.settings_236), e.context.getString(R.string.settings_237), Icons.Outlined.FileDownload) { e.pickImport() },
+    PrefItem.Action(e.context.getString(R.string.settings_238), e.context.getString(R.string.settings_239), Icons.Outlined.RestartAlt) { e.pickRestore() },
+    PrefItem.Group(e.context.getString(R.string.settings_240)),
+    PrefItem.Action(e.context.getString(R.string.settings_241), e.context.getString(R.string.settings_242), Icons.Outlined.FileUpload) { e.export(ExportKind.NewPipe) },
+    PrefItem.Action(e.context.getString(R.string.settings_243), e.context.getString(R.string.settings_244), Icons.Outlined.FileUpload) { e.export(ExportKind.Opml) },
+    PrefItem.Action(e.context.getString(R.string.settings_245), e.context.getString(R.string.settings_246), Icons.Outlined.FileUpload) { e.export(ExportKind.Takeout) },
+    PrefItem.Action(e.context.getString(R.string.settings_247), e.context.getString(R.string.settings_248), Icons.Outlined.FileUpload) { e.export(ExportKind.Full) },
 )
 
 private fun networkItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
-    val types = listOf("none" to "No proxy", "http" to "HTTP", "socks" to "SOCKS5")
+    val types = listOf("none" to e.context.getString(R.string.settings_extra_018), "http" to e.context.getString(R.string.settings_extra_019), "socks" to e.context.getString(R.string.settings_extra_020))
     return listOf(
-        PrefItem.Toggle("Use IPv4 only", "New requests use IPv4. Turn off if YouTube flags your IPv4 address", "IPv4 and IPv6 are used", s.ipv4Only) { e.set(K.ipv4Only, it) },
-        PrefItem.Group("Proxy"),
-        PrefItem.Choice("Proxy type", types.map { it.second }, idx(types, s.proxyType)) { e.set(K.proxyType, types[it].first) },
-        PrefItem.Input("Host", s.proxyHost, s.proxyHost.ifBlank { "Not set" }, "127.0.0.1", enabled = s.proxyType != "none") { e.set(K.proxyHost, it) },
-        PrefItem.Input("Port", if (s.proxyPort > 0) s.proxyPort.toString() else "", if (s.proxyPort > 0) s.proxyPort.toString() else "Not set", "8080", numeric = true, enabled = s.proxyType != "none") {
+        PrefItem.Toggle(e.context.getString(R.string.settings_249), e.context.getString(R.string.settings_250), e.context.getString(R.string.settings_251), s.ipv4Only) { e.set(K.ipv4Only, it) },
+        PrefItem.Group(e.context.getString(R.string.settings_252)),
+        PrefItem.Choice(e.context.getString(R.string.settings_253), types.map { it.second }, idx(types, s.proxyType)) { e.set(K.proxyType, types[it].first) },
+        PrefItem.Input(e.context.getString(R.string.settings_254), s.proxyHost, s.proxyHost.ifBlank { e.context.getString(R.string.settings_255) }, "127.0.0.1", enabled = s.proxyType != "none") { e.set(K.proxyHost, it) },
+        PrefItem.Input(e.context.getString(R.string.settings_256), if (s.proxyPort > 0) s.proxyPort.toString() else "", if (s.proxyPort > 0) s.proxyPort.toString() else e.context.getString(R.string.settings_255), "8080", numeric = true, enabled = s.proxyType != "none") {
             e.set(K.proxyPort, it.toIntOrNull()?.coerceIn(0, 65535) ?: 0)
         },
     )
@@ -480,18 +480,18 @@ private fun networkItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
 
 private fun aboutItems(s: AppSettings, e: SettingsEnv): List<PrefItem> = listOf(
     PrefItem.Custom("Stream Tube", "version") { AboutHeader() },
-    PrefItem.Group("Updates"),
-    PrefItem.Custom("App updates", "check update") { UpdateStatusRow(e) },
-    PrefItem.Toggle("Check for updates at startup", "Prompts when a new Android APK is released", "Check manually from About", s.checkUpdates) { e.set(K.checkUpdates, it) },
-    PrefItem.Toggle("Delete APK after installation", "Removes downloaded update APKs to save storage space", "Downloaded APKs are kept", s.deleteApkAfterInstall) { e.set(K.deleteApkAfterInstall, it) },
-    PrefItem.Group("Built with"),
-    PrefItem.Action("NewPipe Extractor", "Reads YouTube without the official API (GPLv3)") { e.actions.openUrl("https://github.com/TeamNewPipe/NewPipeExtractor") },
+    PrefItem.Group(e.context.getString(R.string.settings_257)),
+    PrefItem.Custom(e.context.getString(R.string.settings_258), "check update") { UpdateStatusRow(e) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_259), e.context.getString(R.string.settings_260), e.context.getString(R.string.settings_261), s.checkUpdates) { e.set(K.checkUpdates, it) },
+    PrefItem.Toggle(e.context.getString(R.string.settings_262), e.context.getString(R.string.settings_263), e.context.getString(R.string.settings_264), s.deleteApkAfterInstall) { e.set(K.deleteApkAfterInstall, it) },
+    PrefItem.Group(e.context.getString(R.string.settings_265)),
+    PrefItem.Action(e.context.getString(R.string.settings_266), e.context.getString(R.string.settings_267)) { e.actions.openUrl("https://github.com/TeamNewPipe/NewPipeExtractor") },
     PrefItem.Action("SponsorBlock", "sponsor.ajay.app") { e.actions.openUrl("https://sponsor.ajay.app") },
     PrefItem.Action("Return YouTube Dislike", "returnyoutubedislike.com") { e.actions.openUrl("https://returnyoutubedislike.com") },
     PrefItem.Action("DeArrow", "dearrow.ajay.app") { e.actions.openUrl("https://dearrow.ajay.app") },
-    PrefItem.Action("Jetpack Compose, Media3 (ExoPlayer), Room, Coil, OkHttp", "Apache License 2.0") {},
-    PrefItem.Group("Reset"),
-    PrefItem.Action("Reset all settings", "Subscriptions, history and playlists are kept", Icons.Outlined.RestartAlt, destructive = true, confirm = "Every setting goes back to its default. Your subscriptions, history and playlists are kept.") {
+    PrefItem.Action(e.context.getString(R.string.settings_268), e.context.getString(R.string.settings_269)) {},
+    PrefItem.Group(e.context.getString(R.string.settings_270)),
+    PrefItem.Action(e.context.getString(R.string.settings_271), e.context.getString(R.string.settings_272), Icons.Outlined.RestartAlt, destructive = true, confirm = e.context.getString(R.string.settings_273)) {
         e.scope.launch {
             val id = e.c.settings.current.sbUserId
             e.c.settings.resetAll()
@@ -508,9 +508,9 @@ private fun AboutHeader() {
     Column(Modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         AppLogo()
         Spacer(Modifier.height(10.dp))
-        Text("Version ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(R.string.settings_extra_021, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(4.dp))
-        Text("A private YouTube client. No ads, no account, no tracking.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(R.string.settings_extra_022), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -522,22 +522,22 @@ private fun UpdateStatusRow(e: SettingsEnv) {
 
 @Composable
 internal fun UpdateStatusRow(state: com.streamtube.app.data.update.UpdateState, onCheck: () -> Unit, onUpdate: () -> Unit) {
-    val idleText = "Check GitHub Releases for a newer APK"
-    val currentText = "You have the latest version (${BuildConfig.VERSION_NAME})"
+    val idleText = stringResource(R.string.settings_extra_023)
+    val currentText = stringResource(R.string.settings_extra_024, BuildConfig.VERSION_NAME)
     val subtitle = when (val st = state) {
         com.streamtube.app.data.update.UpdateState.Idle -> idleText
-        com.streamtube.app.data.update.UpdateState.Checking -> "Checking…"
+        com.streamtube.app.data.update.UpdateState.Checking -> stringResource(R.string.settings_extra_025)
         com.streamtube.app.data.update.UpdateState.UpToDate -> currentText
-        is com.streamtube.app.data.update.UpdateState.Available -> "Version ${st.release.version} is available"
-        is com.streamtube.app.data.update.UpdateState.Downloading -> "Downloading… ${(st.progress * 100).toInt()}%"
-        is com.streamtube.app.data.update.UpdateState.ReadyToInstall -> "Version ${st.release.version} ready to install"
+        is com.streamtube.app.data.update.UpdateState.Available -> stringResource(R.string.settings_extra_026, st.release.version)
+        is com.streamtube.app.data.update.UpdateState.Downloading -> stringResource(R.string.settings_extra_027, (st.progress * 100).toInt())
+        is com.streamtube.app.data.update.UpdateState.ReadyToInstall -> stringResource(R.string.settings_extra_028, st.release.version)
         is com.streamtube.app.data.update.UpdateState.Error -> st.message
     }
     val measurer = rememberTextMeasurer()
     val labelStyle = MaterialTheme.typography.labelLarge
     val padding = ButtonDefaults.TextButtonContentPadding
     val slotWidth = with(LocalDensity.current) {
-        maxOf(measurer.measure("Check", labelStyle).size.width, measurer.measure("Update", labelStyle).size.width).toDp()
+        maxOf(measurer.measure(stringResource(R.string.settings_extra_029), labelStyle).size.width, measurer.measure(stringResource(R.string.settings_extra_030), labelStyle).size.width).toDp()
     } + padding.calculateLeftPadding(androidx.compose.ui.unit.LayoutDirection.Ltr) + padding.calculateRightPadding(androidx.compose.ui.unit.LayoutDirection.Ltr)
     val actionSlot = Modifier.width(maxOf(ButtonDefaults.MinWidth, slotWidth))
     Row(
@@ -560,7 +560,7 @@ internal fun UpdateStatusRow(state: com.streamtube.app.data.update.UpdateState, 
         when (val st = state) {
             is com.streamtube.app.data.update.UpdateState.Available,
             is com.streamtube.app.data.update.UpdateState.ReadyToInstall -> {
-                TextButton(onClick = onUpdate, modifier = actionSlot) { Text("Update") }
+                TextButton(onClick = onUpdate, modifier = actionSlot) { Text(stringResource(R.string.settings_extra_030)) }
             }
             com.streamtube.app.data.update.UpdateState.Checking,
             is com.streamtube.app.data.update.UpdateState.Downloading -> {
@@ -569,7 +569,7 @@ internal fun UpdateStatusRow(state: com.streamtube.app.data.update.UpdateState, 
                 }
             }
             else -> {
-                TextButton(onClick = onCheck, modifier = actionSlot) { Text("Check") }
+                TextButton(onClick = onCheck, modifier = actionSlot) { Text(stringResource(R.string.settings_extra_029)) }
             }
         }
     }
@@ -583,7 +583,7 @@ private fun CaptionPreview(s: AppSettings) {
         contentAlignment = Alignment.BottomCenter,
     ) {
         Text(
-            "Captions look like this",
+            stringResource(R.string.settings_extra_031),
             color = Color.White,
             fontSize = MaterialTheme.typography.bodyLarge.fontSize * s.captionScale,
             style = if (s.captionBackground) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyLarge.copy(
@@ -606,19 +606,19 @@ private fun BlockedKeywords(s: AppSettings, e: SettingsEnv) {
     }
     Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
         Text("Blocked keywords", style = MaterialTheme.typography.bodyLarge)
-        Text("Videos whose title or channel contains one of these are hidden.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(R.string.settings_extra_032), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(8.dp))
         OutlinedTextField(
-            text, { text = it }, singleLine = true, placeholder = { Text("Add a keyword") },
+            text, { text = it }, singleLine = true, placeholder = { Text(stringResource(R.string.settings_extra_033)) },
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = { add() }),
-            trailingIcon = { TextButton(onClick = { add() }, enabled = text.isNotBlank()) { Text("Add") } },
+            trailingIcon = { TextButton(onClick = { add() }, enabled = text.isNotBlank()) { Text(stringResource(R.string.settings_extra_034)) } },
             modifier = Modifier.fillMaxWidth(),
         )
         if (s.blockedKeywords.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
             s.blockedKeywords.sorted().forEach { k ->
                 InputChip(
                     selected = false, onClick = { e.set(K.blockedKeywords, s.blockedKeywords - k) }, label = { Text(k) },
-                    trailingIcon = { Icon(Icons.Outlined.Close, "Remove $k", Modifier.size(16.dp)) },
+                    trailingIcon = { Icon(Icons.Outlined.Close, stringResource(R.string.settings_extra_035, k), Modifier.size(16.dp)) },
                 )
             }
         }
@@ -631,13 +631,13 @@ private fun BlockedChannels(e: SettingsEnv) {
     Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
         Text("Blocked channels", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(horizontal = 20.dp))
         Text(
-            if (blocked.isEmpty()) "Block channels from a video's menu or the channel page." else "Their videos are hidden everywhere.",
+            if (blocked.isEmpty()) stringResource(R.string.settings_extra_036) else stringResource(R.string.settings_extra_037),
             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 20.dp),
         )
         blocked.forEach { b ->
             Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(b.name, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f).clickable { e.actions.openChannel(b.url, b.name) }.padding(vertical = 12.dp))
-                TextButton(onClick = { e.scope.launch { e.c.library.unblock(b.url) } }) { Text("Unblock") }
+                TextButton(onClick = { e.scope.launch { e.c.library.unblock(b.url) } }) { Text(stringResource(R.string.settings_extra_038)) }
             }
         }
     }
@@ -653,22 +653,22 @@ private fun SponsorBlockStats(s: AppSettings, e: SettingsEnv) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
         val r = stats
         when {
-            s.sbUserId.isBlank() -> Text("No ID yet.", style = MaterialTheme.typography.bodyMedium)
+            s.sbUserId.isBlank() -> Text(stringResource(R.string.settings_extra_039), style = MaterialTheme.typography.bodyMedium)
             r == null -> Row(verticalAlignment = Alignment.CenterVertically) {
                 CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp); Spacer(Modifier.width(10.dp))
-                Text("Loading your stats…", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.settings_extra_040), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             r.isFailure -> Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Couldn't load stats", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-                TextButton(onClick = { reload++ }) { Text("Retry") }
+                Text(stringResource(R.string.settings_extra_041), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                TextButton(onClick = { reload++ }) { Text(stringResource(R.string.settings_extra_042)) }
             }
             else -> {
                 val u = r.getOrThrow()
-                if (u.segmentCount == 0) Text("No submissions yet for this ID. Segments you submit will count here.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (u.segmentCount == 0) Text(stringResource(R.string.settings_extra_043), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 else Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    StatTile("Segments", u.segmentCount.toString(), Modifier.weight(1f))
-                    StatTile("Skips by others", Format.compact(u.viewCount), Modifier.weight(1f))
-                    StatTile("Time saved", "${(u.minutesSaved / 60).let { if (it >= 1) "%.1f h".format(it) else "${u.minutesSaved.toInt()} min" }}", Modifier.weight(1f))
+                    StatTile(stringResource(R.string.settings_extra_044), u.segmentCount.toString(), Modifier.weight(1f))
+                    StatTile(stringResource(R.string.settings_extra_045), Format.compact(u.viewCount), Modifier.weight(1f))
+                    StatTile(stringResource(R.string.settings_extra_046), "${(u.minutesSaved / 60).let { if (it >= 1) "%.1f h".format(it) else "${u.minutesSaved.toInt()} min" }}", Modifier.weight(1f))
                 }
             }
         }
@@ -697,21 +697,21 @@ fun SettingsScreen(category: String?) {
 
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) scope.launch {
-            busy = "Importing…"
-            val msg = runCatching { importSubscriptions(c, context, uri) }.getOrElse { "Import failed: ${it.message ?: it::class.java.simpleName}" }
+            busy = context.getString(R.string.settings_extra_047)
+            val msg = runCatching { importSubscriptions(c, context, uri) }.getOrElse { context.getString(R.string.settings_extra_048, it.message ?: it::class.java.simpleName) }
             busy = null
             actions.toast(msg)
         }
     }
     val restoreLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) scope.launch {
-            busy = "Restoring…"
+            busy = context.getString(R.string.settings_extra_049)
             val msg = runCatching {
                 val text = readText(context, uri)
-                if (SubscriptionFormats.detect(text) != SubscriptionFormats.Format.StreamTube) error("This isn't a StreamTube backup")
+                if (SubscriptionFormats.detect(text) != SubscriptionFormats.Format.StreamTube) error(context.getString(R.string.settings_extra_050))
                 val r = FullBackup.restore(text, c.db, c.settings)
-                "Restored ${r.subscriptions} new subscriptions, ${r.history} history entries and ${r.playlists} playlists"
-            }.getOrElse { "Restore failed: ${it.message ?: it::class.java.simpleName}" }
+                context.getString(R.string.settings_extra_051, r.subscriptions, r.history, r.playlists)
+            }.getOrElse { context.getString(R.string.settings_extra_052, it.message ?: it::class.java.simpleName) }
             busy = null
             actions.toast(msg)
         }
@@ -720,7 +720,7 @@ fun SettingsScreen(category: String?) {
         val kind = pendingExport
         pendingExport = null
         if (uri != null && kind != null) scope.launch {
-            busy = "Exporting…"
+            busy = context.getString(R.string.settings_extra_053)
             val msg = runCatching {
                 val subs = c.db.subscriptions().list()
                 val text = when (kind) {
@@ -732,8 +732,8 @@ fun SettingsScreen(category: String?) {
                 withContext(Dispatchers.IO) {
                     context.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(text.toByteArray()) }
                 }
-                if (kind == ExportKind.Full) "Backup saved" else "Exported ${subs.size} subscriptions"
-            }.getOrElse { "Export failed: ${it.message ?: it::class.java.simpleName}" }
+                if (kind == ExportKind.Full) context.getString(R.string.settings_extra_054) else context.getString(R.string.settings_extra_055, subs.size)
+            }.getOrElse { context.getString(R.string.settings_extra_056, it.message ?: it::class.java.simpleName) }
             busy = null
             actions.toast(msg)
         }
@@ -851,12 +851,12 @@ private suspend fun readText(context: Context, uri: Uri): String = withContext(D
 /** Imports subscriptions from any supported file; a full backup restores just its subscriptions. */
 suspend fun importSubscriptions(c: AppContainer, context: Context, uri: Uri): String {
     val text = readText(context, uri)
-    val format = SubscriptionFormats.detect(text) ?: error("Unrecognised file")
+    val format = SubscriptionFormats.detect(text) ?: error(context.getString(R.string.settings_extra_057))
     val subs = withContext(Dispatchers.Default) { SubscriptionFormats.parse(text, format) }
-    if (subs.isEmpty()) return "No YouTube channels found in this ${format.label} file"
+    if (subs.isEmpty()) return context.getString(R.string.settings_extra_058, format.label)
     val added = c.library.importSubscriptions(subs)
     if (added > 0) c.scope.launch { runCatching { c.feed.refresh() } }
-    return "Imported $added new of ${subs.size} channels from ${format.label}"
+    return context.getString(R.string.settings_extra_059, added, subs.size, format.label)
 }
 
 

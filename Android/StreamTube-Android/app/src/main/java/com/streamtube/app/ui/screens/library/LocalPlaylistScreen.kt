@@ -1,5 +1,6 @@
 package com.streamtube.app.ui.screens.library
 
+import com.streamtube.app.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.Arrangement
@@ -51,6 +52,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -130,15 +132,15 @@ fun LocalPlaylistScreen(id: Long) {
     Column(Modifier.fillMaxSize()) {
         BackTopBar("") {
             Box {
-                IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, "More") }
+                IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, stringResource(R.string.ui_common_more)) }
                 DropdownMenu(menu, { menu = false }) {
-                    if (!system) DropdownMenuItem({ Text("Rename") }, { menu = false; renaming = true }, leadingIcon = { Icon(Icons.Outlined.Edit, null) })
-                    DropdownMenuItem({ Text("Share as YouTube link") }, {
+                    if (!system) DropdownMenuItem({ Text(stringResource(R.string.lib_rename)) }, { menu = false; renaming = true }, leadingIcon = { Icon(Icons.Outlined.Edit, null) })
+                    DropdownMenuItem({ Text(stringResource(R.string.lib_share_youtube_link)) }, {
                         menu = false
                         if (items.isNotEmpty()) actions.share(name, "https://www.youtube.com/watch_videos?video_ids=" + items.take(50).joinToString(",") { it.id })
                     }, leadingIcon = { Icon(Icons.Outlined.Share, null) })
-                    if (system) DropdownMenuItem({ Text("Remove all videos") }, { menu = false; deleting = true }, leadingIcon = { Icon(Icons.Outlined.PlaylistRemove, null) })
-                    else DropdownMenuItem({ Text("Delete playlist") }, { menu = false; deleting = true }, leadingIcon = { Icon(Icons.Outlined.Delete, null) })
+                    if (system) DropdownMenuItem({ Text(stringResource(R.string.lib_remove_all_videos)) }, { menu = false; deleting = true }, leadingIcon = { Icon(Icons.Outlined.PlaylistRemove, null) })
+                    else DropdownMenuItem({ Text(stringResource(R.string.lib_delete_playlist)) }, { menu = false; deleting = true }, leadingIcon = { Icon(Icons.Outlined.Delete, null) })
                 }
             }
         }
@@ -157,10 +159,10 @@ fun LocalPlaylistScreen(id: Long) {
                     Spacer(Modifier.height(14.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Button(onClick = { items.firstOrNull()?.let { actions.playVideo(it, items, name) } }, enabled = items.isNotEmpty(), modifier = Modifier.weight(1f), shape = RoundedCornerShape(20.dp)) {
-                            Icon(Icons.Filled.PlayArrow, null, Modifier.size(20.dp)); Spacer(Modifier.width(6.dp)); Text("Play all")
+                            Icon(Icons.Filled.PlayArrow, null, Modifier.size(20.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.playlist_play_all))
                         }
                         FilledTonalButton(onClick = { val s = items.shuffled(); s.firstOrNull()?.let { actions.playVideo(it, s, name) } }, enabled = items.isNotEmpty(), modifier = Modifier.weight(1f), shape = RoundedCornerShape(20.dp)) {
-                            Icon(Icons.Outlined.Shuffle, null, Modifier.size(20.dp)); Spacer(Modifier.width(6.dp)); Text("Shuffle")
+                            Icon(Icons.Outlined.Shuffle, null, Modifier.size(20.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.playlist_shuffle))
                         }
                     }
                 }
@@ -203,7 +205,7 @@ fun LocalPlaylistScreen(id: Long) {
             }
         }
     }
-    if (renaming) NameDialog("Rename playlist", name, "Save", onDismiss = { renaming = false }) { n ->
+    if (renaming) NameDialog(stringResource(R.string.lib_rename_playlist), name, stringResource(R.string.ui_common_save), onDismiss = { renaming = false }) { n ->
         renaming = false
         scope.launch { c.library.renamePlaylist(id, n) }
     }

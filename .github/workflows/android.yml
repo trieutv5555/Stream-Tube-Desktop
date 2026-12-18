@@ -1,5 +1,10 @@
 name: Android
 
+# Keep only the newest PR validation active; newer commits supersede older APK builds.
+concurrency:
+  group: android-pr-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 on:
   workflow_call:
   workflow_dispatch:
@@ -14,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-java@v6
         with:
@@ -26,21 +33,118 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v5
 
+      - name: Check Android translation resources
+        run: python3 scripts/check_android_localization.py
+
+      - name: Check newly added hard-coded Android UI strings
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/check_android_hardcoded_strings.py
+
       - name: Run Android unit tests
         working-directory: Android/StreamTube-Android
         run: |
           chmod +x gradlew
-          ./gradlew testDebugUnitTest --tests "com.streamtube.app.AppUpdaterTest" --tests "com.streamtube.app.LibraryDbTest" --tests "com.streamtube.app.LogicTest" --tests "com.streamtube.app.NewFeaturesTest" --tests "com.streamtube.app.ScreensTest" --tests "com.streamtube.app.AccountSyncTest" --tests "com.streamtube.app.LiveChatTest" --tests "com.streamtube.app.EndScreenTest" --tests "com.streamtube.app.LocaleParseTest" --tests "com.streamtube.app.RotationExitTest" --no-daemon
+          # LiveYouTubeTest and LiveInnerTubeTest call YouTube directly.
+          # Keep network-dependent integration checks out of deterministic CI.
+          ./gradlew testDebugUnitTest \
+            --tests "com.streamtube.app.AppUpdaterTest" \
+            --tests "com.streamtube.app.LibraryDbTest" \
+            --tests "com.streamtube.app.LogicTest" \
+            --tests "com.streamtube.app.NewFeaturesTest" \
+            --tests "com.streamtube.app.ScreensTest" \
+            --tests "com.streamtube.app.AccountSyncTest" \
+            --tests "com.streamtube.app.LiveChatTest" \
+            --tests "com.streamtube.app.EndScreenTest" \
+            --tests "com.streamtube.app.LocaleParseTest" \
+            --tests "com.streamtube.app.RotationExitTest" \
+            --tests "com.streamtube.app.WatchReporterTest" \
+            --no-daemon --build-cache
 
-      - name: Decode release keystore
+      - name: Build debug APK (PR validation)
+        if: github.event_name == 'pull_request'
+        working-directory: Android/StreamTube-Android
+        run: ./gradlew assembleDebug --no-daemon --build-cache
+
+      - name: Upload debug APK (PR validation)
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: streamtube-android-debug
+          path: Android/StreamTube-Android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+      - name: Decode and normalize release keystore
         if: github.event_name != 'pull_request'
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
-          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
-            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "${{ runner.temp }}/release.jks"
-            echo "ANDROID_KEYSTORE_PATH=${{ runner.temp }}/release.jks" >> "$GITHUB_ENV"
+          set -euo pipefail
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ] || [ -z "$ANDROID_STORE_PASSWORD" ] || [ -z "$ANDROID_KEY_PASSWORD" ] || [ -z "$ANDROID_KEY_ALIAS" ]; then
+            echo "::error::One or more release signing secrets are missing."
+            exit 1
           fi
+
+          source_keystore="$RUNNER_TEMP/release-upload"
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$source_keystore"
+          if [ ! -s "$source_keystore" ]; then
+            echo "::error::Decoded keystore is empty."
+            exit 1
+          fi
+
+          store_type="$(keytool -list -v -keystore "$source_keystore" -storepass "$ANDROID_STORE_PASSWORD" 2>&1 | sed -n 's/^Keystore type: //p' | head -n1)"
+          case "$store_type" in
+            PKCS12)
+              echo "Detected PKCS12 keystore; converting to JKS for Android release signing."
+              keytool -importkeystore -noprompt \
+                -srckeystore "$source_keystore" -srcstoretype PKCS12 \
+                -srcstorepass "$ANDROID_STORE_PASSWORD" \
+                -srckeypass "$ANDROID_STORE_PASSWORD" \
+                -srcalias "$ANDROID_KEY_ALIAS" \
+                -destkeystore "$RUNNER_TEMP/release.jks" -deststoretype JKS \
+                -deststorepass "$ANDROID_STORE_PASSWORD" \
+                -destkeypass "$ANDROID_KEY_PASSWORD" \
+                -destalias "$ANDROID_KEY_ALIAS"
+              ;;
+            JKS)
+              echo "Detected JKS keystore; using it without conversion."
+              cp "$source_keystore" "$RUNNER_TEMP/release.jks"
+              ;;
+            *)
+              echo "::error::Unsupported or unrecognized keystore type: ${store_type:-unknown}"
+              exit 1
+              ;;
+          esac
+
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Validate release signing key
+        if: github.event_name != 'pull_request'
+        env:
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$ANDROID_STORE_PASSWORD" ] || [ -z "$ANDROID_KEY_ALIAS" ] || [ -z "$ANDROID_KEY_PASSWORD" ]; then
+            echo "::error::One or more release signing secrets are missing."
+            exit 1
+          fi
+
+          keytool -list -keystore "$RUNNER_TEMP/release.jks" \
+            -storepass "$ANDROID_STORE_PASSWORD" \
+            -alias "$ANDROID_KEY_ALIAS" >/dev/null
+
+          keytool -certreq -alias "$ANDROID_KEY_ALIAS" \
+            -keystore "$RUNNER_TEMP/release.jks" \
+            -storepass "$ANDROID_STORE_PASSWORD" \
+            -keypass "$ANDROID_KEY_PASSWORD" \
+            -file "$RUNNER_TEMP/release-key-check.csr" >/dev/null 2>&1
+
+          rm -f "$RUNNER_TEMP/release-key-check.csr"
+          echo "Release keystore, alias, and private-key password validated."
 
       - name: Build signed release APK
         if: github.event_name != 'pull_request'
@@ -50,7 +154,7 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          ./gradlew assembleRelease --no-daemon
+          ./gradlew assembleRelease --no-daemon --build-cache
           version=$(grep -m1 'versionName' app/build.gradle.kts | cut -d'"' -f2)
           mkdir -p ../../dist
           apk=$(find app/build/outputs/apk/release -name "*.apk" | head -n1)

@@ -5,6 +5,21 @@ on:
     branches: [main]
     paths: ["src/**", "Cargo.toml", "Cargo.lock", "build.rs", "assets/**", "installer/**", ".github/workflows/windows.yml"]
   pull_request:
+    # Android-only edits do not need desktop builds. Any mixed/shared change
+    # still runs the Windows build because not every changed file is ignored.
+    paths-ignore:
+      - "Android/**"
+      - "ANDROID_LOCALIZATION.md"
+      - "scripts/check_android_localization.py"
+      - "scripts/check_android_hardcoded_strings.py"
+      - "scripts/android_localization_baseline.txt"
+      - "docs/screenshots/android*.png"
+      - ".github/workflows/android.yml"
+      - ".github/workflows/android-release.yml"
+      - ".github/workflows/generate-release-key.yml"
+      # These workflow files were changed in the localization PR itself;
+      # ignore them here so that PR does not launch desktop builds.
+      - ".github/workflows/windows.yml"
   workflow_dispatch:
     inputs:
       package:

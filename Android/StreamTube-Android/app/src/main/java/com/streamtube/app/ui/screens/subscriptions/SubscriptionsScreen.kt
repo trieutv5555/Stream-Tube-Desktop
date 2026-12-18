@@ -1,5 +1,7 @@
 package com.streamtube.app.ui.screens.subscriptions
 
+import androidx.compose.ui.res.stringResource
+import com.streamtube.app.R
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
@@ -116,7 +118,7 @@ fun SubscriptionsScreen() {
     val progress by vm.progress.collectAsState()
     val filter by vm.filter.collectAsState()
     var chip by rememberSaveable { mutableIntStateOf(0) }
-    val chips = listOf("All", "Today", "Videos", "Shorts", "Live")
+    val chips = listOf(stringResource(R.string.app_sub_all), stringResource(R.string.app_sub_today), stringResource(R.string.app_sub_videos), stringResource(R.string.app_sub_shorts), stringResource(R.string.app_sub_live))
 
     LaunchedEffect(subs) { subs?.let { vm.refreshIfStale(it) } }
     com.streamtube.app.ui.OnTabReselect(com.streamtube.app.ui.SubscriptionsRoute) {
@@ -139,7 +141,7 @@ fun SubscriptionsScreen() {
                     LazyRow(Modifier.weight(1f), contentPadding = PaddingValues(start = 8.dp, end = 4.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                         items(list, key = { it.channelUrl }) { s -> ChannelBubble(s) { actions.openChannel(s.channelUrl, s.name) } }
                     }
-                    TextButton(onClick = { actions.openSubscriptionsManager() }) { Text("All") }
+                    TextButton(onClick = { actions.openSubscriptionsManager() }) { Text(stringResource(R.string.app_sub_all)) }
                 }
                 ChipRow(chips, chip, { chip = it }, Modifier.padding(bottom = 8.dp))
             }
@@ -154,9 +156,9 @@ fun SubscriptionsScreen() {
             list == null -> Unit
             list.isEmpty() -> Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
                 StateMessage(
-                    Icons.Outlined.Subscriptions, "No subscriptions yet",
-                    "Subscribe to channels to see their latest videos here, or import your subscriptions from YouTube, NewPipe or FreeTube.",
-                    actionLabel = "Import subscriptions", onAction = { actions.openSettings("backup") },
+                    Icons.Outlined.Subscriptions, stringResource(R.string.app_sub_none_title),
+                    stringResource(R.string.app_sub_none_message),
+                    actionLabel = stringResource(R.string.app_sub_import), onAction = { actions.openSettings("backup") },
                 )
             }
             else -> {
@@ -180,7 +182,7 @@ fun SubscriptionsScreen() {
                             items(4) { VideoCardSkeleton() }
                         }
                         visible.isEmpty() -> Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
-                            StateMessage(Icons.Outlined.Subscriptions, "Nothing new", "Pull down to check for new videos.")
+                            StateMessage(Icons.Outlined.Subscriptions, stringResource(R.string.app_sub_nothing_new), stringResource(R.string.app_sub_pull_refresh))
                         }
                         else -> {
                             val shorts = if (chip == 0 && !settings.hideShorts) visible.filter { it.isShort }.take(12) else emptyList()

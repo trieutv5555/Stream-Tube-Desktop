@@ -1,5 +1,8 @@
 package com.streamtube.app.ui.screens.playlist
 
+import com.streamtube.app.R
+import androidx.compose.ui.res.stringResource
+
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -178,7 +181,7 @@ private fun PlaylistHeader(d: PlaylistDetails, items: List<VideoItem>, shuffling
         ) {
             Avatar(d.uploaderAvatar, 24.dp)
             Spacer(Modifier.width(8.dp))
-            Text("by " + d.uploader, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.playlist_by_uploader, d.uploader), style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Spacer(Modifier.height(4.dp))
         Text(
@@ -196,12 +199,12 @@ private fun PlaylistHeader(d: PlaylistDetails, items: List<VideoItem>, shuffling
         Spacer(Modifier.height(14.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Button(onClick = onPlay, enabled = items.isNotEmpty(), modifier = Modifier.weight(1f), shape = RoundedCornerShape(20.dp)) {
-                Icon(Icons.Filled.PlayArrow, null, Modifier.size(20.dp)); Spacer(Modifier.width(6.dp)); Text("Play all")
+                Icon(Icons.Filled.PlayArrow, null, Modifier.size(20.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.playlist_play_all))
             }
             FilledTonalButton(onClick = onShuffle, enabled = items.isNotEmpty() && !shuffling, modifier = Modifier.weight(1f), shape = RoundedCornerShape(20.dp)) {
                 if (shuffling) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
                 else Icon(Icons.Outlined.Shuffle, null, Modifier.size(20.dp))
-                Spacer(Modifier.width(6.dp)); Text("Shuffle")
+                Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.playlist_shuffle))
             }
         }
     }
