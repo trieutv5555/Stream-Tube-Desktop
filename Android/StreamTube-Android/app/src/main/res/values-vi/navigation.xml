@@ -174,4 +174,14 @@
     <string name="comments_sort_newest">Mới nhất</string>
     <string name="comments_sort_timed">Theo thời điểm</string>
     <string name="playlist_video_count">%1$d video</string>
+    <string name="shorts_empty">Không có Shorts</string>
+    <string name="shorts_title">Shorts</string>
+    <string name="shorts_like">Thích</string>
+    <string name="shorts_dislike">Không thích</string>
+    <string name="shorts_comments">Bình luận</string>
+    <string name="shorts_description">Mô tả</string>
+    <string name="player_up_next_in">Phát tiếp sau %1$d giây</string>
+    <string name="player_play_now">Phát ngay</string>
+    <string name="player_more_videos">Video khác</string>
+    <string name="action_close">Đóng</string>
 </resources>

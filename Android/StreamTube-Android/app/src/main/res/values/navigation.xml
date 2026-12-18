@@ -174,4 +174,14 @@
     <string name="comments_sort_newest">Newest</string>
     <string name="comments_sort_timed">Timed</string>
     <string name="playlist_video_count">%1$d videos</string>
+    <string name="shorts_empty">No Shorts</string>
+    <string name="shorts_title">Shorts</string>
+    <string name="shorts_like">Like</string>
+    <string name="shorts_dislike">Dislike</string>
+    <string name="shorts_comments">Comments</string>
+    <string name="shorts_description">Description</string>
+    <string name="player_up_next_in">Up next in %1$d</string>
+    <string name="player_play_now">Play now</string>
+    <string name="player_more_videos">More videos</string>
+    <string name="action_close">Close</string>
 </resources>
