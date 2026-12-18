@@ -1,5 +1,6 @@
 package com.streamtube.app.ui.components
 
+import com.streamtube.app.R
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.clickable

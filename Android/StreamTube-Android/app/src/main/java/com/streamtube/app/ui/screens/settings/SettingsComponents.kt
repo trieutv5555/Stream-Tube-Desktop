@@ -1,5 +1,6 @@
 package com.streamtube.app.ui.screens.settings
 
+import com.streamtube.app.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState

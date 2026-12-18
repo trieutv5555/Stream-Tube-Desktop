@@ -1,5 +1,6 @@
 package com.streamtube.app.ui.screens.search
 
+import com.streamtube.app.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

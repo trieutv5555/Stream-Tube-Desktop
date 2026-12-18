@@ -1,5 +1,6 @@
 package com.streamtube.app.ui.screens.downloads
 
+import com.streamtube.app.R
 import androidx.compose.ui.res.stringResource
 import android.content.ActivityNotFoundException
 import android.content.Intent

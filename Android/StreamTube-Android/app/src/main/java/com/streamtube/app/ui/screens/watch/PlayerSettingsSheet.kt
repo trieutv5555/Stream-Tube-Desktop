@@ -1,5 +1,6 @@
 package com.streamtube.app.ui.screens.watch
 
+import com.streamtube.app.R
 import androidx.compose.ui.res.stringResource
 import android.content.res.Configuration
 import androidx.compose.animation.AnimatedContent
