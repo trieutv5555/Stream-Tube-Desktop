@@ -25,7 +25,10 @@ IGNORED = (
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--base", required=True, help="Base commit/ref to compare against")
+    baseline_file = __file__.replace("check_android_hardcoded_strings.py", "android_localization_baseline.txt")
+    with open(baseline_file, encoding="utf-8") as handle:
+        default_base = handle.read().strip()
+    parser.add_argument("--base", default=default_base, help="Base commit/ref to compare against")
     args = parser.parse_args()
 
     try:

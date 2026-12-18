@@ -33,9 +33,7 @@ jobs:
 
       - name: Check newly added hard-coded Android UI strings
         if: github.event_name == 'pull_request'
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: python3 scripts/check_android_hardcoded_strings.py --base "$BASE_SHA"
+        run: python3 scripts/check_android_hardcoded_strings.py
 
       - name: Build debug APK (PR validation)
         if: github.event_name == 'pull_request'
