@@ -1,11 +1,7 @@
 name: Android release
 
-# Builds the signed APK on GitHub's runners (unit tests first) and publishes it as its own
-# release, with SHA256SUMS.txt and a signed build provenance attestation. The in-app updater
-# reads the version from the APK's file name.
-#
-# Start it by pushing a tag that matches versionName in app/build.gradle.kts:
-#   git tag android-v1.0.1 && git push origin android-v1.0.1
+# Builds a signed APK and prepares a DRAFT release for maintainer review.
+# Publishing the draft is always a separate manual action.
 
 on:
   push:
@@ -30,6 +26,7 @@ jobs:
         env:
           TAG: ${{ github.ref_name }}
         run: |
+          set -euo pipefail
           version=$(grep -m1 'versionName' Android/StreamTube-Android/app/build.gradle.kts | cut -d'"' -f2)
           if [ "$TAG" != "android-v$version" ]; then
             echo "::error::tag $TAG does not match versionName ($version)"
@@ -42,7 +39,7 @@ jobs:
     uses: ./.github/workflows/android.yml
     secrets: inherit
 
-  publish:
+  prepare-draft:
     needs: [check, android]
     runs-on: ubuntu-latest
     permissions:
@@ -51,7 +48,6 @@ jobs:
       attestations: write
     steps:
       - uses: actions/checkout@v7
-
       - uses: actions/download-artifact@v8
         with:
           name: streamtube-android
@@ -60,27 +56,43 @@ jobs:
       - name: Checksums
         working-directory: dist
         run: |
-          ls -l
-          sha256sum -- * > SHA256SUMS.txt
+          set -euo pipefail
+          ls -lh
+          sha256sum -- *.apk > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
       - name: Attest build provenance
         uses: actions/attest-build-provenance@v4
         with:
-          subject-path: "dist/*"
+          subject-path: "dist/*.apk"
 
-      - name: Publish release
+      - name: Prepare draft release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
           VERSION: ${{ needs.check.outputs.version }}
         run: |
+          set -euo pipefail
           notes="Android/RELEASE_NOTES.md"
-          args=(--title "Stream Tube for Android $VERSION" --verify-tag --latest=false)
-          if [ -f "$notes" ]; then args+=(--notes-file "$notes"); else args+=(--generate-notes); fi
-          if gh release view "$TAG" >/dev/null 2>&1; then
+          if state=$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null); then
+            if [ "$state" != "true" ]; then
+              echo "::error::release $TAG is already published; refusing to replace its assets"
+              exit 1
+            fi
             gh release upload "$TAG" dist/* --clobber
           else
+            args=(--draft --verify-tag --title "Stream Tube for Android $VERSION")
+            if [ -f "$notes" ]; then args+=(--notes-file "$notes"); else args+=(--generate-notes); fi
             gh release create "$TAG" dist/* "${args[@]}"
           fi
+
+          {
+            echo "Draft release $TAG is ready for review"
+            echo
+            echo "The APK has been built, signature-verified, checksummed, and attested."
+            echo "It has not been published. Review the draft and publish it manually when approved."
+            echo
+            echo "SHA-256"
+            cat dist/SHA256SUMS.txt
+          } >> "$GITHUB_STEP_SUMMARY"

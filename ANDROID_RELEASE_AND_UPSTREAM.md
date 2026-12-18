@@ -49,7 +49,7 @@ Do not merge upstream directly into the release branch or overwrite the fork's l
 ## Release workflow
 
 - Pull requests run localization checks, the Android unit tests that do not require live YouTube access, and a Debug APK build. Live YouTube integration tests are intentionally excluded from routine CI because YouTube/network availability is not deterministic. The Debug APK is a test artifact, not a release.
-- Pushing an `android-v*` tag runs `.github/workflows/android-release.yml`. It checks that the tag matches `versionName`, calls the Android workflow to test and build a signed Release APK, verifies the APK signature, and publishes the APK with SHA-256 checksums and build provenance. The desktop release workflow builds Windows only; Linux is not part of this fork's build or test pipeline.
+- Pushing an `android-v*` tag runs `.github/workflows/android-release.yml`. It checks that the tag matches `versionName`, calls the Android workflow to test and build a signed Release APK, verifies the APK signature, and prepares a draft GitHub release with SHA-256 checksums and build provenance. It does not publish the release; a maintainer must review and publish it manually. The desktop release workflow builds Windows only; Linux is not part of this fork's build or test pipeline.
 - Release signing secrets required by the workflow: `ANDROID_KEYSTORE_BASE64`, `ANDROID_STORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`.
 - Keep the keystore and passwords backed up securely outside GitHub. Never commit the keystore, passwords, or generated private key to the repository.
 - Do not reuse or overwrite an existing release tag. Increment versionCode for every separately distributed APK so Android can install it as an update.
