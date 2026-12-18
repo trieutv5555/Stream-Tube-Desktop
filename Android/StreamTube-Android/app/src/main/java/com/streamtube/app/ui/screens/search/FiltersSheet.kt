@@ -1,5 +1,6 @@
 package com.streamtube.app.ui.screens.search
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -31,10 +32,6 @@ import androidx.compose.ui.unit.dp
 import com.streamtube.app.data.innertube.SearchFilters
 import com.streamtube.app.ui.components.Chip
 
-private val SORTS = listOf("Relevance", "Rating", "Upload date", "View count")
-private val DATES = listOf("Any time", "Last hour", "Today", "This week", "This month", "This year")
-private val TYPES = listOf("All", "Video", "Channel", "Playlist", "Movie")
-private val DURATIONS = listOf("Any", "Under 4 minutes", "4–20 minutes", "Over 20 minutes")
 /** The duration chips in reading order, and the value YouTube uses for each. */
 private val DURATION_VALUES = listOf(0, 1, 3, 2)
 
@@ -46,23 +43,23 @@ fun FiltersSheet(current: SearchFilters, onDismiss: () -> Unit, onApply: (Search
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = 20.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Search filters", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-                TextButton(onClick = { f = SearchFilters() }, enabled = !f.isDefault) { Text("Reset") }
+                Text(stringResource(R.string.ui_search_filters), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                TextButton(onClick = { f = SearchFilters() }, enabled = !f.isDefault) { Text(stringResource(R.string.ui_common_reset)) }
             }
-            Section("Sort by") { SORTS.forEachIndexed { i, l -> Chip(l, f.sort == i) { f = f.copy(sort = i) } } }
-            Section("Upload date") { DATES.forEachIndexed { i, l -> Chip(l, f.date == i) { f = f.copy(date = i) } } }
-            Section("Type") { TYPES.forEachIndexed { i, l -> Chip(l, f.type == i) { f = f.copy(type = i) } } }
-            Section("Duration") { DURATIONS.forEachIndexed { i, l -> val v = DURATION_VALUES[i]; Chip(l, f.duration == v) { f = f.copy(duration = v) } } }
-            Section("Features") {
-                Chip("Live", f.live) { f = f.copy(live = !f.live) }
+            Section(stringResource(R.string.ui_filter_sort_by)) { sorts.forEachIndexed { i, l -> Chip(l, f.sort == i) { f = f.copy(sort = i) } } }
+            Section(stringResource(R.string.ui_filter_upload_date)) { dates.forEachIndexed { i, l -> Chip(l, f.date == i) { f = f.copy(date = i) } } }
+            Section(stringResource(R.string.ui_filter_type)) { types.forEachIndexed { i, l -> Chip(l, f.type == i) { f = f.copy(type = i) } } }
+            Section(stringResource(R.string.ui_filter_duration)) { durations.forEachIndexed { i, l -> val v = DURATION_VALUES[i]; Chip(l, f.duration == v) { f = f.copy(duration = v) } } }
+            Section(stringResource(R.string.ui_filter_features)) {
+                Chip(stringResource(R.string.ui_filter_live), f.live) { f = f.copy(live = !f.live) }
                 Chip("4K", f.fourK) { f = f.copy(fourK = !f.fourK) }
                 Chip("HD", f.hd) { f = f.copy(hd = !f.hd) }
-                Chip("Subtitles/CC", f.subtitles) { f = f.copy(subtitles = !f.subtitles) }
-                Chip("Creative Commons", f.creativeCommons) { f = f.copy(creativeCommons = !f.creativeCommons) }
+                Chip(stringResource(R.string.ui_filter_subtitles), f.subtitles) { f = f.copy(subtitles = !f.subtitles) }
+                Chip(stringResource(R.string.ui_filter_creative_commons), f.creativeCommons) { f = f.copy(creativeCommons = !f.creativeCommons) }
                 Chip("HDR", f.hdr) { f = f.copy(hdr = !f.hdr) }
             }
             Spacer(Modifier.height(20.dp))
-            Button(onClick = { onApply(f) }, modifier = Modifier.fillMaxWidth().height(48.dp)) { Text("Apply") }
+            Button(onClick = { onApply(f) }, modifier = Modifier.fillMaxWidth().height(48.dp)) { Text(stringResource(R.string.ui_common_apply)) }
             Spacer(Modifier.height(16.dp))
         }
     }
