@@ -91,4 +91,25 @@
     <string name="action_retry">Thử lại</string>
     <string name="download_progress_of">%1$s trên tổng %2$s</string>
     <string name="downloaded_summary">Đã tải %1$d mục • %2$s</string>
+    <string name="account_title">Tài khoản</string>
+    <string name="account_signed_in_as">Đã đăng nhập: %1$s</string>
+    <string name="account_not_signed_in">Chưa đăng nhập</string>
+    <string name="account_google_session_removed">Đã ngắt phiên Google</string>
+    <string name="account_signed_out">Đã đăng xuất</string>
+    <string name="account_sign_out_question">Đăng xuất?</string>
+    <string name="account_sign_out_message">Stream Tube sẽ xóa tài khoản khỏi thiết bị này và yêu cầu Google thu hồi quyền truy cập. Các kênh đăng ký, danh sách phát và lịch sử lưu trên thiết bị vẫn được giữ nguyên.</string>
+    <string name="account_sign_out">Đăng xuất</string>
+    <string name="account_sign_in_google">Đăng nhập bằng Google</string>
+    <string name="account_sign_in_code">Đăng nhập bằng mã</string>
+    <string name="account_code_copied">Đã sao chép mã</string>
+    <string name="account_open_activate">Mở youtube.com/activate</string>
+    <string name="account_copy_code">Sao chép mã</string>
+    <string name="account_waiting_approval">Đang chờ bạn xác nhận…</string>
+    <string name="account_get_new_code">Lấy mã mới</string>
+    <string name="subscriptions_refresh_failed">Không thể làm mới %1$d kênh</string>
+    <string name="subscriptions_empty_title">Chưa đăng ký kênh nào</string>
+    <string name="subscriptions_empty_message">Đăng ký các kênh để xem video mới nhất tại đây hoặc nhập danh sách đăng ký từ YouTube, NewPipe hay FreeTube.</string>
+    <string name="subscriptions_import">Nhập kênh đăng ký</string>
+    <string name="subscriptions_nothing_new">Chưa có video mới</string>
+    <string name="subscriptions_pull_to_refresh">Kéo xuống để kiểm tra video mới.</string>
 </resources>

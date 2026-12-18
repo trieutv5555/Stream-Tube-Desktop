@@ -91,4 +91,25 @@
     <string name="action_retry">Retry</string>
     <string name="download_progress_of">%1$s of %2$s</string>
     <string name="downloaded_summary">%1$d downloaded • %2$s</string>
+    <string name="account_title">Account</string>
+    <string name="account_signed_in_as">Signed in as %1$s</string>
+    <string name="account_not_signed_in">Not signed in</string>
+    <string name="account_google_session_removed">Google session removed</string>
+    <string name="account_signed_out">Signed out</string>
+    <string name="account_sign_out_question">Sign out?</string>
+    <string name="account_sign_out_message">Stream Tube forgets your account on this device and asks Google to revoke its access. Your local subscriptions, playlists and history stay.</string>
+    <string name="account_sign_out">Sign out</string>
+    <string name="account_sign_in_google">Sign in with Google</string>
+    <string name="account_sign_in_code">Sign in with a code</string>
+    <string name="account_code_copied">Code copied</string>
+    <string name="account_open_activate">Open youtube.com/activate</string>
+    <string name="account_copy_code">Copy code</string>
+    <string name="account_waiting_approval">Waiting for you to approve…</string>
+    <string name="account_get_new_code">Get a new code</string>
+    <string name="subscriptions_refresh_failed">%1$d channel(s) couldn't be refreshed</string>
+    <string name="subscriptions_empty_title">No subscriptions yet</string>
+    <string name="subscriptions_empty_message">Subscribe to channels to see their latest videos here, or import your subscriptions from YouTube, NewPipe or FreeTube.</string>
+    <string name="subscriptions_import">Import subscriptions</string>
+    <string name="subscriptions_nothing_new">Nothing new</string>
+    <string name="subscriptions_pull_to_refresh">Pull down to check for new videos.</string>
 </resources>

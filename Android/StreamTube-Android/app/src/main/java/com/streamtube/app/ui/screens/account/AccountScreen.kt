@@ -58,6 +58,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.streamtube.app.R
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -98,7 +100,7 @@ fun AccountScreen(onWebSignIn: () -> Unit) {
     }
 
     Column(Modifier.fillMaxSize()) {
-        BackTopBar("Account")
+        BackTopBar(stringResource(R.string.account_title))
         AnimatedContent(
             targetState = when { code != null -> 2; web != null || tv != null -> 1; else -> 0 },
             transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "account",
@@ -108,15 +110,15 @@ fun AccountScreen(onWebSignIn: () -> Unit) {
                     2 -> code?.let { dc ->
                         CodeSignIn(dc, onCancel = { code = null }, onApproved = { a ->
                             code = null
-                            actions.toast("Signed in as ${a.name}")
+                            actions.toast(context.getString(R.string.account_signed_in_as, a.name))
                         }, onRestart = { code = null; startCode() })
                     }
                     1 -> SignedIn(
                         web, tv,
                         onWebSignIn = onWebSignIn, onCode = ::startCode, busy = busy,
-                        onImport = { scope.launch { if (c.accountSync.sync() == null) actions.toast("Not signed in") } },
-                        onDisconnectWeb = { scope.launch { c.account.disconnectWeb(); actions.toast("Google session removed") } },
-                        onSignOutTv = { scope.launch { c.account.signOutTv(); actions.toast("Signed out") } },
+                        onImport = { scope.launch { if (c.accountSync.sync() == null) actions.toast(context.getString(R.string.account_not_signed_in)) } },
+                        onDisconnectWeb = { scope.launch { c.account.disconnectWeb(); actions.toast(context.getString(R.string.account_google_session_removed)) } },
+                        onSignOutTv = { scope.launch { c.account.signOutTv(); actions.toast(context.getString(R.string.account_signed_out)) } },
                         onSignOutAll = { confirmSignOut = true },
                     )
                     else -> SignedOut(onWebSignIn, ::startCode, busy)
@@ -127,15 +129,15 @@ fun AccountScreen(onWebSignIn: () -> Unit) {
     if (confirmSignOut) {
         AlertDialog(
             onDismissRequest = { confirmSignOut = false },
-            title = { Text("Sign out?") },
-            text = { Text("Stream Tube forgets your account on this device and asks Google to revoke its access. Your local subscriptions, playlists and history stay.") },
+            title = { Text(stringResource(R.string.account_sign_out_question)) },
+            text = { Text(stringResource(R.string.account_sign_out_message)) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmSignOut = false
                     scope.launch { c.account.disconnectWeb(); c.account.signOutTv(); actions.toast("Signed out") }
-                }) { Text("Sign out") }
+                }) { Text(stringResource(R.string.account_sign_out)) }
             },
-            dismissButton = { TextButton(onClick = { confirmSignOut = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { confirmSignOut = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
 }
@@ -156,12 +158,12 @@ private fun SignedOut(onWebSignIn: () -> Unit, onCode: () -> Unit, busy: Boolean
         )
         Spacer(Modifier.height(28.dp))
         Button(onClick = onWebSignIn, modifier = Modifier.fillMaxWidth().height(48.dp), shape = RoundedCornerShape(24.dp)) {
-            Icon(Icons.Outlined.Language, null, Modifier.size(20.dp)); Spacer(Modifier.width(10.dp)); Text("Sign in with Google")
+            Icon(Icons.Outlined.Language, null, Modifier.size(20.dp)); Spacer(Modifier.width(10.dp)); Text(stringResource(R.string.account_sign_in_google))
         }
         Spacer(Modifier.height(10.dp))
         OutlinedButton(onClick = onCode, enabled = !busy, modifier = Modifier.fillMaxWidth().height(48.dp), shape = RoundedCornerShape(24.dp)) {
             if (busy) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp) else Icon(Icons.Outlined.Tv, null, Modifier.size(20.dp))
-            Spacer(Modifier.width(10.dp)); Text("Sign in with a code")
+            Spacer(Modifier.width(10.dp)); Text(stringResource(R.string.account_sign_in_code))
         }
         Spacer(Modifier.height(28.dp))
         PrivacyNote()
@@ -224,7 +226,7 @@ private fun CodeSignIn(dc: DeviceCode, onCancel: () -> Unit, onApproved: (Accoun
         Spacer(Modifier.height(24.dp))
         Box(
             Modifier.clip(RoundedCornerShape(16.dp)).border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp))
-                .clickable { copy(context, dc.userCode); actions.toast("Code copied") }.padding(horizontal = 28.dp, vertical = 18.dp),
+                .clickable { copy(context, dc.userCode); actions.toast(context.getString(R.string.account_code_copied)) }.padding(horizontal = 28.dp, vertical = 18.dp),
         ) {
             Text(dc.userCode, fontFamily = FontFamily.Monospace, fontSize = 30.sp, fontWeight = FontWeight.Bold, letterSpacing = 3.sp)
         }
@@ -232,24 +234,24 @@ private fun CodeSignIn(dc: DeviceCode, onCancel: () -> Unit, onApproved: (Accoun
         LinearProgressIndicator(progress = { left }, modifier = Modifier.width(180.dp).clip(CircleShape))
         Spacer(Modifier.height(24.dp))
         Button(onClick = { copy(context, dc.userCode); actions.openUrl(dc.activateUrl) }, modifier = Modifier.fillMaxWidth().height(48.dp), shape = RoundedCornerShape(24.dp)) {
-            Icon(Icons.AutoMirrored.Outlined.OpenInNew, null, Modifier.size(20.dp)); Spacer(Modifier.width(10.dp)); Text("Open youtube.com/activate")
+            Icon(Icons.AutoMirrored.Outlined.OpenInNew, null, Modifier.size(20.dp)); Spacer(Modifier.width(10.dp)); Text(stringResource(R.string.account_open_activate))
         }
         Spacer(Modifier.height(10.dp))
         OutlinedButton(onClick = { copy(context, dc.userCode); actions.toast("Code copied") }, modifier = Modifier.fillMaxWidth().height(48.dp), shape = RoundedCornerShape(24.dp)) {
-            Icon(Icons.Outlined.ContentCopy, null, Modifier.size(20.dp)); Spacer(Modifier.width(10.dp)); Text("Copy code")
+            Icon(Icons.Outlined.ContentCopy, null, Modifier.size(20.dp)); Spacer(Modifier.width(10.dp)); Text(stringResource(R.string.account_copy_code))
         }
         Spacer(Modifier.height(24.dp))
         if (error == null) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
                 Spacer(Modifier.width(10.dp))
-                Text("Waiting for you to approve…", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.account_waiting_approval), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         } else {
             Text(error!!, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
-            TextButton(onClick = onRestart) { Text("Get a new code") }
+            TextButton(onClick = onRestart) { Text(stringResource(R.string.account_get_new_code)) }
         }
-        TextButton(onClick = onCancel) { Text("Cancel") }
+        TextButton(onClick = onCancel) { Text(stringResource(R.string.action_cancel)) }
     }
 }
 
@@ -290,7 +292,7 @@ private fun SignedIn(
         Spacer(Modifier.height(12.dp))
         TextButton(onClick = onSignOutAll, modifier = Modifier.padding(horizontal = 12.dp)) {
             Icon(Icons.AutoMirrored.Outlined.Logout, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.error)
-            Spacer(Modifier.width(10.dp)); Text("Sign out", color = MaterialTheme.colorScheme.error)
+            Spacer(Modifier.width(10.dp)); Text(stringResource(R.string.account_sign_out), color = MaterialTheme.colorScheme.error)
         }
     }
 }

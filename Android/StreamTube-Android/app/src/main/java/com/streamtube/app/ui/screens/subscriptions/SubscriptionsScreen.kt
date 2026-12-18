@@ -44,6 +44,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.streamtube.app.R
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -108,6 +111,7 @@ class SubscriptionsViewModel(private val c: AppContainer) : ViewModel() {
 fun SubscriptionsScreen() {
     val c = LocalContainer.current
     val actions = LocalActions.current
+    val context = LocalContext.current
     val settings = LocalSettings.current
     val vm: SubscriptionsViewModel = viewModel { SubscriptionsViewModel(c) }
     val subs by vm.subscriptions.collectAsState()
@@ -116,7 +120,7 @@ fun SubscriptionsScreen() {
     val progress by vm.progress.collectAsState()
     val filter by vm.filter.collectAsState()
     var chip by rememberSaveable { mutableIntStateOf(0) }
-    val chips = listOf("All", "Today", "Videos", "Shorts", "Live")
+    val chips = listOf(stringResource(R.string.filter_all), stringResource(R.string.filter_today), stringResource(R.string.download_videos), "Shorts", stringResource(R.string.filter_live))
 
     LaunchedEffect(subs) { subs?.let { vm.refreshIfStale(it) } }
     com.streamtube.app.ui.OnTabReselect(com.streamtube.app.ui.SubscriptionsRoute) {
@@ -127,7 +131,7 @@ fun SubscriptionsScreen() {
     // A new chip starts from the top.
     LaunchedEffect(chip) { if (vm.grid.firstVisibleItemIndex > 0) vm.grid.scrollToItem(0) }
     LaunchedEffect(refresh.failed, refresh.running) {
-        if (!refresh.running && refresh.failed > 0) actions.toast("${refresh.failed} channel${if (refresh.failed == 1) "" else "s"} couldn't be refreshed")
+        if (!refresh.running && refresh.failed > 0) actions.toast(context.getString(R.string.subscriptions_refresh_failed, refresh.failed))
     }
 
     HideOnScrollScaffold(header = {
@@ -139,7 +143,7 @@ fun SubscriptionsScreen() {
                     LazyRow(Modifier.weight(1f), contentPadding = PaddingValues(start = 8.dp, end = 4.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                         items(list, key = { it.channelUrl }) { s -> ChannelBubble(s) { actions.openChannel(s.channelUrl, s.name) } }
                     }
-                    TextButton(onClick = { actions.openSubscriptionsManager() }) { Text("All") }
+                    TextButton(onClick = { actions.openSubscriptionsManager() }) { Text(stringResource(R.string.filter_all)) }
                 }
                 ChipRow(chips, chip, { chip = it }, Modifier.padding(bottom = 8.dp))
             }
@@ -154,9 +158,9 @@ fun SubscriptionsScreen() {
             list == null -> Unit
             list.isEmpty() -> Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
                 StateMessage(
-                    Icons.Outlined.Subscriptions, "No subscriptions yet",
-                    "Subscribe to channels to see their latest videos here, or import your subscriptions from YouTube, NewPipe or FreeTube.",
-                    actionLabel = "Import subscriptions", onAction = { actions.openSettings("backup") },
+                    Icons.Outlined.Subscriptions, stringResource(R.string.subscriptions_empty_title),
+                    stringResource(R.string.subscriptions_empty_message),
+                    actionLabel = stringResource(R.string.subscriptions_import), onAction = { actions.openSettings("backup") },
                 )
             }
             else -> {
@@ -180,7 +184,7 @@ fun SubscriptionsScreen() {
                             items(4) { VideoCardSkeleton() }
                         }
                         visible.isEmpty() -> Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
-                            StateMessage(Icons.Outlined.Subscriptions, "Nothing new", "Pull down to check for new videos.")
+                            StateMessage(Icons.Outlined.Subscriptions, stringResource(R.string.subscriptions_nothing_new), stringResource(R.string.subscriptions_pull_to_refresh))
                         }
                         else -> {
                             val shorts = if (chip == 0 && !settings.hideShorts) visible.filter { it.isShort }.take(12) else emptyList()
