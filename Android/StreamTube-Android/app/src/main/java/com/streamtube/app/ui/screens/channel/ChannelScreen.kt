@@ -237,7 +237,7 @@ fun ChannelScreen(url: String, name: String?) {
                     DropdownMenuItem({ Text(stringResource(if (isBlocked) R.string.channel_unblock else R.string.channel_block)) }, {
                         menu = false
                         vm.toggleBlock(title)
-                        actions.toast(if (isBlocked) "$title unblocked" else "Videos from $title won't be shown")
+                        actions.toast(c.context.getString(if (isBlocked) R.string.channel_unblocked_message else R.string.channel_blocked_message, title))
                     }, leadingIcon = { Icon(Icons.Outlined.Block, null) })
                 }
             }

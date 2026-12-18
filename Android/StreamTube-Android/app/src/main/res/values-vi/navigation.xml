@@ -210,4 +210,6 @@
     <string name="player_play">Phát</string>
     <string name="player_expand">Mở rộng</string>
     <string name="player_show_mini_player">Hiện trình phát thu nhỏ</string>
+    <string name="channel_unblocked_message">Đã bỏ chặn %1$s</string>
+    <string name="channel_blocked_message">Video từ %1$s sẽ không được hiển thị</string>
 </resources>

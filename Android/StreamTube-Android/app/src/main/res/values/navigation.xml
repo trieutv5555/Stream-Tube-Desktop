@@ -210,4 +210,6 @@
     <string name="player_play">Play</string>
     <string name="player_expand">Expand</string>
     <string name="player_show_mini_player">Show the mini player</string>
+    <string name="channel_unblocked_message">%1$s unblocked</string>
+    <string name="channel_blocked_message">Videos from %1$s won&apos;t be shown</string>
 </resources>
