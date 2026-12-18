@@ -209,4 +209,5 @@
     <string name="player_pause">Tạm dừng</string>
     <string name="player_play">Phát</string>
     <string name="player_expand">Mở rộng</string>
+    <string name="player_show_mini_player">Hiện trình phát thu nhỏ</string>
 </resources>

@@ -576,7 +576,7 @@ fun PlayerSheet(
                 ) {
                     Icon(
                         if (right) Icons.AutoMirrored.Filled.KeyboardArrowLeft else Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                        "Show the mini player", tint = MaterialTheme.colorScheme.onSurface,
+                        stringResource(R.string.player_show_mini_player), tint = MaterialTheme.colorScheme.onSurface,
                     )
                 }
             }
@@ -675,7 +675,7 @@ private fun FloatingOverlay(manager: PlayerManager, playing: Boolean, controls: 
                     Icon(Icons.Filled.Close, stringResource(R.string.action_close), tint = Color.White, modifier = Modifier.size(20.dp))
                 }
                 IconButton(onClick = { manager.togglePlay() }, modifier = Modifier.align(Alignment.Center).size(44.dp)) {
-                    Icon(if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow, if (playing) "Pause" else "Play", tint = Color.White, modifier = Modifier.size(32.dp))
+                    Icon(if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow, if (playing) stringResource(R.string.player_pause) else stringResource(R.string.player_play), tint = Color.White, modifier = Modifier.size(32.dp))
                 }
             }
         }
