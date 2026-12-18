@@ -1,5 +1,7 @@
 package com.streamtube.app.ui.screens.shorts
 
+import androidx.compose.ui.res.stringResource
+import com.streamtube.app.R
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -278,7 +280,7 @@ fun ShortsScreen(session: ShortsSession?) {
         when {
             loading && items.isEmpty() -> ShortSkeleton()
             error != null && items.isEmpty() -> Box(Modifier.align(Alignment.Center)) { ErrorState(error!!, onRetry = { vm.loadInitial() }) }
-            items.isEmpty() -> StateMessage(Icons.Outlined.VideocamOff, "No Shorts", modifier = Modifier.align(Alignment.Center))
+            items.isEmpty() -> StateMessage(Icons.Outlined.VideocamOff, stringResource(R.string.app_shorts_none), modifier = Modifier.align(Alignment.Center))
             else -> {
                 val pager = rememberPagerState(initialPage = vm.startIndex.coerceIn(0, items.lastIndex)) { items.size }
                 val scope = rememberCoroutineScope()
@@ -307,10 +309,10 @@ fun ShortsScreen(session: ShortsSession?) {
             }
         }
         Row(Modifier.statusBarsPadding().fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (session != null) IconButton(onClick = { actions.back() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back", tint = Color.White) }
-            else Text("Shorts", color = Color.White, style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(start = 12.dp))
+            if (session != null) IconButton(onClick = { actions.back() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.app_common_back), tint = Color.White) }
+            else Text(stringResource(R.string.settings_extra_005), color = Color.White, style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(start = 12.dp))
             Spacer(Modifier.weight(1f))
-            IconButton(onClick = { actions.openSearch() }) { Icon(Icons.Outlined.Search, "Search", tint = Color.White) }
+            IconButton(onClick = { actions.openSearch() }) { Icon(Icons.Outlined.Search, stringResource(R.string.app_common_search), tint = Color.White) }
         }
         ShortsSheet(commentsFor, onDismiss = { commentsFor = null }) { v -> ShortsComments(c, v) { commentsFor = null } }
         ShortsSheet(descriptionFor, onDismiss = { descriptionFor = null }) { v -> ShortsDescription(c, v) { descriptionFor = null } }
@@ -453,13 +455,13 @@ private fun ShortPage(video: VideoItem, active: Boolean, shorts: ShortsPlayer, o
         Column(Modifier.align(Alignment.BottomEnd).padding(end = 8.dp, bottom = 28.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val liked = rating == com.streamtube.app.data.Rating.Liked
             val disliked = rating == com.streamtube.app.data.Rating.Disliked
-            RailButton(Icons.Filled.ThumbUp, (details?.likeCount?.takeIf { it >= 0 } ?: votes?.likes)?.takeIf { it >= 0 }?.let { Format.compact(it + if (liked) 1 else 0) } ?: "Like", active = liked) {
+            RailButton(Icons.Filled.ThumbUp, (details?.likeCount?.takeIf { it >= 0 } ?: votes?.likes)?.takeIf { it >= 0 }?.let { Format.compact(it + if (liked) 1 else 0) } ?: stringResource(R.string.app_common_like), active = liked) {
                 rate(if (liked) com.streamtube.app.data.Rating.None else com.streamtube.app.data.Rating.Liked)
             }
-            RailButton(Icons.Filled.ThumbDown, votes?.dislikes?.takeIf { it >= 0 }?.let { Format.compact(it + if (disliked) 1 else 0) } ?: "Dislike", active = disliked) {
+            RailButton(Icons.Filled.ThumbDown, votes?.dislikes?.takeIf { it >= 0 }?.let { Format.compact(it + if (disliked) 1 else 0) } ?: stringResource(R.string.app_common_dislike), active = disliked) {
                 rate(if (disliked) com.streamtube.app.data.Rating.None else com.streamtube.app.data.Rating.Disliked)
             }
-            if (!settings.hideComments) RailButton(Icons.AutoMirrored.Filled.Comment, "Comments") { onComments(video) }
+            if (!settings.hideComments) RailButton(Icons.AutoMirrored.Filled.Comment, stringResource(R.string.app_common_comments)) { onComments(video) }
             RailButton(Icons.Filled.Share, "Share") { actions.share(video.title, "https://youtube.com/shorts/${video.id}") }
             RailButton(Icons.Filled.MoreVert, "") { actions.showVideoMenu(details?.toVideoItem()?.copy(isShort = true) ?: video) }
         }
@@ -592,7 +594,7 @@ private fun ShortsComments(c: AppContainer, video: VideoItem, onDismiss: () -> U
     val actions = LocalActions.current
     val onLink: (String) -> Unit = { if (!actions.handleLink(it)) actions.openUrl(it) }
     androidx.activity.compose.BackHandler(onBack = onDismiss)
-    com.streamtube.app.ui.screens.watch.PanelScaffold("Comments", subtitle = state.countText, onClose = onDismiss) {
+    com.streamtube.app.ui.screens.watch.PanelScaffold(stringResource(R.string.app_common_comments), subtitle = state.countText, onClose = onDismiss) {
         com.streamtube.app.ui.screens.comments.CommentsSection(
             ctrl = ctrl,
             onLink = onLink,
@@ -612,7 +614,7 @@ private fun ShortsDescription(c: AppContainer, video: VideoItem, onDismiss: () -
     androidx.activity.compose.BackHandler(onBack = onDismiss)
     val d = details
     if (d == null) {
-        com.streamtube.app.ui.screens.watch.PanelScaffold("Description", onClose = onDismiss) {
+        com.streamtube.app.ui.screens.watch.PanelScaffold(stringResource(R.string.app_common_description), onClose = onDismiss) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { androidx.compose.material3.CircularProgressIndicator() }
         }
     } else {
