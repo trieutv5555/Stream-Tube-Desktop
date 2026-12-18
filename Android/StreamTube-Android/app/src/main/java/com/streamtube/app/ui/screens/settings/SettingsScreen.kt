@@ -205,9 +205,9 @@ fun categoryItems(key: String, s: AppSettings, env: SettingsEnv): List<PrefItem>
 private fun generalItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
     val context = e.context
     val appLocale = context.resources.configuration.locales[0]
-    val themes = listOf("system" to "Follow system", "light" to "Light", "dark" to "Dark")
-    val starts = listOf("home" to "Home", "shorts" to "Shorts", "subscriptions" to "Subscriptions", "library" to "You")
-    val columns = listOf(0 to "Automatic", 1 to "1 column", 2 to "2 columns", 3 to "3 columns", 4 to "4 columns")
+    val themes = listOf("system" to e.context.getString(R.string.settings_extra_001), "light" to e.context.getString(R.string.settings_extra_002), "dark" to e.context.getString(R.string.settings_extra_003))
+    val starts = listOf("home" to e.context.getString(R.string.settings_extra_004), "shorts" to e.context.getString(R.string.settings_extra_005), "subscriptions" to e.context.getString(R.string.settings_extra_006), "library" to e.context.getString(R.string.settings_extra_007))
+    val columns = listOf(0 to e.context.getString(R.string.settings_extra_008), 1 to e.context.getString(R.string.settings_extra_009), 2 to e.context.getString(R.string.settings_extra_010), 3 to e.context.getString(R.string.settings_extra_011), 4 to e.context.getString(R.string.settings_extra_012))
     return listOf(
         PrefItem.Group(e.context.getString(R.string.settings_001)),
         PrefItem.Choice(e.context.getString(R.string.settings_002), themes.map { it.second }, idx(themes, s.theme)) { e.set(K.theme, themes[it].first) },
@@ -259,7 +259,7 @@ private fun generalItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
 }
 
 private fun contentItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
-    val feeds = listOf("foryou" to "For you", "subscriptions" to "Subscriptions only")
+    val feeds = listOf("foryou" to e.context.getString(R.string.settings_extra_013), "subscriptions" to e.context.getString(R.string.settings_extra_014))
     return listOf(
         PrefItem.Group(e.context.getString(R.string.settings_021)),
         PrefItem.Choice(
@@ -296,9 +296,9 @@ private fun contentItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
 }
 
 private fun playerItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
-    val codecs = listOf("auto" to "Automatic", "av1" to "AV1", "vp9" to "VP9", "h264" to "H.264 (AVC)")
+    val codecs = listOf("auto" to e.context.getString(R.string.settings_extra_008), "av1" to "AV1", "vp9" to "VP9", "h264" to e.context.getString(R.string.settings_extra_015))
     val timeouts = listOf(2, 3, 4, 5, 8)
-    val miniPlayers = listOf("classic" to "Docked bar (Classic)", "youtube" to "Floating window (YouTube)")
+    val miniPlayers = listOf("classic" to e.context.getString(R.string.settings_extra_016), "youtube" to e.context.getString(R.string.settings_extra_017))
     return listOf(
         PrefItem.Group(e.context.getString(R.string.settings_072)),
         PrefItem.Choice(e.context.getString(R.string.settings_073), QUALITIES.map { it.second }, qualityIndex(QUALITIES, s.qualityWifi), description = e.context.getString(R.string.settings_074)) { e.set(K.qualityWifi, QUALITIES[it].first) },
@@ -466,7 +466,7 @@ private fun backupItems(e: SettingsEnv): List<PrefItem> = listOf(
 )
 
 private fun networkItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
-    val types = listOf("none" to "No proxy", "http" to "HTTP", "socks" to "SOCKS5")
+    val types = listOf("none" to e.context.getString(R.string.settings_extra_018), "http" to e.context.getString(R.string.settings_extra_019), "socks" to e.context.getString(R.string.settings_extra_020))
     return listOf(
         PrefItem.Toggle(e.context.getString(R.string.settings_249), e.context.getString(R.string.settings_250), e.context.getString(R.string.settings_251), s.ipv4Only) { e.set(K.ipv4Only, it) },
         PrefItem.Group(e.context.getString(R.string.settings_252)),
@@ -508,9 +508,9 @@ private fun AboutHeader() {
     Column(Modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         AppLogo()
         Spacer(Modifier.height(10.dp))
-        Text("Version ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(R.string.settings_extra_021), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(4.dp))
-        Text("A private YouTube client. No ads, no account, no tracking.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(R.string.settings_extra_022), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -522,22 +522,22 @@ private fun UpdateStatusRow(e: SettingsEnv) {
 
 @Composable
 internal fun UpdateStatusRow(state: com.streamtube.app.data.update.UpdateState, onCheck: () -> Unit, onUpdate: () -> Unit) {
-    val idleText = "Check GitHub Releases for a newer APK"
-    val currentText = "You have the latest version (${BuildConfig.VERSION_NAME})"
+    val idleText = stringResource(R.string.settings_extra_023)
+    val currentText = stringResource(R.string.settings_extra_024)
     val subtitle = when (val st = state) {
         com.streamtube.app.data.update.UpdateState.Idle -> idleText
-        com.streamtube.app.data.update.UpdateState.Checking -> "Checking…"
+        com.streamtube.app.data.update.UpdateState.Checking -> stringResource(R.string.settings_extra_025)
         com.streamtube.app.data.update.UpdateState.UpToDate -> currentText
-        is com.streamtube.app.data.update.UpdateState.Available -> "Version ${st.release.version} is available"
-        is com.streamtube.app.data.update.UpdateState.Downloading -> "Downloading… ${(st.progress * 100).toInt()}%"
-        is com.streamtube.app.data.update.UpdateState.ReadyToInstall -> "Version ${st.release.version} ready to install"
+        is com.streamtube.app.data.update.UpdateState.Available -> stringResource(R.string.settings_extra_026)
+        is com.streamtube.app.data.update.UpdateState.Downloading -> stringResource(R.string.settings_extra_027)
+        is com.streamtube.app.data.update.UpdateState.ReadyToInstall -> stringResource(R.string.settings_extra_028)
         is com.streamtube.app.data.update.UpdateState.Error -> st.message
     }
     val measurer = rememberTextMeasurer()
     val labelStyle = MaterialTheme.typography.labelLarge
     val padding = ButtonDefaults.TextButtonContentPadding
     val slotWidth = with(LocalDensity.current) {
-        maxOf(measurer.measure("Check", labelStyle).size.width, measurer.measure("Update", labelStyle).size.width).toDp()
+        maxOf(measurer.measure(stringResource(R.string.settings_extra_029), labelStyle).size.width, measurer.measure(stringResource(R.string.settings_extra_030), labelStyle).size.width).toDp()
     } + padding.calculateLeftPadding(androidx.compose.ui.unit.LayoutDirection.Ltr) + padding.calculateRightPadding(androidx.compose.ui.unit.LayoutDirection.Ltr)
     val actionSlot = Modifier.width(maxOf(ButtonDefaults.MinWidth, slotWidth))
     Row(
@@ -560,7 +560,7 @@ internal fun UpdateStatusRow(state: com.streamtube.app.data.update.UpdateState, 
         when (val st = state) {
             is com.streamtube.app.data.update.UpdateState.Available,
             is com.streamtube.app.data.update.UpdateState.ReadyToInstall -> {
-                TextButton(onClick = onUpdate, modifier = actionSlot) { Text("Update") }
+                TextButton(onClick = onUpdate, modifier = actionSlot) { Text(stringResource(R.string.settings_extra_030)) }
             }
             com.streamtube.app.data.update.UpdateState.Checking,
             is com.streamtube.app.data.update.UpdateState.Downloading -> {
@@ -569,7 +569,7 @@ internal fun UpdateStatusRow(state: com.streamtube.app.data.update.UpdateState, 
                 }
             }
             else -> {
-                TextButton(onClick = onCheck, modifier = actionSlot) { Text("Check") }
+                TextButton(onClick = onCheck, modifier = actionSlot) { Text(stringResource(R.string.settings_extra_029)) }
             }
         }
     }
@@ -583,7 +583,7 @@ private fun CaptionPreview(s: AppSettings) {
         contentAlignment = Alignment.BottomCenter,
     ) {
         Text(
-            "Captions look like this",
+            stringResource(R.string.settings_extra_031),
             color = Color.White,
             fontSize = MaterialTheme.typography.bodyLarge.fontSize * s.captionScale,
             style = if (s.captionBackground) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyLarge.copy(
@@ -606,19 +606,19 @@ private fun BlockedKeywords(s: AppSettings, e: SettingsEnv) {
     }
     Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
         Text("Blocked keywords", style = MaterialTheme.typography.bodyLarge)
-        Text("Videos whose title or channel contains one of these are hidden.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(R.string.settings_extra_032), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(8.dp))
         OutlinedTextField(
-            text, { text = it }, singleLine = true, placeholder = { Text("Add a keyword") },
+            text, { text = it }, singleLine = true, placeholder = { Text(stringResource(R.string.settings_extra_033)) },
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = { add() }),
-            trailingIcon = { TextButton(onClick = { add() }, enabled = text.isNotBlank()) { Text("Add") } },
+            trailingIcon = { TextButton(onClick = { add() }, enabled = text.isNotBlank()) { Text(stringResource(R.string.settings_extra_034)) } },
             modifier = Modifier.fillMaxWidth(),
         )
         if (s.blockedKeywords.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
             s.blockedKeywords.sorted().forEach { k ->
                 InputChip(
                     selected = false, onClick = { e.set(K.blockedKeywords, s.blockedKeywords - k) }, label = { Text(k) },
-                    trailingIcon = { Icon(Icons.Outlined.Close, "Remove $k", Modifier.size(16.dp)) },
+                    trailingIcon = { Icon(Icons.Outlined.Close, stringResource(R.string.settings_extra_035), Modifier.size(16.dp)) },
                 )
             }
         }
@@ -631,13 +631,13 @@ private fun BlockedChannels(e: SettingsEnv) {
     Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
         Text("Blocked channels", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(horizontal = 20.dp))
         Text(
-            if (blocked.isEmpty()) "Block channels from a video's menu or the channel page." else "Their videos are hidden everywhere.",
+            if (blocked.isEmpty()) stringResource(R.string.settings_extra_036) else stringResource(R.string.settings_extra_037),
             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 20.dp),
         )
         blocked.forEach { b ->
             Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(b.name, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f).clickable { e.actions.openChannel(b.url, b.name) }.padding(vertical = 12.dp))
-                TextButton(onClick = { e.scope.launch { e.c.library.unblock(b.url) } }) { Text("Unblock") }
+                TextButton(onClick = { e.scope.launch { e.c.library.unblock(b.url) } }) { Text(stringResource(R.string.settings_extra_038)) }
             }
         }
     }
@@ -653,22 +653,22 @@ private fun SponsorBlockStats(s: AppSettings, e: SettingsEnv) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
         val r = stats
         when {
-            s.sbUserId.isBlank() -> Text("No ID yet.", style = MaterialTheme.typography.bodyMedium)
+            s.sbUserId.isBlank() -> Text(stringResource(R.string.settings_extra_039), style = MaterialTheme.typography.bodyMedium)
             r == null -> Row(verticalAlignment = Alignment.CenterVertically) {
                 CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp); Spacer(Modifier.width(10.dp))
-                Text("Loading your stats…", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.settings_extra_040), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             r.isFailure -> Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Couldn't load stats", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-                TextButton(onClick = { reload++ }) { Text("Retry") }
+                Text(stringResource(R.string.settings_extra_041), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                TextButton(onClick = { reload++ }) { Text(stringResource(R.string.settings_extra_042)) }
             }
             else -> {
                 val u = r.getOrThrow()
-                if (u.segmentCount == 0) Text("No submissions yet for this ID. Segments you submit will count here.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (u.segmentCount == 0) Text(stringResource(R.string.settings_extra_043), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 else Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    StatTile("Segments", u.segmentCount.toString(), Modifier.weight(1f))
-                    StatTile("Skips by others", Format.compact(u.viewCount), Modifier.weight(1f))
-                    StatTile("Time saved", "${(u.minutesSaved / 60).let { if (it >= 1) "%.1f h".format(it) else "${u.minutesSaved.toInt()} min" }}", Modifier.weight(1f))
+                    StatTile(stringResource(R.string.settings_extra_044), u.segmentCount.toString(), Modifier.weight(1f))
+                    StatTile(stringResource(R.string.settings_extra_045), Format.compact(u.viewCount), Modifier.weight(1f))
+                    StatTile(stringResource(R.string.settings_extra_046), "${(u.minutesSaved / 60).let { if (it >= 1) "%.1f h".format(it) else "${u.minutesSaved.toInt()} min" }}", Modifier.weight(1f))
                 }
             }
         }
@@ -697,21 +697,21 @@ fun SettingsScreen(category: String?) {
 
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) scope.launch {
-            busy = "Importing…"
-            val msg = runCatching { importSubscriptions(c, context, uri) }.getOrElse { "Import failed: ${it.message ?: it::class.java.simpleName}" }
+            busy = e.context.getString(R.string.settings_extra_047)
+            val msg = runCatching { importSubscriptions(c, context, uri) }.getOrElse { e.context.getString(R.string.settings_extra_048) }
             busy = null
             actions.toast(msg)
         }
     }
     val restoreLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) scope.launch {
-            busy = "Restoring…"
+            busy = e.context.getString(R.string.settings_extra_049)
             val msg = runCatching {
                 val text = readText(context, uri)
-                if (SubscriptionFormats.detect(text) != SubscriptionFormats.Format.StreamTube) error("This isn't a StreamTube backup")
+                if (SubscriptionFormats.detect(text) != SubscriptionFormats.Format.StreamTube) error(e.context.getString(R.string.settings_extra_050))
                 val r = FullBackup.restore(text, c.db, c.settings)
-                "Restored ${r.subscriptions} new subscriptions, ${r.history} history entries and ${r.playlists} playlists"
-            }.getOrElse { "Restore failed: ${it.message ?: it::class.java.simpleName}" }
+                e.context.getString(R.string.settings_extra_051)
+            }.getOrElse { e.context.getString(R.string.settings_extra_052) }
             busy = null
             actions.toast(msg)
         }
@@ -720,7 +720,7 @@ fun SettingsScreen(category: String?) {
         val kind = pendingExport
         pendingExport = null
         if (uri != null && kind != null) scope.launch {
-            busy = "Exporting…"
+            busy = e.context.getString(R.string.settings_extra_053)
             val msg = runCatching {
                 val subs = c.db.subscriptions().list()
                 val text = when (kind) {
@@ -732,8 +732,8 @@ fun SettingsScreen(category: String?) {
                 withContext(Dispatchers.IO) {
                     context.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(text.toByteArray()) }
                 }
-                if (kind == ExportKind.Full) "Backup saved" else "Exported ${subs.size} subscriptions"
-            }.getOrElse { "Export failed: ${it.message ?: it::class.java.simpleName}" }
+                if (kind == ExportKind.Full) e.context.getString(R.string.settings_extra_054) else e.context.getString(R.string.settings_extra_055)
+            }.getOrElse { e.context.getString(R.string.settings_extra_056) }
             busy = null
             actions.toast(msg)
         }
@@ -851,12 +851,12 @@ private suspend fun readText(context: Context, uri: Uri): String = withContext(D
 /** Imports subscriptions from any supported file; a full backup restores just its subscriptions. */
 suspend fun importSubscriptions(c: AppContainer, context: Context, uri: Uri): String {
     val text = readText(context, uri)
-    val format = SubscriptionFormats.detect(text) ?: error("Unrecognised file")
+    val format = SubscriptionFormats.detect(text) ?: error(e.context.getString(R.string.settings_extra_057))
     val subs = withContext(Dispatchers.Default) { SubscriptionFormats.parse(text, format) }
-    if (subs.isEmpty()) return "No YouTube channels found in this ${format.label} file"
+    if (subs.isEmpty()) return e.context.getString(R.string.settings_extra_058)
     val added = c.library.importSubscriptions(subs)
     if (added > 0) c.scope.launch { runCatching { c.feed.refresh() } }
-    return "Imported $added new of ${subs.size} channels from ${format.label}"
+    return e.context.getString(R.string.settings_extra_059)
 }
 
 
