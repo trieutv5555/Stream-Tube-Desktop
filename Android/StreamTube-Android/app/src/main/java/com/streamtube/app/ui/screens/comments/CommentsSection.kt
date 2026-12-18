@@ -85,6 +85,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.streamtube.app.R
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -171,13 +173,13 @@ fun CommentsSection(
         Box(Modifier.weight(1f)) {
             when {
                 state.disabled -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("Comments are turned off.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(R.string.watch_comments_off), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 state.loading && state.items.isEmpty() -> Column { repeat(6) { CommentSkeleton() } }
                 state.error != null && state.items.isEmpty() -> ErrorState(state.error!!, onRetry = { ctrl.load(refresh = true) })
                 state.sort == CommentSort.Timed && progress != null -> TimedList(state, progress, row, listState)
                 state.items.isEmpty() && state.loaded -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("No comments yet. Start the conversation.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(R.string.comments_empty), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 else -> LazyColumn(state = listState, contentPadding = PaddingValues(bottom = 16.dp)) {
                     items(state.items, key = { it.id }) { c ->
@@ -223,17 +225,17 @@ fun CommentsSection(
     deleting?.let { c ->
         AlertDialog(
             onDismissRequest = { deleting = null },
-            title = { Text("Delete comment?") },
-            text = { Text("Delete your comment permanently?") },
+            title = { Text(stringResource(R.string.comment_delete_title)) },
+            text = { Text(stringResource(R.string.comment_delete_message)) },
             confirmButton = {
                 TextButton(onClick = {
                     deleting = null
                     scope.launch {
                         try { ctrl.delete(c); actions.toast("Comment deleted") } catch (e: Exception) { actions.toast(describe(e)) }
                     }
-                }) { Text("Delete") }
+                }) { Text(stringResource(R.string.action_delete)) }
             },
-            dismissButton = { TextButton(onClick = { deleting = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { deleting = null }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
 }

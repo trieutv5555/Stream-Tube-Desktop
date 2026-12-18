@@ -132,4 +132,7 @@
     <string name="history_clear_all">Xóa toàn bộ lịch sử xem</string>
     <string name="history_search_hint">Tìm trong lịch sử xem</string>
     <string name="history_clear_title">Xóa lịch sử xem?</string>
+    <string name="comments_empty">Chưa có bình luận. Hãy bắt đầu cuộc trò chuyện.</string>
+    <string name="comment_delete_title">Xóa bình luận?</string>
+    <string name="comment_delete_message">Bạn có chắc muốn xóa vĩnh viễn bình luận này?</string>
 </resources>
