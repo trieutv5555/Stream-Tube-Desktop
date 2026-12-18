@@ -16,14 +16,13 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 concurrency:
   group: create-android-release-tag
   cancel-in-progress: false
 
 jobs:
-  create-tag-and-dispatch:
+  create-tag:
     runs-on: ubuntu-latest
     steps:
       - name: Validate version and create tag
@@ -75,9 +74,3 @@ jobs:
             core.setOutput("sha", sha);
             core.info(`Created ${tag} at ${sha}`);
 
-      - name: Start signed Android release workflow
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          TAG: ${{ steps.tag.outputs.tag }}
-        run: gh workflow run android-release.yml --repo "$GH_REPO" --ref "$TAG"
