@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_player_audio_only">Audio only</string>
+    <string name="ui_player_auto">Auto</string>
+    <string name="ui_player_quality">Quality</string>
+    <string name="ui_player_playback_speed">Playback speed</string>
+    <string name="ui_player_normal">Normal</string>
+    <string name="ui_player_captions">Captions</string>
+    <string name="ui_player_unavailable">Unavailable</string>
+    <string name="ui_player_off">Off</string>
+    <string name="ui_player_audio_track">Audio track</string>
+    <string name="ui_player_default">Default</string>
+    <string name="ui_player_loop_video">Loop video</string>
+    <string name="ui_player_zoom_to_fill">Zoom to fill</string>
+    <string name="ui_player_sleep_timer">Sleep timer</string>
+    <string name="ui_player_end_of_video">End of video</string>
+    <string name="ui_player_stats_for_nerds">Stats for nerds</string>
+    <string name="ui_player_adjusts_to_connection">Adjusts to your connection</string>
+    <string name="ui_player_minutes">%1$d minutes</string>
+    <string name="ui_controls_back">Back</string>
+    <string name="ui_controls_minimize">Minimize</string>
+    <string name="ui_controls_autoplay_on">Autoplay is on</string>
+    <string name="ui_controls_autoplay_off">Autoplay is off</string>
+    <string name="ui_controls_autoplay">Autoplay</string>
+    <string name="ui_controls_captions_unavailable">Captions aren't available for this video</string>
+    <string name="ui_controls_previous">Previous</string>
+    <string name="ui_controls_pause">Pause</string>
+    <string name="ui_controls_play">Play</string>
+    <string name="ui_controls_next">Next</string>
+    <string name="ui_controls_live">LIVE</string>
+    <string name="ui_controls_fullscreen">Fullscreen</string>
+    <string name="ui_controls_skip_highlight">Skip to highlight</string>
+    <string name="ui_controls_skip_segment">Skip %1$s</string>
+    <string name="ui_controls_segment">segment</string>
+    <string name="ui_controls_retry">Retry</string>
+    <string name="ui_controls_seconds">%1$d seconds</string>
+</resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_player_audio_only">Chỉ âm thanh</string>
+    <string name="ui_player_auto">Tự động</string>
+    <string name="ui_player_quality">Chất lượng</string>
+    <string name="ui_player_playback_speed">Tốc độ phát</string>
+    <string name="ui_player_normal">Bình thường</string>
+    <string name="ui_player_captions">Phụ đề</string>
+    <string name="ui_player_unavailable">Không khả dụng</string>
+    <string name="ui_player_off">Tắt</string>
+    <string name="ui_player_audio_track">Âm thanh</string>
+    <string name="ui_player_default">Mặc định</string>
+    <string name="ui_player_loop_video">Lặp video</string>
+    <string name="ui_player_zoom_to_fill">Phóng đầy màn hình</string>
+    <string name="ui_player_sleep_timer">Hẹn giờ tắt</string>
+    <string name="ui_player_end_of_video">Hết video</string>
+    <string name="ui_player_stats_for_nerds">Thống kê chi tiết</string>
+    <string name="ui_player_adjusts_to_connection">Tự điều chỉnh theo kết nối</string>
+    <string name="ui_player_minutes">%1$d phút</string>
+    <string name="ui_controls_back">Quay lại</string>
+    <string name="ui_controls_minimize">Thu nhỏ</string>
+    <string name="ui_controls_autoplay_on">Đã bật tự phát</string>
+    <string name="ui_controls_autoplay_off">Đã tắt tự phát</string>
+    <string name="ui_controls_autoplay">Tự phát</string>
+    <string name="ui_controls_captions_unavailable">Video này không có phụ đề</string>
+    <string name="ui_controls_previous">Trước đó</string>
+    <string name="ui_controls_pause">Tạm dừng</string>
+    <string name="ui_controls_play">Phát</string>
+    <string name="ui_controls_next">Tiếp theo</string>
+    <string name="ui_controls_live">TRỰC TIẾP</string>
+    <string name="ui_controls_fullscreen">Toàn màn hình</string>
+    <string name="ui_controls_skip_highlight">Bỏ qua đến đoạn nổi bật</string>
+    <string name="ui_controls_skip_segment">Bỏ qua %1$s</string>
+    <string name="ui_controls_segment">đoạn</string>
+    <string name="ui_controls_retry">Thử lại</string>
+    <string name="ui_controls_seconds">%1$d giây</string>
+</resources>
