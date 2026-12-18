@@ -146,4 +146,21 @@
     <string name="playlist_play_all">Phát tất cả</string>
     <string name="playlist_shuffle">Phát ngẫu nhiên</string>
     <string name="playlist_rename">Đổi tên danh sách phát</string>
+    <string name="player_audio_only">Chỉ âm thanh</string>
+    <string name="player_auto">Tự động</string>
+    <string name="player_quality">Chất lượng</string>
+    <string name="player_playback_speed">Tốc độ phát</string>
+    <string name="player_normal">Bình thường</string>
+    <string name="player_captions">Phụ đề</string>
+    <string name="player_unavailable">Không khả dụng</string>
+    <string name="player_off">Tắt</string>
+    <string name="player_audio_track">Bản âm thanh</string>
+    <string name="player_default">Mặc định</string>
+    <string name="player_loop_video">Phát lặp video</string>
+    <string name="player_zoom_to_fill">Phóng to vừa màn hình</string>
+    <string name="player_sleep_timer">Hẹn giờ ngủ</string>
+    <string name="player_end_of_video">Khi video kết thúc</string>
+    <string name="player_stats_for_nerds">Thống kê chi tiết</string>
+    <string name="player_auto_description">Tự điều chỉnh theo kết nối mạng</string>
+    <string name="player_minutes">%1$d phút</string>
 </resources>

@@ -146,4 +146,21 @@
     <string name="playlist_play_all">Play all</string>
     <string name="playlist_shuffle">Shuffle</string>
     <string name="playlist_rename">Rename playlist</string>
+    <string name="player_audio_only">Audio only</string>
+    <string name="player_auto">Auto</string>
+    <string name="player_quality">Quality</string>
+    <string name="player_playback_speed">Playback speed</string>
+    <string name="player_normal">Normal</string>
+    <string name="player_captions">Captions</string>
+    <string name="player_unavailable">Unavailable</string>
+    <string name="player_off">Off</string>
+    <string name="player_audio_track">Audio track</string>
+    <string name="player_default">Default</string>
+    <string name="player_loop_video">Loop video</string>
+    <string name="player_zoom_to_fill">Zoom to fill</string>
+    <string name="player_sleep_timer">Sleep timer</string>
+    <string name="player_end_of_video">End of video</string>
+    <string name="player_stats_for_nerds">Stats for nerds</string>
+    <string name="player_auto_description">Adjusts to your connection</string>
+    <string name="player_minutes">%1$d minutes</string>
 </resources>
