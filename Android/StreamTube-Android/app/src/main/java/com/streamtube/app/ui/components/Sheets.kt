@@ -114,7 +114,7 @@ fun VideoMenuSheet(
             MenuItem(Icons.Outlined.WatchLater, stringResource(R.string.watch_later_save)) {
                 c.scope.launch {
                     val added = c.library.toggleWatchLater(video)
-                    actions.toast(c.context.getString(if (added) R.string.watch_later_saved else R.string.watch_later_removed))
+                    actions.toast(c.context.getString(if (added) R.string.watch_later_saved_toast else R.string.watch_later_removed_toast))
                 }
                 onDismiss()
             }
