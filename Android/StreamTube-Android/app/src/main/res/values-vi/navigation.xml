@@ -61,4 +61,11 @@
     <string name="filter_subtitles">Có phụ đề</string>
     <string name="filter_creative_commons">Creative Commons</string>
     <string name="action_apply">Áp dụng</string>
+    <string name="watch_more">...xem thêm</string>
+    <string name="watch_chapters">Các chương</string>
+    <string name="action_view_all">Xem tất cả</string>
+    <string name="watch_comments">Bình luận</string>
+    <string name="watch_comments_off">Bình luận đã bị tắt.</string>
+    <string name="watch_no_comments">Chưa có bình luận</string>
+    <string name="library_new_playlist">Danh sách phát mới</string>
 </resources>

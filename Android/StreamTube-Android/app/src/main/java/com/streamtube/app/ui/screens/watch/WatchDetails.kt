@@ -1,6 +1,8 @@
 package com.streamtube.app.ui.screens.watch
 
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.stringResource
+import com.streamtube.app.R
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.material.icons.automirrored.outlined.Reply
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -175,7 +177,7 @@ fun WatchDetails(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(Format.meta(views, time), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     if (!settings.hideDescription && d != null) {
-                        Text("  ...more", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(R.string.watch_more), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }
@@ -250,8 +252,8 @@ fun WatchDetails(
         if (chapters.isNotEmpty() && !settings.hideChapters) item(key = "chapters") {
             Column(Modifier.padding(top = 4.dp, bottom = 8.dp)) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("Chapters", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
-                    TextButton(onClick = { onPanel(WatchPanel.Chapters) }) { Text("View all") }
+                    Text(stringResource(R.string.watch_chapters), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                    TextButton(onClick = { onPanel(WatchPanel.Chapters) }) { Text(stringResource(R.string.action_view_all)) }
                 }
                 LazyRow(contentPadding = PaddingValues(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(chapters) { ch ->
@@ -341,19 +343,19 @@ private fun CommentsTeaser(count: String?, first: com.streamtube.app.data.innert
     ) {
         Column(Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Comments", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.watch_comments), style = MaterialTheme.typography.titleSmall)
                 if (count != null) { Spacer(Modifier.width(6.dp)); Text(count, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
             Spacer(Modifier.height(8.dp))
             when {
-                disabled -> Text("Comments are turned off.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                disabled -> Text(stringResource(R.string.watch_comments_off), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 first != null -> Row(verticalAlignment = Alignment.CenterVertically) {
                     Avatar(first.authorAvatar, 24.dp)
                     Spacer(Modifier.width(8.dp))
                     Text(first.text.ifEmpty { "GIF" }, style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
                 loading -> Box(Modifier.fillMaxWidth(0.8f).height(14.dp).shimmer())
-                else -> Text("No comments yet", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                else -> Text(stringResource(R.string.watch_no_comments), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }

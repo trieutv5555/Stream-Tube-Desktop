@@ -49,6 +49,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.streamtube.app.R
 import com.streamtube.app.data.db.AppDatabase
 import com.streamtube.app.data.db.PlaylistSummary
 import com.streamtube.app.data.db.SavedPlaylist
@@ -229,7 +231,7 @@ private fun NewPlaylistTile(onClick: () -> Unit) {
             contentAlignment = Alignment.Center,
         ) { Icon(Icons.Outlined.Add, null, Modifier.size(32.dp)) }
         Spacer(Modifier.height(6.dp))
-        Text("New playlist", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+        Text(stringResource(R.string.library_new_playlist), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
     }
 }
 

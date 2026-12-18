@@ -61,4 +61,11 @@
     <string name="filter_subtitles">Subtitles/CC</string>
     <string name="filter_creative_commons">Creative Commons</string>
     <string name="action_apply">Apply</string>
+    <string name="watch_more">...more</string>
+    <string name="watch_chapters">Chapters</string>
+    <string name="action_view_all">View all</string>
+    <string name="watch_comments">Comments</string>
+    <string name="watch_comments_off">Comments are turned off.</string>
+    <string name="watch_no_comments">No comments yet</string>
+    <string name="library_new_playlist">New playlist</string>
 </resources>
