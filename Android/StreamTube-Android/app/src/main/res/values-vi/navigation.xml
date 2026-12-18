@@ -247,4 +247,13 @@
     <string name="channel_blocked_feed_message">Đã chặn %1$s. Bạn có thể bỏ chặn trong Cài đặt › Bảng tin và nội dung.</string>
     <string name="history_remove_video">Xóa khỏi lịch sử xem</string>
     <string name="history_removed_video">Đã xóa khỏi lịch sử xem</string>
+    <string name="account_sign_in_description">Đăng nhập để thích hoặc không thích video, đăng ký kênh, bình luận, trả lời và nhận đề xuất dành riêng cho bạn.</string>
+    <string name="account_privacy_note">Bạn chỉ nhập mật khẩu trên trang chính thức của Google; Stream Tube không bao giờ nhìn thấy mật khẩu. Thông tin được mã hóa bằng kho khóa bảo mật của thiết bị, không sao lưu hoặc chia sẻ, và chỉ gửi đến YouTube cùng Google qua HTTPS. Đăng xuất sẽ thu hồi thông tin này.</string>
+    <string name="account_code_instruction">Trên điện thoại hoặc máy tính, truy cập youtube.com/activate, đăng nhập rồi nhập mã này:</string>
+    <string name="account_code_expired">Mã đã hết hạn.</string>
+    <string name="account_code_label">Mã</string>
+    <string name="account_connected_as">Đã kết nối với tài khoản %1$s</string>
+    <string name="account_connect_failed">Không thể kết nối</string>
+    <string name="account_web_sign_in_title">Đăng nhập YouTube</string>
+    <string name="account_connecting">Đang kết nối tài khoản…</string>
 </resources>
