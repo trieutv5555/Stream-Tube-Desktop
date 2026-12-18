@@ -96,7 +96,7 @@ internal fun HomeTab(vm: ChannelViewModel, d: ChannelDetails) {
                 if (items.isEmpty()) return@forEachIndexed
                 item(key = "s$i-title") {
                     Text(
-                        shelf.title.ifBlank { if (shelf.shorts) stringResource(R.string.nav_shorts) else stringResource(R.string.nav_videos) }, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+                        shelf.title.ifBlank { if (shelf.shorts) stringResource(R.string.nav_shorts) else stringResource(R.string.channel_videos) }, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp),
                     )
                 }
