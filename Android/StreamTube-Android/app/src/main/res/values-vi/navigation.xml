@@ -85,13 +85,8 @@
     <string name="action_more">Thêm</string>
     <string name="download_share_file">Chia sẻ tệp</string>
     <string name="search_placeholder">Tìm kiếm hoặc dán liên kết YouTube</string>
-    <string name="action_back">Quay lại</string>
-    <string name="action_clear">Xóa</string>
     <string name="action_use">Sử dụng</string>
     <string name="search_remove_history_question">Xóa nội dung này khỏi lịch sử tìm kiếm?</string>
-    <string name="action_remove">Xóa</string>
-    <string name="search_no_results">Không tìm thấy kết quả</string>
-    <string name="search_try_other_terms">Hãy thử từ khóa khác hoặc bỏ bớt bộ lọc.</string>
     <string name="action_play">Phát</string>
     <string name="action_retry">Thử lại</string>
 </resources>

@@ -85,13 +85,8 @@
     <string name="action_more">More</string>
     <string name="download_share_file">Share file</string>
     <string name="search_placeholder">Search or paste a YouTube link</string>
-    <string name="action_back">Back</string>
-    <string name="action_clear">Clear</string>
     <string name="action_use">Use</string>
     <string name="search_remove_history_question">Remove from search history?</string>
-    <string name="action_remove">Remove</string>
-    <string name="search_no_results">No results</string>
-    <string name="search_try_other_terms">Try different keywords or remove filters.</string>
     <string name="action_play">Play</string>
     <string name="action_retry">Retry</string>
 </resources>
