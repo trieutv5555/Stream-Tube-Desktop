@@ -35,8 +35,10 @@ jobs:
             -validity 10000 \
             -dname "CN=Stream Tube, OU=Android, O=Stream Tube, L=Vietnam, ST=Vietnam, C=VN"
 
+          base64 -w 0 key-output/streamtube-release.jks > key-output/ANDROID_KEYSTORE_BASE64.txt
+
           cat > key-output/GITHUB_SECRETS.txt <<EOF
-          ANDROID_KEYSTORE_BASE64: Convert streamtube-release.jks to Base64 and paste the result into this GitHub Secret.
+          ANDROID_KEYSTORE_BASE64: Copy the entire contents of ANDROID_KEYSTORE_BASE64.txt into this GitHub Secret.
           ANDROID_STORE_PASSWORD: $store_password
           ANDROID_KEY_ALIAS: $key_alias
           ANDROID_KEY_PASSWORD: $key_password
