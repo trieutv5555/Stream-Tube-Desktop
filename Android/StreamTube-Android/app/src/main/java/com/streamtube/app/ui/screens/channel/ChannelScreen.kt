@@ -70,6 +70,8 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+import com.streamtube.app.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
@@ -215,24 +217,24 @@ fun ChannelScreen(url: String, name: String?) {
 
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().statusBarsPadding().height(56.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { actions.back() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
+            IconButton(onClick = { actions.back() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back)) }
             Box(Modifier.weight(1f).padding(start = 4.dp)) {
                 androidx.compose.animation.AnimatedVisibility(collapsed || details == null, enter = fadeIn(), exit = fadeOut()) {
                     Text(title, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
-            IconButton(onClick = { actions.openSearch(title) }) { Icon(Icons.Outlined.Search, "Search") }
+            IconButton(onClick = { actions.openSearch(title) }) { Icon(Icons.Outlined.Search, stringResource(R.string.action_search)) }
             Box {
-                IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, "More") }
+                IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, stringResource(R.string.action_more)) }
                 DropdownMenu(menu, { menu = false }) {
-                    DropdownMenuItem({ Text("Share") }, { menu = false; actions.share(title, details?.url ?: url) }, leadingIcon = { Icon(Icons.Outlined.Share, null) })
-                    DropdownMenuItem({ Text("Open in browser") }, { menu = false; actions.openUrl(details?.url ?: url) }, leadingIcon = { Icon(Icons.Outlined.OpenInBrowser, null) })
-                    DropdownMenuItem({ Text("Copy RSS feed link") }, {
+                    DropdownMenuItem({ Text(stringResource(R.string.action_share)) }, { menu = false; actions.share(title, details?.url ?: url) }, leadingIcon = { Icon(Icons.Outlined.Share, null) })
+                    DropdownMenuItem({ Text(stringResource(R.string.action_open_in_browser)) }, { menu = false; actions.openUrl(details?.url ?: url) }, leadingIcon = { Icon(Icons.Outlined.OpenInBrowser, null) })
+                    DropdownMenuItem({ Text(stringResource(R.string.channel_copy_rss)) }, {
                         menu = false
                         val id = details?.id ?: url.substringAfterLast('/')
                         actions.share("$title RSS", "https://www.youtube.com/feeds/videos.xml?channel_id=$id")
                     }, leadingIcon = { Icon(Icons.Outlined.RssFeed, null) })
-                    DropdownMenuItem({ Text(if (isBlocked) "Unblock channel" else "Block channel") }, {
+                    DropdownMenuItem({ Text(stringResource(if (isBlocked) R.string.channel_unblock else R.string.channel_block)) }, {
                         menu = false
                         vm.toggleBlock(title)
                         actions.toast(if (isBlocked) "$title unblocked" else "Videos from $title won't be shown")
@@ -266,7 +268,7 @@ fun ChannelScreen(url: String, name: String?) {
                         modifier = Modifier.onSizeChanged { tabsHeight = it.height },
                     ) {
                         tabs.forEachIndexed { i, t ->
-                            Tab(pagerState.currentPage == i, onClick = { scope.launch { pagerState.animateScrollToPage(i) } }, text = { Text(t.name) })
+                            Tab(pagerState.currentPage == i, onClick = { scope.launch { pagerState.animateScrollToPage(i) } }, text = { Text(when (t.name) { "Home" -> stringResource(R.string.nav_home); "Videos" -> stringResource(R.string.channel_videos); "Shorts" -> "Shorts"; "Live" -> stringResource(R.string.filter_live); "Playlists" -> stringResource(R.string.channel_playlists); "Community" -> stringResource(R.string.channel_community); "About" -> stringResource(R.string.channel_about); else -> t.name }) })
                         }
                     }
                     HorizontalPager(pagerState, Modifier.height(full - with(density) { tabsHeight.toDp() }), beyondViewportPageCount = 0) { page ->
@@ -324,7 +326,7 @@ private fun ChannelHeader(d: ChannelDetails, subscribed: Boolean, blocked: Boole
             }
         }
         if (blocked) Text(
-            "You blocked this channel. Its videos are hidden from your feeds.",
+            stringResource(R.string.channel_blocked_notice),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error,
             modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = 8.dp),
         )
@@ -339,7 +341,7 @@ private fun SubscribeButtonWide(subscribed: Boolean, onClick: () -> Unit) {
     androidx.compose.material3.Surface(onClick = onClick, shape = RoundedCornerShape(20.dp), color = bg, contentColor = fg, modifier = Modifier.fillMaxWidth().height(40.dp)) {
         Box(contentAlignment = Alignment.Center) {
             androidx.compose.animation.AnimatedContent(subscribed, label = "sub") { s ->
-                Text(if (s) "Subscribed" else "Subscribe", style = MaterialTheme.typography.labelLarge)
+                Text(stringResource(if (s) R.string.channel_subscribed else R.string.channel_subscribe), style = MaterialTheme.typography.labelLarge)
             }
         }
     }
@@ -364,7 +366,7 @@ private fun TabContent(vm: ChannelViewModel, tab: ChannelTab, d: ChannelDetails)
     when {
         state.loading && items.isEmpty() -> Column { repeat(4) { if (isShorts) VideoRowSkeleton() else VideoCardSkeleton() } }
         state.error != null && items.isEmpty() -> ErrorState(state.error!!, onRetry = { pager.load(refresh = true) })
-        state.loaded && items.isEmpty() -> StateMessage(Icons.Outlined.VideoLibrary, "Nothing here", "This channel has no ${tab.name.lowercase()} yet.")
+        state.loaded && items.isEmpty() -> StateMessage(Icons.Outlined.VideoLibrary, stringResource(R.string.channel_nothing_here), stringResource(R.string.channel_no_content_yet))
         else -> {
             val columns = when {
                 isShorts -> GridCells.Adaptive(120.dp)
@@ -399,11 +401,11 @@ private fun AboutTab(d: ChannelDetails) {
     val text = rememberRichText(d.description, isHtml = false) { link -> if (!actions.handleLink(link)) actions.openUrl(link) }
     LazyColumn(Modifier.fillMaxSize(), state = rememberLazyListState(), contentPadding = PaddingValues(16.dp)) {
         item {
-            Text("Description", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.channel_description), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(8.dp))
             Text(if (d.description.isBlank()) AnnotatedPlaceholder else text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.animateContentSize())
             Spacer(Modifier.height(20.dp))
-            Text("More info", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.channel_more_info), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(8.dp))
             if (d.subscribers >= 0) Text(Format.subscribers(d.subscribers), style = MaterialTheme.typography.bodyMedium)
             Text(d.url, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.clickable { actions.share(d.name, d.url) }.padding(vertical = 4.dp))

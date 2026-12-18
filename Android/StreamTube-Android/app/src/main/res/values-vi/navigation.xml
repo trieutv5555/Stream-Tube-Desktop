@@ -112,4 +112,21 @@
     <string name="subscriptions_import">Nhập kênh đăng ký</string>
     <string name="subscriptions_nothing_new">Chưa có video mới</string>
     <string name="subscriptions_pull_to_refresh">Kéo xuống để kiểm tra video mới.</string>
+    <string name="action_search">Tìm kiếm</string>
+    <string name="action_share">Chia sẻ</string>
+    <string name="action_open_in_browser">Mở bằng trình duyệt</string>
+    <string name="channel_copy_rss">Sao chép liên kết RSS</string>
+    <string name="channel_unblock">Bỏ chặn kênh</string>
+    <string name="channel_block">Chặn kênh</string>
+    <string name="channel_videos">Video</string>
+    <string name="channel_playlists">Danh sách phát</string>
+    <string name="channel_community">Cộng đồng</string>
+    <string name="channel_about">Giới thiệu</string>
+    <string name="channel_blocked_notice">Bạn đã chặn kênh này. Video của kênh sẽ bị ẩn khỏi bảng tin.</string>
+    <string name="channel_subscribed">Đã đăng ký</string>
+    <string name="channel_subscribe">Đăng ký</string>
+    <string name="channel_nothing_here">Không có nội dung</string>
+    <string name="channel_no_content_yet">Kênh này chưa có nội dung.</string>
+    <string name="channel_description">Mô tả</string>
+    <string name="channel_more_info">Thông tin thêm</string>
 </resources>
