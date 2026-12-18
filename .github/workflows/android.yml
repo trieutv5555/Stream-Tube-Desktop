@@ -40,6 +40,23 @@ jobs:
         if: github.event_name == 'pull_request'
         run: python3 scripts/check_android_hardcoded_strings.py
 
+      - name: Run Android unit tests
+        working-directory: Android/StreamTube-Android
+        run: |
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest \
+            --tests "com.streamtube.app.AppUpdaterTest" \
+            --tests "com.streamtube.app.LibraryDbTest" \
+            --tests "com.streamtube.app.LogicTest" \
+            --tests "com.streamtube.app.NewFeaturesTest" \
+            --tests "com.streamtube.app.ScreensTest" \
+            --tests "com.streamtube.app.AccountSyncTest" \
+            --tests "com.streamtube.app.LiveChatTest" \
+            --tests "com.streamtube.app.EndScreenTest" \
+            --tests "com.streamtube.app.LocaleParseTest" \
+            --tests "com.streamtube.app.RotationExitTest" \
+            --no-daemon --build-cache
+
       - name: Build debug APK (PR validation)
         if: github.event_name == 'pull_request'
         working-directory: Android/StreamTube-Android
@@ -78,8 +95,6 @@ jobs:
           case "$store_type" in
             PKCS12)
               echo "Detected PKCS12 keystore; converting to JKS for Android release signing."
-              # PKCS12 uses the store password to decrypt its private key. The
-              # conversion assigns the configured key password to the JKS entry.
               keytool -importkeystore -noprompt \
                 -srckeystore "$source_keystore" -srcstoretype PKCS12 \
                 -srcstorepass "$ANDROID_STORE_PASSWORD" \

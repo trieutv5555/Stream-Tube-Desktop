@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Flag newly added hard-coded Android UI strings in Kotlin diffs.
+"""Flag obvious newly added hard-coded Android UI strings in Kotlin diffs.
 
-This is an incremental guard, not a full Kotlin parser. It checks only added
-lines in changed Kotlin files, leaving existing legacy literals untouched.
+This is an incremental heuristic, not a Kotlin parser. It checks added lines in
+changed Kotlin files; existing legacy literals are intentionally left alone.
 """
 from __future__ import annotations
 
@@ -14,9 +14,8 @@ import sys
 PATTERNS = [
     re.compile(r'\b(?:Text|BasicText|toast|showToast|setText)\s*\(\s*"([^"]*[A-Za-zÀ-ỹ][^"]*)"'),
     re.compile(r'\b(?:label|title|message|placeholder|contentDescription|headline|summary|supportingText)\s*=\s*"([^"]*[A-Za-zÀ-ỹ][^"]*)"'),
-    re.compile(r'\b(?:Toast\.makeText)\s*\([^,]+,\s*"([^"]*[A-Za-zÀ-ỹ][^"]*)"'),
+    re.compile(r'\bToast\.makeText\s*\([^,]+,\s*"([^"]*[A-Za-zÀ-ỹ][^"]*)"'),
 ]
-RESOURCE_LOOKUP = re.compile(r'\b(?:stringResource|\w+\.getString)\s*\(')
 IGNORED = (
     "http://", "https://", "application/", "audio/", "video/",
     "yyyy", "MM-dd", "HH:mm", "%1$", "%2$",
@@ -57,7 +56,7 @@ def main() -> int:
 
     findings = []
     for path, number, source in added:
-        if "/src/test/" in path or RESOURCE_LOOKUP.search(source):
+        if "/src/test/" in path:
             continue
         for pattern in PATTERNS:
             for match in pattern.finditer(source):
