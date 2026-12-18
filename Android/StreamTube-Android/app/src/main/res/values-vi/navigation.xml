@@ -128,4 +128,8 @@
     <string name="channel_no_content_yet">Kênh này chưa có nội dung.</string>
     <string name="channel_description">Mô tả</string>
     <string name="channel_more_info">Thông tin thêm</string>
+    <string name="history_title">Lịch sử</string>
+    <string name="history_clear_all">Xóa toàn bộ lịch sử xem</string>
+    <string name="history_search_hint">Tìm trong lịch sử xem</string>
+    <string name="history_clear_title">Xóa lịch sử xem?</string>
 </resources>

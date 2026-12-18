@@ -99,13 +99,13 @@ fun HistoryScreen() {
     val scope = rememberCoroutineScope()
 
     Column(Modifier.fillMaxSize()) {
-        BackTopBar("History") {
+        BackTopBar(stringResource(R.string.history_title)) {
             IconButton(onClick = { searching = !searching; if (!searching) query = "" }) { Icon(if (searching) Icons.Outlined.Close else Icons.Outlined.Search, "Search history") }
             Box {
                 IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.DeleteSweep, "History options") }
                 DropdownMenu(menu, { menu = false }) {
                     DropdownMenuItem(
-                        text = { Text("Clear all watch history") },
+                        text = { Text(stringResource(R.string.history_clear_all)) },
                         leadingIcon = { Icon(Icons.Outlined.Delete, null) },
                         onClick = { menu = false; confirmClear = true },
                     )
@@ -128,7 +128,7 @@ fun HistoryScreen() {
                 Icon(Icons.Outlined.Search, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.width(10.dp))
                 Box(Modifier.weight(1f)) {
-                    if (query.isEmpty()) Text("Search watch history", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (query.isEmpty()) Text(stringResource(R.string.history_search_hint), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     BasicTextField(
                         query, { query = it }, singleLine = true,
                         textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
@@ -180,16 +180,16 @@ fun HistoryScreen() {
     }
     if (confirmClear) AlertDialog(
         onDismissRequest = { confirmClear = false },
-        title = { Text("Clear watch history?") },
+        title = { Text(stringResource(R.string.history_clear_title)) },
         text = { Text("All videos you've watched and their resume positions will be removed. This can't be undone.") },
         confirmButton = {
             TextButton(onClick = {
                 confirmClear = false
                 scope.launch { c.library.clearHistory() }
                 actions.toast("Watch history cleared")
-            }) { Text("Clear") }
+            }) { Text(stringResource(R.string.action_clear)) }
         },
-        dismissButton = { TextButton(onClick = { confirmClear = false }) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = { confirmClear = false }) { Text(stringResource(R.string.action_cancel)) } },
     )
 }
 

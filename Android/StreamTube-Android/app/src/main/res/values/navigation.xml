@@ -128,4 +128,8 @@
     <string name="channel_no_content_yet">This channel has no content yet.</string>
     <string name="channel_description">Description</string>
     <string name="channel_more_info">More info</string>
+    <string name="history_title">History</string>
+    <string name="history_clear_all">Clear all watch history</string>
+    <string name="history_search_hint">Search watch history</string>
+    <string name="history_clear_title">Clear watch history?</string>
 </resources>
