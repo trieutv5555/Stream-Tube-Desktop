@@ -163,4 +163,5 @@
     <string name="player_stats_for_nerds">Stats for nerds</string>
     <string name="player_auto_description">Adjusts to your connection</string>
     <string name="player_minutes">%1$d minutes</string>
+    <string name="player_minutes_left">%1$d min left</string>
 </resources>

@@ -163,4 +163,5 @@
     <string name="player_stats_for_nerds">Thống kê chi tiết</string>
     <string name="player_auto_description">Tự điều chỉnh theo kết nối mạng</string>
     <string name="player_minutes">%1$d phút</string>
+    <string name="player_minutes_left">Còn %1$d phút</string>
 </resources>
