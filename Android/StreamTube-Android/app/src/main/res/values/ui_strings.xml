@@ -22,7 +22,7 @@
     <string name="ui_controls_autoplay_on">Autoplay is on</string>
     <string name="ui_controls_autoplay_off">Autoplay is off</string>
     <string name="ui_controls_autoplay">Autoplay</string>
-    <string name="ui_controls_captions_unavailable">Captions aren't available for this video</string>
+    <string name="ui_controls_captions_unavailable">Captions are unavailable for this video</string>
     <string name="ui_controls_previous">Previous</string>
     <string name="ui_controls_pause">Pause</string>
     <string name="ui_controls_play">Play</string>
@@ -101,9 +101,9 @@
     <string name="ui_sheet_play_as_audio">Play as audio</string>
     <string name="ui_sheet_save_to_playlist">Save to playlist</string>
     <string name="ui_sheet_not_interested">Not interested</string>
-    <string name="ui_sheet_video_removed">Video removed. You won't see it in your feeds again.</string>
+    <string name="ui_sheet_video_removed">Video removed. It will no longer appear in your feeds.</string>
     <string name="ui_sheet_go_to_channel">Go to channel</string>
-    <string name="ui_sheet_dont_recommend_channel">Don't recommend channel</string>
+    <string name="ui_sheet_dont_recommend_channel">Do not recommend channel</string>
     <string name="ui_sheet_channel_blocked">%1$s is blocked. Unblock it in Settings › Feed &amp; content.</string>
     <string name="ui_sheet_remove_watch_history">Remove from watch history</string>
     <string name="ui_sheet_removed_watch_history">Removed from watch history</string>
@@ -113,6 +113,6 @@
     <string name="ui_sheet_saved_to_name">Saved to %1$s</string>
     <string name="ui_sheet_name">Name</string>
     <string name="ui_sheet_audio_only_m4a">Audio only (M4A)</string>
-    <string name="ui_sheet_quality_fallback">If a quality isn't available, the closest lower one is used.</string>
+    <string name="ui_sheet_quality_fallback">If the selected quality is unavailable, the closest lower one is used.</string>
     <string name="ui_sheet_download_started">Download started</string>
 </resources>
