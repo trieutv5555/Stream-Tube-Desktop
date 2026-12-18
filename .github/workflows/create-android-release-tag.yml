@@ -24,6 +24,9 @@ concurrency:
 jobs:
   create-tag:
     runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+      sha: ${{ steps.tag.outputs.sha }}
     steps:
       - name: Validate version and create tag
         id: tag
@@ -74,3 +77,64 @@ jobs:
             core.setOutput("sha", sha);
             core.info(`Created ${tag} at ${sha}`);
 
+
+  build-release:
+    needs: create-tag
+    uses: ./.github/workflows/android.yml
+    with:
+      source_ref: ${{ needs.create-tag.outputs.sha }}
+    secrets: inherit
+
+  prepare-draft:
+    needs: [create-tag, build-release]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.create-tag.outputs.sha }}
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: streamtube-android
+          path: dist
+
+      - name: Checksums
+        working-directory: dist
+        run: |
+          set -euo pipefail
+          ls -lh
+          sha256sum -- *.apk > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: "dist/*.apk"
+
+      - name: Prepare draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.create-tag.outputs.tag }}
+          VERSION: ${{ needs.create-tag.outputs.tag }}
+        run: |
+          set -euo pipefail
+          VERSION="${TAG#android-v}"
+          notes="Android/RELEASE_NOTES.md"
+          args=(--draft --verify-tag --title "Stream Tube for Android $VERSION")
+          if [ -f "$notes" ]; then args+=(--notes-file "$notes"); else args+=(--generate-notes); fi
+          gh release create "$TAG" dist/* "${args[@]}"
+
+          {
+            echo "Draft release $TAG is ready for review"
+            echo
+            echo "The APK has been built, signature-verified, checksummed, and attested."
+            echo "It has not been published. Review the draft and publish it manually when approved."
+            echo
+            echo "SHA-256"
+            cat dist/SHA256SUMS.txt
+          } >> "$GITHUB_STEP_SUMMARY"
