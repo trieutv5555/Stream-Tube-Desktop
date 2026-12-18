@@ -184,4 +184,5 @@
     <string name="player_play_now">Phát ngay</string>
     <string name="player_more_videos">Video khác</string>
     <string name="action_close">Đóng</string>
+    <string name="shorts_load_failed">Hiện không thể tải Shorts. Vui lòng thử lại.</string>
 </resources>

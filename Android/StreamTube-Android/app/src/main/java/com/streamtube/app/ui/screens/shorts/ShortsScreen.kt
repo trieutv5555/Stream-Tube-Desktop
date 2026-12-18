@@ -142,7 +142,7 @@ class ShortsViewModel(private val c: AppContainer, session: ShortsSession?) : Vi
                     // The sequence is empty only when YouTube is having trouble; fall back to a search.
                     val searched = c.youtube.search("#shorts", SearchFilter.Videos).items.filterIsInstance<VideoItem>().filter { it.isShort }
                     _items.value = searched
-                    if (searched.isEmpty()) _error.value = "Couldn't load Shorts right now."
+                    if (searched.isEmpty()) _error.value = c.context.getString(R.string.shorts_load_failed)
                 } else {
                     _items.value = list
                 }
@@ -309,10 +309,10 @@ fun ShortsScreen(session: ShortsSession?) {
             }
         }
         Row(Modifier.statusBarsPadding().fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (session != null) IconButton(onClick = { actions.back() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back", tint = Color.White) }
+            if (session != null) IconButton(onClick = { actions.back() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back), tint = Color.White) }
             else Text(stringResource(R.string.shorts_title), color = Color.White, style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(start = 12.dp))
             Spacer(Modifier.weight(1f))
-            IconButton(onClick = { actions.openSearch() }) { Icon(Icons.Outlined.Search, "Search", tint = Color.White) }
+            IconButton(onClick = { actions.openSearch() }) { Icon(Icons.Outlined.Search, stringResource(R.string.action_search), tint = Color.White) }
         }
         ShortsSheet(commentsFor, onDismiss = { commentsFor = null }) { v -> ShortsComments(c, v) { commentsFor = null } }
         ShortsSheet(descriptionFor, onDismiss = { descriptionFor = null }) { v -> ShortsDescription(c, v) { descriptionFor = null } }

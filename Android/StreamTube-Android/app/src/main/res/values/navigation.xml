@@ -184,4 +184,5 @@
     <string name="player_play_now">Play now</string>
     <string name="player_more_videos">More videos</string>
     <string name="action_close">Close</string>
+    <string name="shorts_load_failed">Couldn&apos;t load Shorts right now.</string>
 </resources>
