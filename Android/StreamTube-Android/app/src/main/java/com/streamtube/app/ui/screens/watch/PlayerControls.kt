@@ -475,16 +475,22 @@ fun PlayerControls(
             }
         }
 
-        // Keep the entire inline seek target inside the video.
+        // Keep the inline seekbar inside the video and hide it with the controls.
         if (!fullscreen && state.current?.isLive != true) {
-            Seekbar(
-                positionMs = progress.positionMs, bufferedMs = progress.bufferedMs, durationMs = progress.durationMs,
-                segments = if (settings.sbEnabled) state.segments else emptyList(),
-                chapters = if (settings.seekbarChapters) state.details?.chapters.orEmpty() else emptyList(),
-                showThumb = visible || scrubMs != null, scrubMs = scrubMs,
-                onScrub = { scrubMs = it; interaction++ }, onSeek = { manager.seekTo(it) },
+            AnimatedVisibility(
+                visible = visible || scrubMs != null,
                 modifier = Modifier.align(Alignment.BottomStart),
-            )
+                enter = fadeIn(),
+                exit = fadeOut(),
+            ) {
+                Seekbar(
+                    positionMs = progress.positionMs, bufferedMs = progress.bufferedMs, durationMs = progress.durationMs,
+                    segments = if (settings.sbEnabled) state.segments else emptyList(),
+                    chapters = if (settings.seekbarChapters) state.details?.chapters.orEmpty() else emptyList(),
+                    showThumb = visible || scrubMs != null, scrubMs = scrubMs,
+                    onScrub = { scrubMs = it; interaction++ }, onSeek = { manager.seekTo(it) },
+                )
+            }
         }
 
         // Scrub preview.
