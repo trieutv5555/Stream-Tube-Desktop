@@ -26,3 +26,18 @@ Do not translate dynamic YouTube content such as video titles, channel names, de
 ## Scope
 
 This resource split establishes correct language selection for the existing navigation and settings-category resources. Hard-coded Compose labels and messages are migrated screen by screen; do not claim the app is fully translated until the remaining UI literals have been audited and moved into resources.
+
+
+## Keeping future upstream updates low-maintenance
+
+The one-time Kotlin migration is unavoidable for strings that are currently hard-coded: Android cannot translate a Kotlin literal through resource qualifiers. After a visible string is moved to a resource, its wording and translations live in XML and do not need Kotlin edits for later translation corrections.
+
+For future upstream updates:
+
+1. Rebase/merge the author's code first; do not translate upstream Kotlin literals inline.
+2. Run `python3 scripts/check_android_localization.py` to find English resource keys that do not yet have Vietnamese counterparts.
+3. Run `python3 scripts/check_android_hardcoded_strings.py --base <upstream-or-target-branch>` to detect newly added UI literals in changed Kotlin files. The check is intentionally scoped to newly added lines so existing untranslated legacy strings can be migrated incrementally without blocking every build.
+4. Add new resource keys to the English default and Vietnamese files, then replace only the corresponding UI literal with a resource lookup.
+5. Keep the check in CI. A failure means a newly added visible string should be moved to resources; it does not mean every Kotlin string is user-facing.
+
+This does not make all localization independent of Kotlin: a brand-new UI element still needs a resource lookup in code. It does prevent repeated migration of already-localized strings and makes newly introduced hard-coded UI text visible during every upstream update.
