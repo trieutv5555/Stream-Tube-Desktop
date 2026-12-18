@@ -4,7 +4,7 @@
     <string name="account_code_expired">The code expired.</string>
     <string name="account_code_instruction">On your phone or computer, go to youtube.com/activate, sign in, and enter this code:</string>
     <string name="account_code_label">Code</string>
-    <string name="account_connect_failed">Couldn&apos;t connect</string>
+    <string name="account_connect_failed">Couldn't connect</string>
     <string name="account_connected_as">Connected as %1$s</string>
     <string name="account_connecting">Connecting your account…</string>
     <string name="account_copy_code">Copy code</string>
@@ -12,7 +12,7 @@
     <string name="account_google_session_removed">Google session removed</string>
     <string name="account_not_signed_in">Not signed in</string>
     <string name="account_open_activate">Open youtube.com/activate</string>
-    <string name="account_privacy_note">You type your password only on Google&apos;s own page; Stream Tube never sees it. What it keeps is encrypted with this device&apos;s hardware key store, is never backed up or shared, and is only sent to YouTube and Google over HTTPS. Signing out revokes it.</string>
+    <string name="account_privacy_note">You type your password only on Google's own page; Stream Tube never sees it. What it keeps is encrypted with this device's hardware key store, is never backed up or shared, and is only sent to YouTube and Google over HTTPS. Signing out revokes it.</string>
     <string name="account_sign_in_code">Sign in with a code</string>
     <string name="account_sign_in_description">Sign in to like and dislike, subscribe, comment and reply, and get your own recommendations.</string>
     <string name="account_sign_in_google">Sign in with Google</string>
@@ -71,12 +71,12 @@
     <string name="channel_about">About</string>
     <string name="channel_block">Block channel</string>
     <string name="channel_blocked_feed_message">%1$s is blocked. Unblock it in Settings › Feed &amp; content.</string>
-    <string name="channel_blocked_message">Videos from %1$s won&apos;t be shown</string>
+    <string name="channel_blocked_message">Videos from %1$s won't be shown</string>
     <string name="channel_blocked_notice">You blocked this channel. Its videos are hidden from your feeds.</string>
     <string name="channel_community">Community</string>
     <string name="channel_copy_rss">Copy RSS feed link</string>
     <string name="channel_description">Description</string>
-    <string name="channel_dont_recommend">Don&apos;t recommend channel</string>
+    <string name="channel_dont_recommend">Don't recommend channel</string>
     <string name="channel_go_to">Go to channel</string>
     <string name="channel_more_info">More info</string>
     <string name="channel_no_content_yet">This channel has no content yet.</string>
@@ -141,7 +141,7 @@
     <string name="download_notification_progress">Downloading • %1$d%%</string>
     <string name="download_open_with">Open with…</string>
     <string name="download_progress_of">%1$s of %2$s</string>
-    <string name="download_quality_fallback">If a quality isn&apos;t available, the closest lower one is used.</string>
+    <string name="download_quality_fallback">If a quality isn't available, the closest lower one is used.</string>
     <string name="download_removed_message">%1$s will be removed from this device.</string>
     <string name="download_share_file">Share file</string>
     <string name="download_started">Download started</string>
@@ -353,7 +353,7 @@
     <string name="shorts_dislike">Dislike</string>
     <string name="shorts_empty">No Shorts</string>
     <string name="shorts_like">Like</string>
-    <string name="shorts_load_failed">Couldn&apos;t load Shorts right now.</string>
+    <string name="shorts_load_failed">Couldn't load Shorts right now.</string>
     <string name="shorts_title">Shorts</string>
     <string name="subscriptions_empty_message">Subscribe to channels to see their latest videos here, or import your subscriptions from YouTube, NewPipe or FreeTube.</string>
     <string name="subscriptions_empty_title">No subscriptions yet</string>
@@ -366,7 +366,7 @@
     <string name="video_remove_from_playlist">Remove from playlist</string>
     <string name="video_remove_liked">Remove from Liked videos</string>
     <string name="video_remove_watch_later">Remove from Watch later</string>
-    <string name="video_removed_from_feed">Video removed. You won&apos;t see it in your feeds again.</string>
+    <string name="video_removed_from_feed">Video removed. You won't see it in your feeds again.</string>
     <string name="video_save_to_playlist">Save to playlist</string>
     <string name="watch_chapters">Chapters</string>
     <string name="watch_comments">Comments</string>
