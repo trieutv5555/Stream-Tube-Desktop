@@ -112,7 +112,6 @@
     <string name="subscriptions_import">Nhập kênh đăng ký</string>
     <string name="subscriptions_nothing_new">Chưa có video mới</string>
     <string name="subscriptions_pull_to_refresh">Kéo xuống để kiểm tra video mới.</string>
-    <string name="action_search">Tìm kiếm</string>
     <string name="action_share">Chia sẻ</string>
     <string name="action_open_in_browser">Mở bằng trình duyệt</string>
     <string name="channel_copy_rss">Sao chép liên kết RSS</string>

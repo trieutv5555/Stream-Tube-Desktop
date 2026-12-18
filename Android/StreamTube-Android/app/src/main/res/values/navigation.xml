@@ -112,7 +112,6 @@
     <string name="subscriptions_import">Import subscriptions</string>
     <string name="subscriptions_nothing_new">Nothing new</string>
     <string name="subscriptions_pull_to_refresh">Pull down to check for new videos.</string>
-    <string name="action_search">Search</string>
     <string name="action_share">Share</string>
     <string name="action_open_in_browser">Open in browser</string>
     <string name="channel_copy_rss">Copy RSS feed link</string>
