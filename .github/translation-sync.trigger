@@ -1,0 +1,2 @@
+# Change this line and commit to trigger the GitHub translation sync workflow.
+last-request: initial

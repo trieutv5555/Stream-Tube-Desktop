@@ -1,7 +1,11 @@
 name: Sync Android translations
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - feature/android-vietnamese-localization
+    paths:
+      - ".github/translation-sync.trigger"
 
 permissions:
   contents: write
