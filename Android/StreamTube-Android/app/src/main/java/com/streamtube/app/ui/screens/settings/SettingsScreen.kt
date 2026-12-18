@@ -508,7 +508,7 @@ private fun AboutHeader() {
     Column(Modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         AppLogo()
         Spacer(Modifier.height(10.dp))
-        Text(stringResource(R.string.settings_extra_021), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(R.string.settings_extra_021, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(4.dp))
         Text(stringResource(R.string.settings_extra_022), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
@@ -523,14 +523,14 @@ private fun UpdateStatusRow(e: SettingsEnv) {
 @Composable
 internal fun UpdateStatusRow(state: com.streamtube.app.data.update.UpdateState, onCheck: () -> Unit, onUpdate: () -> Unit) {
     val idleText = stringResource(R.string.settings_extra_023)
-    val currentText = stringResource(R.string.settings_extra_024)
+    val currentText = stringResource(R.string.settings_extra_024, BuildConfig.VERSION_NAME)
     val subtitle = when (val st = state) {
         com.streamtube.app.data.update.UpdateState.Idle -> idleText
         com.streamtube.app.data.update.UpdateState.Checking -> stringResource(R.string.settings_extra_025)
         com.streamtube.app.data.update.UpdateState.UpToDate -> currentText
-        is com.streamtube.app.data.update.UpdateState.Available -> stringResource(R.string.settings_extra_026)
-        is com.streamtube.app.data.update.UpdateState.Downloading -> stringResource(R.string.settings_extra_027)
-        is com.streamtube.app.data.update.UpdateState.ReadyToInstall -> stringResource(R.string.settings_extra_028)
+        is com.streamtube.app.data.update.UpdateState.Available -> stringResource(R.string.settings_extra_026, st.release.version)
+        is com.streamtube.app.data.update.UpdateState.Downloading -> stringResource(R.string.settings_extra_027, (st.progress * 100).toInt())
+        is com.streamtube.app.data.update.UpdateState.ReadyToInstall -> stringResource(R.string.settings_extra_028, st.release.version)
         is com.streamtube.app.data.update.UpdateState.Error -> st.message
     }
     val measurer = rememberTextMeasurer()
@@ -618,7 +618,7 @@ private fun BlockedKeywords(s: AppSettings, e: SettingsEnv) {
             s.blockedKeywords.sorted().forEach { k ->
                 InputChip(
                     selected = false, onClick = { e.set(K.blockedKeywords, s.blockedKeywords - k) }, label = { Text(k) },
-                    trailingIcon = { Icon(Icons.Outlined.Close, stringResource(R.string.settings_extra_035), Modifier.size(16.dp)) },
+                    trailingIcon = { Icon(Icons.Outlined.Close, stringResource(R.string.settings_extra_035, k), Modifier.size(16.dp)) },
                 )
             }
         }
@@ -698,7 +698,7 @@ fun SettingsScreen(category: String?) {
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) scope.launch {
             busy = e.context.getString(R.string.settings_extra_047)
-            val msg = runCatching { importSubscriptions(c, context, uri) }.getOrElse { e.context.getString(R.string.settings_extra_048) }
+            val msg = runCatching { importSubscriptions(c, context, uri) }.getOrElse { context.getString(R.string.settings_extra_048, it.message ?: it::class.java.simpleName) }
             busy = null
             actions.toast(msg)
         }
@@ -708,10 +708,10 @@ fun SettingsScreen(category: String?) {
             busy = e.context.getString(R.string.settings_extra_049)
             val msg = runCatching {
                 val text = readText(context, uri)
-                if (SubscriptionFormats.detect(text) != SubscriptionFormats.Format.StreamTube) error(e.context.getString(R.string.settings_extra_050))
+                if (SubscriptionFormats.detect(text) != SubscriptionFormats.Format.StreamTube) error(context.getString(R.string.settings_extra_050))
                 val r = FullBackup.restore(text, c.db, c.settings)
-                e.context.getString(R.string.settings_extra_051)
-            }.getOrElse { e.context.getString(R.string.settings_extra_052) }
+                context.getString(R.string.settings_extra_051, r.subscriptions, r.history, r.playlists)
+            }.getOrElse { context.getString(R.string.settings_extra_052, it.message ?: it::class.java.simpleName) }
             busy = null
             actions.toast(msg)
         }
@@ -732,8 +732,8 @@ fun SettingsScreen(category: String?) {
                 withContext(Dispatchers.IO) {
                     context.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(text.toByteArray()) }
                 }
-                if (kind == ExportKind.Full) e.context.getString(R.string.settings_extra_054) else e.context.getString(R.string.settings_extra_055)
-            }.getOrElse { e.context.getString(R.string.settings_extra_056) }
+                if (kind == ExportKind.Full) context.getString(R.string.settings_extra_054) else context.getString(R.string.settings_extra_055, subs.size)
+            }.getOrElse { context.getString(R.string.settings_extra_056, it.message ?: it::class.java.simpleName) }
             busy = null
             actions.toast(msg)
         }
@@ -851,12 +851,12 @@ private suspend fun readText(context: Context, uri: Uri): String = withContext(D
 /** Imports subscriptions from any supported file; a full backup restores just its subscriptions. */
 suspend fun importSubscriptions(c: AppContainer, context: Context, uri: Uri): String {
     val text = readText(context, uri)
-    val format = SubscriptionFormats.detect(text) ?: error(e.context.getString(R.string.settings_extra_057))
+    val format = SubscriptionFormats.detect(text) ?: error(context.getString(R.string.settings_extra_057))
     val subs = withContext(Dispatchers.Default) { SubscriptionFormats.parse(text, format) }
-    if (subs.isEmpty()) return e.context.getString(R.string.settings_extra_058)
+    if (subs.isEmpty()) return context.getString(R.string.settings_extra_058, format.label)
     val added = c.library.importSubscriptions(subs)
     if (added > 0) c.scope.launch { runCatching { c.feed.refresh() } }
-    return e.context.getString(R.string.settings_extra_059)
+    return context.getString(R.string.settings_extra_059, added, subs.size, format.label)
 }
 
 
