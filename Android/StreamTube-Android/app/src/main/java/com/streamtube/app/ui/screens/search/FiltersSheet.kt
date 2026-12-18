@@ -40,6 +40,10 @@ private val DURATION_VALUES = listOf(0, 1, 3, 2)
 @Composable
 fun FiltersSheet(current: SearchFilters, onDismiss: () -> Unit, onApply: (SearchFilters) -> Unit) {
     var f by remember { mutableStateOf(current) }
+    val sorts = listOf(stringResource(R.string.ui_filter_relevance), stringResource(R.string.ui_filter_rating), stringResource(R.string.ui_filter_upload_date), stringResource(R.string.ui_filter_view_count))
+    val dates = listOf(stringResource(R.string.ui_filter_any_time), stringResource(R.string.ui_filter_last_hour), stringResource(R.string.ui_filter_today), stringResource(R.string.ui_filter_this_week), stringResource(R.string.ui_filter_this_month), stringResource(R.string.ui_filter_this_year))
+    val types = listOf(stringResource(R.string.ui_filter_all), stringResource(R.string.ui_filter_video), stringResource(R.string.ui_filter_channel), stringResource(R.string.ui_filter_playlist), stringResource(R.string.ui_filter_movie))
+    val durations = listOf(stringResource(R.string.ui_filter_any), stringResource(R.string.ui_filter_under_4_minutes), stringResource(R.string.ui_filter_4_to_20_minutes), stringResource(R.string.ui_filter_over_20_minutes))
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = 20.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
