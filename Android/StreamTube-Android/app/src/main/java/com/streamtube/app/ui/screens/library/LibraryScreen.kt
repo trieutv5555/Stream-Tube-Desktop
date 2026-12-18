@@ -44,6 +44,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
@@ -109,7 +110,7 @@ fun LibraryScreen() {
         LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = 24.dp)) {
             item(key = "account") { AccountHeader(account) { actions.openAccount() } }
             item(key = "history") {
-                SectionHeader("History", action = "View all", onAction = { actions.openHistory() })
+                SectionHeader(stringResource(R.string.lib_history), action = stringResource(R.string.lib_view_all), onAction = { actions.openHistory() })
                 val list = history.orEmpty().take(20)
                 when {
                     history == null -> Spacer(Modifier.height(120.dp))
@@ -144,7 +145,7 @@ fun LibraryScreen() {
                 Spacer(Modifier.height(8.dp))
             }
             item(key = "playlists-header") {
-                SectionHeader("Playlists", action = "New", onAction = { creating = true })
+                SectionHeader(stringResource(R.string.lib_playlists), action = stringResource(R.string.lib_new), onAction = { creating = true })
             }
             item(key = "playlists") {
                 LazyRow(state = playlistRow, contentPadding = PaddingValues(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -156,12 +157,12 @@ fun LibraryScreen() {
             }
             item(key = "links") {
                 Column {
-                    LibraryLink(Icons.Outlined.History, "History", null) { actions.openHistory() }
-                    LibraryLink(Icons.Outlined.WatchLater, "Watch later", playlists.firstOrNull { it.id == AppDatabase.WATCH_LATER }?.count?.let { "$it videos" }) { actions.openLocalPlaylist(AppDatabase.WATCH_LATER) }
-                    LibraryLink(Icons.Outlined.ThumbUp, "Liked videos", playlists.firstOrNull { it.id == AppDatabase.LIKED }?.count?.let { "$it videos" }) { actions.openLocalPlaylist(AppDatabase.LIKED) }
-                    LibraryLink(Icons.Outlined.Download, "Downloads", downloads.size.takeIf { it > 0 }?.let { "$it ${if (it == 1) "file" else "files"}" }) { actions.openDownloads() }
-                    LibraryLink(Icons.Outlined.Subscriptions, "Subscriptions", subs.size.takeIf { it > 0 }?.let { "$it channels" }) { actions.openSubscriptionsManager() }
-                    LibraryLink(Icons.Outlined.Settings, "Settings", null) { actions.openSettings() }
+                    LibraryLink(Icons.Outlined.History, stringResource(R.string.lib_history), null) { actions.openHistory() }
+                    LibraryLink(Icons.Outlined.WatchLater, stringResource(R.string.lib_watch_later), playlists.firstOrNull { it.id == AppDatabase.WATCH_LATER }?.count?.let { "$it videos" }) { actions.openLocalPlaylist(AppDatabase.WATCH_LATER) }
+                    LibraryLink(Icons.Outlined.ThumbUp, stringResource(R.string.lib_liked_videos), playlists.firstOrNull { it.id == AppDatabase.LIKED }?.count?.let { "$it videos" }) { actions.openLocalPlaylist(AppDatabase.LIKED) }
+                    LibraryLink(Icons.Outlined.Download, stringResource(R.string.ui_downloads_title), downloads.size.takeIf { it > 0 }?.let { "$it ${if (it == 1) "file" else "files"}" }) { actions.openDownloads() }
+                    LibraryLink(Icons.Outlined.Subscriptions, stringResource(R.string.nav_subs), subs.size.takeIf { it > 0 }?.let { "$it channels" }) { actions.openSubscriptionsManager() }
+                    LibraryLink(Icons.Outlined.Settings, stringResource(R.string.settings_001), null) { actions.openSettings() }
                 }
             }
         }
@@ -229,7 +230,7 @@ private fun NewPlaylistTile(onClick: () -> Unit) {
             contentAlignment = Alignment.Center,
         ) { Icon(Icons.Outlined.Add, null, Modifier.size(32.dp)) }
         Spacer(Modifier.height(6.dp))
-        Text("New playlist", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+        Text(stringResource(R.string.lib_new_playlist), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
     }
 }
 
