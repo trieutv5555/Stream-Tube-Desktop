@@ -173,4 +173,5 @@
     <string name="comments_sort_top">Hàng đầu</string>
     <string name="comments_sort_newest">Mới nhất</string>
     <string name="comments_sort_timed">Theo thời điểm</string>
+    <string name="playlist_video_count">%1$d video</string>
 </resources>
