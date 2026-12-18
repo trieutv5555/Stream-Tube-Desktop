@@ -6,6 +6,7 @@ name: Android release
 on:
   push:
     tags: ["android-v*"]
+  workflow_dispatch:
 
 permissions:
   contents: read
