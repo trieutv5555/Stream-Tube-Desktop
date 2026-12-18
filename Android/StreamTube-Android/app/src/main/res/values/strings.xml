@@ -70,7 +70,7 @@
     <string name="app_name">Stream Tube</string>
     <string name="channel_about">About</string>
     <string name="channel_block">Block channel</string>
-    <string name="channel_blocked_feed_message">%1$s is blocked. Unblock it in Settings › Feed & content.</string>
+    <string name="channel_blocked_feed_message">%1$s is blocked. Unblock it in Settings › Feed &amp; content.</string>
     <string name="channel_blocked_message">Videos from %1$s won&apos;t be shown</string>
     <string name="channel_blocked_notice">You blocked this channel. Its videos are hidden from your feeds.</string>
     <string name="channel_community">Community</string>
