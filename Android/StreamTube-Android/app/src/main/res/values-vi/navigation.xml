@@ -227,4 +227,24 @@
     <string name="action_subscribe">Đăng ký</string>
     <string name="action_subscribed">Đã đăng ký</string>
     <string name="playlist_mix">Bản phối</string>
+    <string name="video_remove_liked">Xóa khỏi Video đã thích</string>
+    <string name="video_remove_watch_later">Xóa khỏi Xem sau</string>
+    <string name="video_remove_from_playlist">Xóa khỏi danh sách phát</string>
+    <string name="action_removed">Đã xóa</string>
+    <string name="queue_play_next">Phát tiếp theo trong hàng đợi</string>
+    <string name="queue_add">Thêm vào hàng đợi</string>
+    <string name="queue_playing_next">Sẽ phát tiếp theo</string>
+    <string name="queue_added">Đã thêm vào hàng đợi</string>
+    <string name="player_play_as_audio">Phát dưới dạng âm thanh</string>
+    <string name="watch_later_save">Lưu vào Xem sau</string>
+    <string name="watch_later_saved">Đã lưu vào Xem sau</string>
+    <string name="watch_later_removed">Đã xóa khỏi Xem sau</string>
+    <string name="video_save_to_playlist">Lưu vào danh sách phát</string>
+    <string name="video_not_interested">Không quan tâm</string>
+    <string name="video_removed_from_feed">Đã ẩn video. Video này sẽ không xuất hiện trong bảng tin của bạn nữa.</string>
+    <string name="channel_go_to">Mở kênh</string>
+    <string name="channel_dont_recommend">Không đề xuất kênh này</string>
+    <string name="channel_blocked_feed_message">Đã chặn %1$s. Bạn có thể bỏ chặn trong Cài đặt › Bảng tin và nội dung.</string>
+    <string name="history_remove_video">Xóa khỏi lịch sử xem</string>
+    <string name="history_removed_video">Đã xóa khỏi lịch sử xem</string>
 </resources>

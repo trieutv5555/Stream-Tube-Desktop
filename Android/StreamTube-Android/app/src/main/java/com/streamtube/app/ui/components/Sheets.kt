@@ -87,12 +87,12 @@ fun VideoMenuSheet(
             if (playlistId != null) {
                 val liked = playlistId == com.streamtube.app.data.db.AppDatabase.LIKED
                 val watchLater = playlistId == com.streamtube.app.data.db.AppDatabase.WATCH_LATER
-                val label = when { liked -> "Remove from Liked videos"; watchLater -> "Remove from Watch later"; else -> "Remove from playlist" }
+                val label = when { liked -> stringResource(R.string.video_remove_liked); watchLater -> stringResource(R.string.video_remove_watch_later); else -> stringResource(R.string.video_remove_from_playlist) }
                 MenuItem(Icons.Outlined.Delete, label) {
                     c.scope.launch {
                         val msg = if (liked) c.engagement.rate(video, com.streamtube.app.data.Rating.None)
                         else { c.library.removeFromPlaylist(playlistId, video.id); null }
-                        actions.toast(msg ?: "Removed", if (msg == null) "Undo" else null) {
+                        actions.toast(msg ?: c.context.getString(R.string.action_removed), if (msg == null) c.context.getString(R.string.action_undo) else null) {
                             c.scope.launch {
                                 if (liked) c.engagement.rate(video, com.streamtube.app.data.Rating.Liked)
                                 else c.library.addToPlaylist(playlistId, video)
@@ -103,47 +103,47 @@ fun VideoMenuSheet(
                 }
             }
             if (playing) {
-                MenuItem(Icons.AutoMirrored.Outlined.QueueMusic, "Play next in queue") { c.player.addToQueue(video, next = true); actions.toast("Playing next"); onDismiss() }
-                MenuItem(Icons.AutoMirrored.Outlined.PlaylistPlay, "Add to queue") { c.player.addToQueue(video, next = false); actions.toast("Added to queue"); onDismiss() }
+                MenuItem(Icons.AutoMirrored.Outlined.QueueMusic, stringResource(R.string.queue_play_next)) { c.player.addToQueue(video, next = true); actions.toast(c.context.getString(R.string.queue_playing_next)); onDismiss() }
+                MenuItem(Icons.AutoMirrored.Outlined.PlaylistPlay, stringResource(R.string.queue_add)) { c.player.addToQueue(video, next = false); actions.toast(c.context.getString(R.string.queue_added)); onDismiss() }
             }
-            MenuItem(Icons.Outlined.Headphones, "Play as audio") {
+            MenuItem(Icons.Outlined.Headphones, stringResource(R.string.player_play_as_audio)) {
                 actions.playVideo(video)
                 c.player.setAudioOnly(true)
                 onDismiss()
             }
-            MenuItem(Icons.Outlined.WatchLater, "Save to Watch later") {
+            MenuItem(Icons.Outlined.WatchLater, stringResource(R.string.watch_later_save)) {
                 c.scope.launch {
                     val added = c.library.toggleWatchLater(video)
-                    actions.toast(if (added) "Saved to Watch later" else "Removed from Watch later")
+                    actions.toast(c.context.getString(if (added) R.string.watch_later_saved else R.string.watch_later_removed))
                 }
                 onDismiss()
             }
-            MenuItem(Icons.AutoMirrored.Outlined.PlaylistAdd, "Save to playlist") { onDismiss(); onSave() }
-            if (!video.isLive) MenuItem(Icons.Outlined.Download, "Download") { onDismiss(); onDownload() }
-            MenuItem(Icons.Outlined.Share, "Share") { actions.share(video.title, video.url); onDismiss() }
-            if (!fromHistory) MenuItem(Icons.Outlined.NotInterested, "Not interested") {
+            MenuItem(Icons.AutoMirrored.Outlined.PlaylistAdd, stringResource(R.string.video_save_to_playlist)) { onDismiss(); onSave() }
+            if (!video.isLive) MenuItem(Icons.Outlined.Download, stringResource(R.string.action_download)) { onDismiss(); onDownload() }
+            MenuItem(Icons.Outlined.Share, stringResource(R.string.action_share)) { actions.share(video.title, video.url); onDismiss() }
+            if (!fromHistory) MenuItem(Icons.Outlined.NotInterested, stringResource(R.string.video_not_interested)) {
                 val id = video.id
                 c.scope.launch {
                     c.settings.edit { it[com.streamtube.app.data.prefs.K.notInterested] = (it[com.streamtube.app.data.prefs.K.notInterested] ?: emptySet()) + id }
-                    actions.toast("Video removed. You won't see it in your feeds again.", "Undo") {
+                    actions.toast(c.context.getString(R.string.video_removed_from_feed), c.context.getString(R.string.action_undo)) {
                         c.scope.launch { c.settings.edit { it[com.streamtube.app.data.prefs.K.notInterested] = (it[com.streamtube.app.data.prefs.K.notInterested] ?: emptySet()) - id } }
                     }
                 }
                 onDismiss()
             }
             if (video.channelUrl.isNotBlank()) {
-                MenuItem(Icons.Outlined.Person, "Go to channel") { actions.openChannel(video.channelUrl, video.channelName); onDismiss() }
-                MenuItem(Icons.Outlined.Block, "Don't recommend channel") {
+                MenuItem(Icons.Outlined.Person, stringResource(R.string.channel_go_to)) { actions.openChannel(video.channelUrl, video.channelName); onDismiss() }
+                MenuItem(Icons.Outlined.Block, stringResource(R.string.channel_dont_recommend)) {
                     c.scope.launch { c.library.block(video.channelUrl, video.channelName) }
-                    actions.toast("${video.channelName} is blocked. Unblock it in Settings › Feed & content.")
+                    actions.toast(c.context.getString(R.string.channel_blocked_feed_message, video.channelName))
                     onDismiss()
                 }
             }
-            if (fromHistory) MenuItem(Icons.Outlined.Delete, "Remove from watch history") {
+            if (fromHistory) MenuItem(Icons.Outlined.Delete, stringResource(R.string.history_remove_video)) {
                 c.scope.launch {
                     val entry = c.db.history().get(video.id)
                     c.library.removeFromHistory(video.id)
-                    if (entry != null) actions.toast("Removed from watch history", "Undo") { c.scope.launch { c.db.history().upsert(entry) } }
+                    if (entry != null) actions.toast(c.context.getString(R.string.history_removed_video), c.context.getString(R.string.action_undo)) { c.scope.launch { c.db.history().upsert(entry) } }
                 }
                 onDismiss()
             }
@@ -256,6 +256,6 @@ fun DownloadDialog(video: VideoItem, onDismiss: () -> Unit) {
                 onDismiss()
             }) { Text(stringResource(R.string.action_download)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
     )
 }

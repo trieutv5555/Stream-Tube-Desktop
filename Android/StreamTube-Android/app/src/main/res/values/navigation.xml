@@ -227,4 +227,24 @@
     <string name="action_subscribe">Subscribe</string>
     <string name="action_subscribed">Subscribed</string>
     <string name="playlist_mix">Mix</string>
+    <string name="video_remove_liked">Remove from Liked videos</string>
+    <string name="video_remove_watch_later">Remove from Watch later</string>
+    <string name="video_remove_from_playlist">Remove from playlist</string>
+    <string name="action_removed">Removed</string>
+    <string name="queue_play_next">Play next in queue</string>
+    <string name="queue_add">Add to queue</string>
+    <string name="queue_playing_next">Playing next</string>
+    <string name="queue_added">Added to queue</string>
+    <string name="player_play_as_audio">Play as audio</string>
+    <string name="watch_later_save">Save to Watch later</string>
+    <string name="watch_later_saved">Saved to Watch later</string>
+    <string name="watch_later_removed">Removed from Watch later</string>
+    <string name="video_save_to_playlist">Save to playlist</string>
+    <string name="video_not_interested">Not interested</string>
+    <string name="video_removed_from_feed">Video removed. You won&apos;t see it in your feeds again.</string>
+    <string name="channel_go_to">Go to channel</string>
+    <string name="channel_dont_recommend">Don&apos;t recommend channel</string>
+    <string name="channel_blocked_feed_message">%1$s is blocked. Unblock it in Settings › Feed & content.</string>
+    <string name="history_remove_video">Remove from watch history</string>
+    <string name="history_removed_video">Removed from watch history</string>
 </resources>
