@@ -63,4 +63,23 @@
     <string name="action_copy_text">Sao chép văn bản</string>
     <string name="toast_copied">Đã sao chép</string>
     <string name="action_go_to_channel">Mở kênh</string>
+    <string name="channel_no_home_title">Chưa có trang chủ</string>
+    <string name="channel_no_home_message">Kênh này chưa thiết lập trang chủ. Bạn có thể xem video trong thẻ Video.</string>
+    <string name="channel_sections_count">%1$d mục</string>
+    <string name="channel_show_carousels">Hiển thị dạng băng chuyền</string>
+    <string name="channel_show_list">Hiển thị dạng danh sách</string>
+    <string name="action_share">Chia sẻ</string>
+    <string name="action_download">Tải xuống</string>
+    <string name="action_save">Lưu</string>
+    <string name="watch_later_saved">Đã lưu</string>
+    <string name="watch_later">Xem sau</string>
+    <string name="watch_later_saved_toast">Đã lưu vào danh sách Xem sau</string>
+    <string name="watch_later_removed_toast">Đã xóa khỏi danh sách Xem sau</string>
+    <string name="player_audio_only_on">Chỉ phát âm thanh: bật</string>
+    <string name="player_audio_only">Chỉ phát âm thanh</string>
+    <string name="action_remove_like">Bỏ thích</string>
+    <string name="action_remove_dislike">Bỏ không thích</string>
+    <string name="action_close">Đóng</string>
+    <string name="live_chat_title">Trò chuyện trực tiếp</string>
+    <string name="comments_title">Bình luận</string>
 </resources>

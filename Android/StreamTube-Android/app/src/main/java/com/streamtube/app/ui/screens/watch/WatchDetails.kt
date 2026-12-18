@@ -221,17 +221,17 @@ fun WatchDetails(
                         )
                     }
                 }
-                item { ActionPill(Icons.AutoMirrored.Outlined.Reply, "Share", mirrorIcon = true) { actions.share(v.title, v.url) } }
-                if (!v.isLive) item { ActionPill(Icons.Outlined.Download, "Download", onClick = onDownload) }
-                item { ActionPill(Icons.AutoMirrored.Filled.PlaylistAdd, "Save", onClick = onSave) }
+                item { ActionPill(Icons.AutoMirrored.Outlined.Reply, stringResource(R.string.action_share), mirrorIcon = true) { actions.share(v.title, v.url) } }
+                if (!v.isLive) item { ActionPill(Icons.Outlined.Download, stringResource(R.string.action_download), onClick = onDownload) }
+                item { ActionPill(Icons.AutoMirrored.Filled.PlaylistAdd, stringResource(R.string.action_save), onClick = onSave) }
                 item {
-                    ActionPill(if (watchLater) Icons.Filled.WatchLater else Icons.Outlined.WatchLater, if (watchLater) "Saved" else "Watch later") {
-                        actions.toast(if (!watchLater) "Saved to Watch later" else "Removed from Watch later")
+                    ActionPill(if (watchLater) Icons.Filled.WatchLater else Icons.Outlined.WatchLater, if (watchLater) stringResource(R.string.watch_later_saved) else stringResource(R.string.watch_later)) {
+                        actions.toast(if (!watchLater) stringResource(R.string.watch_later_saved_toast) else stringResource(R.string.watch_later_removed_toast))
                         vm.toggleWatchLater(v)
                     }
                 }
                 if (!v.isLive) item {
-                    ActionPill(Icons.Outlined.Headphones, if (state.audioOnly) "Audio only: on" else "Audio only", selected = state.audioOnly) { manager.setAudioOnly(!state.audioOnly) }
+                    ActionPill(Icons.Outlined.Headphones, if (state.audioOnly) stringResource(R.string.player_audio_only_on) else stringResource(R.string.player_audio_only), selected = state.audioOnly) { manager.setAudioOnly(!state.audioOnly) }
                 }
                 if (state.queue.size > 1) item { ActionPill(Icons.AutoMirrored.Outlined.QueueMusic, "Queue ${state.queueIndex + 1}/${state.queue.size}") { onPanel(WatchPanel.Queue) } }
             }
@@ -306,12 +306,12 @@ private fun LikePill(likes: Long, dislikes: Long, percentage: Boolean, rating: R
     val shownLikes = if (likes >= 0) likes + (if (liked) 1 else 0) else -1
     Row(Modifier.height(PillHeight).clip(RoundedCornerShape(PillHeight / 2)).background(extra.chip), verticalAlignment = Alignment.CenterVertically) {
         Row(Modifier.fillMaxHeight().clickable(role = Role.Button, onClick = onLike).padding(start = 14.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(if (liked) Icons.Filled.ThumbUp else Icons.Outlined.ThumbUp, if (liked) "Remove like" else "Like", Modifier.size(20.dp).scale(likeScale.value))
+            Icon(if (liked) Icons.Filled.ThumbUp else Icons.Outlined.ThumbUp, if (liked) stringResource(R.string.action_remove_like) else stringResource(R.string.action_like), Modifier.size(20.dp).scale(likeScale.value))
             if (shownLikes >= 0) { Spacer(Modifier.width(6.dp)); Text(Format.compact(shownLikes), style = MaterialTheme.typography.labelLarge) }
         }
         Box(Modifier.width(1.dp).height(20.dp).background(extra.divider))
         Row(Modifier.fillMaxHeight().clickable(role = Role.Button, onClick = onDislike).padding(start = 12.dp, end = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(if (disliked) Icons.Filled.ThumbDown else Icons.Outlined.ThumbDown, if (disliked) "Remove dislike" else "Dislike", Modifier.size(20.dp).scale(dislikeScale.value))
+            Icon(if (disliked) Icons.Filled.ThumbDown else Icons.Outlined.ThumbDown, if (disliked) stringResource(R.string.action_remove_dislike) else stringResource(R.string.action_dislike), Modifier.size(20.dp).scale(dislikeScale.value))
             if (dislikes >= 0) {
                 Spacer(Modifier.width(6.dp))
                 val d = dislikes + (if (disliked) 1 else 0)
@@ -428,7 +428,7 @@ fun PanelScaffold(title: String, subtitle: String? = null, onClose: () -> Unit, 
                 Text(title, style = MaterialTheme.typography.titleLarge)
                 if (subtitle != null) { Spacer(Modifier.width(8.dp)); Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 Spacer(Modifier.weight(1f))
-                IconButton(onClick = onClose) { Icon(Icons.Filled.Close, "Close") }
+                IconButton(onClick = onClose) { Icon(Icons.Filled.Close, stringResource(R.string.action_close)) }
             }
         }
         Hairline()

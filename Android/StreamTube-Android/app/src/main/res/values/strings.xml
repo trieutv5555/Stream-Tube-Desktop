@@ -63,4 +63,23 @@
     <string name="action_copy_text">Copy text</string>
     <string name="toast_copied">Copied</string>
     <string name="action_go_to_channel">Go to channel</string>
+    <string name="channel_no_home_title">No Home page</string>
+    <string name="channel_no_home_message">This channel hasn\'t arranged a Home page. Its videos are in the Videos tab.</string>
+    <string name="channel_sections_count">%1$d sections</string>
+    <string name="channel_show_carousels">Show as carousels</string>
+    <string name="channel_show_list">Show as a list</string>
+    <string name="action_share">Share</string>
+    <string name="action_download">Download</string>
+    <string name="action_save">Save</string>
+    <string name="watch_later_saved">Saved</string>
+    <string name="watch_later">Watch later</string>
+    <string name="watch_later_saved_toast">Saved to Watch later</string>
+    <string name="watch_later_removed_toast">Removed from Watch later</string>
+    <string name="player_audio_only_on">Audio only: on</string>
+    <string name="player_audio_only">Audio only</string>
+    <string name="action_remove_like">Remove like</string>
+    <string name="action_remove_dislike">Remove dislike</string>
+    <string name="action_close">Close</string>
+    <string name="live_chat_title">Live chat</string>
+    <string name="comments_title">Comments</string>
 </resources>

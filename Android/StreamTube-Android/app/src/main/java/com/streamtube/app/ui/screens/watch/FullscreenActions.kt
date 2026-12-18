@@ -1,4 +1,6 @@
 package com.streamtube.app.ui.screens.watch
+import androidx.compose.ui.res.stringResource
+import com.streamtube.app.R
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -61,7 +63,7 @@ fun FullscreenActions(vm: WatchViewModel, state: PlayerState, onComments: () -> 
         FsButton(if (liked) Icons.Filled.ThumbUp else Icons.Outlined.ThumbUp, likes?.let { Format.compact(it + if (liked) 1 else 0) } ?: "Like") { vm.toggleLike() }
         FsButton(if (disliked) Icons.Filled.ThumbDown else Icons.Outlined.ThumbDown, votes?.dislikes?.takeIf { it >= 0 }?.let { Format.compact(it + if (disliked) 1 else 0) } ?: "Dislike") { vm.toggleDislike() }
         if (!settings.hideComments) {
-            val label = if (live != null) "Live chat" else comments?.state?.collectAsState()?.value?.countText ?: "Comments"
+            val label = if (live != null) stringResource(R.string.live_chat_title) else comments?.state?.collectAsState()?.value?.countText ?: stringResource(R.string.comments_title)
             FsButton(Icons.AutoMirrored.Outlined.Comment, label, selected = commentsOpen, onClick = onComments)
         }
         FsButton(Icons.AutoMirrored.Outlined.PlaylistAdd, "Save", onClick = onSave)
