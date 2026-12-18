@@ -1,5 +1,8 @@
 package com.streamtube.app.ui.screens.comments
 
+import com.streamtube.app.R
+import androidx.compose.ui.res.stringResource
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -177,7 +180,7 @@ fun CommentsSection(
                 state.error != null && state.items.isEmpty() -> ErrorState(state.error!!, onRetry = { ctrl.load(refresh = true) })
                 state.sort == CommentSort.Timed && progress != null -> TimedList(state, progress, row, listState)
                 state.items.isEmpty() && state.loaded -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("No comments yet. Start the conversation.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(R.string.comments_empty_start), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 else -> LazyColumn(state = listState, contentPadding = PaddingValues(bottom = 16.dp)) {
                     items(state.items, key = { it.id }) { c ->
@@ -223,17 +226,17 @@ fun CommentsSection(
     deleting?.let { c ->
         AlertDialog(
             onDismissRequest = { deleting = null },
-            title = { Text("Delete comment?") },
-            text = { Text("Delete your comment permanently?") },
+            title = { Text(stringResource(R.string.comments_delete_title)) },
+            text = { Text(stringResource(R.string.comments_delete_message)) },
             confirmButton = {
                 TextButton(onClick = {
                     deleting = null
                     scope.launch {
                         try { ctrl.delete(c); actions.toast("Comment deleted") } catch (e: Exception) { actions.toast(describe(e)) }
                     }
-                }) { Text("Delete") }
+                }) { Text(stringResource(R.string.ui_common_delete)) }
             },
-            dismissButton = { TextButton(onClick = { deleting = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { deleting = null }) { Text(stringResource(R.string.ui_common_cancel)) } },
         )
     }
 }
@@ -320,9 +323,9 @@ private fun RepliesBlock(c: WebComment, rs: RepliesUi?, ctrl: CommentsController
                     }
                 }
                 else -> {
-                    if (rs.error != null) TextButton(onClick = { ctrl.loadReplies(c) }) { Text("Couldn't load replies. Retry") }
-                    if (rs.next != null) TextButton(onClick = { ctrl.loadReplies(c) }) { Text("Show more replies", fontWeight = FontWeight.SemiBold) }
-                    if (rs.items.isNotEmpty() && c.repliesToken != null) TextButton(onClick = { ctrl.collapseReplies(c) }) { Icon(Icons.Rounded.KeyboardArrowUp, null); Text("Hide replies") }
+                    if (rs.error != null) TextButton(onClick = { ctrl.loadReplies(c) }) { Text(stringResource(R.string.comments_reply_load_error)) }
+                    if (rs.next != null) TextButton(onClick = { ctrl.loadReplies(c) }) { Text(stringResource(R.string.comments_show_more_replies), fontWeight = FontWeight.SemiBold) }
+                    if (rs.items.isNotEmpty() && c.repliesToken != null) TextButton(onClick = { ctrl.collapseReplies(c) }) { Icon(Icons.Rounded.KeyboardArrowUp, null); Text(stringResource(R.string.comments_hide_replies)) }
                 }
             }
         }
@@ -392,17 +395,17 @@ private fun CommentRow(c: WebComment, row: CommentRowActions, small: Boolean = f
         Box {
             IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, "Comment actions", Modifier.size(18.dp)) }
             DropdownMenu(menu, { menu = false }) {
-                DropdownMenuItem({ Text("Reply") }, leadingIcon = { Icon(Icons.Outlined.ChatBubbleOutline, null) }, onClick = { menu = false; row.onReply(c) })
-                if (mine && c.edit != null) DropdownMenuItem({ Text("Edit") }, leadingIcon = { Icon(Icons.Outlined.Edit, null) }, onClick = { menu = false; row.onEdit(c) })
-                if (mine && c.deleteActions.isNotEmpty()) DropdownMenuItem({ Text("Delete") }, leadingIcon = { Icon(Icons.Outlined.Delete, null) }, onClick = { menu = false; row.onDelete(c) })
-                DropdownMenuItem({ Text("Copy text") }, leadingIcon = { Icon(Icons.Outlined.ContentCopy, null) }, onClick = {
+                DropdownMenuItem({ Text(stringResource(R.string.comments_reply)) }, leadingIcon = { Icon(Icons.Outlined.ChatBubbleOutline, null) }, onClick = { menu = false; row.onReply(c) })
+                if (mine && c.edit != null) DropdownMenuItem({ Text(stringResource(R.string.comments_edit)) }, leadingIcon = { Icon(Icons.Outlined.Edit, null) }, onClick = { menu = false; row.onEdit(c) })
+                if (mine && c.deleteActions.isNotEmpty()) DropdownMenuItem({ Text(stringResource(R.string.ui_common_delete)) }, leadingIcon = { Icon(Icons.Outlined.Delete, null) }, onClick = { menu = false; row.onDelete(c) })
+                DropdownMenuItem({ Text(stringResource(R.string.comments_copy_text)) }, leadingIcon = { Icon(Icons.Outlined.ContentCopy, null) }, onClick = {
                     menu = false
                     (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Comment", c.text))
                     actions.toast("Copied")
                 })
-                if (channelUrl != null) DropdownMenuItem({ Text("Go to channel") }, leadingIcon = { Icon(Icons.Outlined.Person, null) }, onClick = { menu = false; actions.openChannel(channelUrl, c.author) })
+                if (channelUrl != null) DropdownMenuItem({ Text(stringResource(R.string.comments_go_to_channel)) }, leadingIcon = { Icon(Icons.Outlined.Person, null) }, onClick = { menu = false; actions.openChannel(channelUrl, c.author) })
                 if (mine && c.edit == null && c.deleteActions.isEmpty()) {
-                    DropdownMenuItem({ Text("Edit or delete after refreshing", color = MaterialTheme.colorScheme.onSurfaceVariant) }, enabled = false, onClick = {})
+                    DropdownMenuItem({ Text(stringResource(R.string.comments_edit_delete_refresh), color = MaterialTheme.colorScheme.onSurfaceVariant) }, enabled = false, onClick = {})
                 }
             }
         }
@@ -453,7 +456,7 @@ private fun Composer(
                 Box(
                     Modifier.weight(1f).clip(RoundedCornerShape(20.dp)).background(StreamTubeTheme.extra.chip).padding(horizontal = 14.dp, vertical = 10.dp),
                 ) {
-                    if (text.isEmpty()) Text(if (draft is Draft.Reply) "Add a reply…" else "Add a comment…", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+                    if (text.isEmpty()) Text(stringResource(if (draft is Draft.Reply) R.string.comments_add_reply else R.string.comments_add_comment), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
                     BasicTextField(
                         text, { if (it.length <= 10_000) onText(it) },
                         textStyle = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
