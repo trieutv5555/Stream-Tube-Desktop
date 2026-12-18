@@ -38,10 +38,14 @@ object LocaleHelper {
 
     fun wrap(context: Context): Context {
         val tag = languageTag(context)
+        val locale = if (tag.isBlank()) {
+            context.resources.configuration.locales[0]
+        } else {
+            Locale.forLanguageTag(tag)
+        }
+        Locale.setDefault(locale)
         if (tag.isBlank()) return context
 
-        val locale = Locale.forLanguageTag(tag)
-        Locale.setDefault(locale)
         val configuration = Configuration(context.resources.configuration).apply {
             setLocale(locale)
             setLayoutDirection(locale)
