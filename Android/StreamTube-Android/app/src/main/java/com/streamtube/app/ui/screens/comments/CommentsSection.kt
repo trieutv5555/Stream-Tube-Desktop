@@ -167,7 +167,7 @@ fun CommentsSection(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             items(CommentSort.entries.filter { it != CommentSort.Timed || progress != null }) { s ->
-                SortChip(s.label, state.sort == s) { ctrl.setSort(s) }
+                SortChip(stringResource(when (s) { CommentSort.Top -> R.string.comments_sort_top; CommentSort.Newest -> R.string.comments_sort_newest; CommentSort.Timed -> R.string.comments_sort_timed }), state.sort == s) { ctrl.setSort(s) }
             }
         }
         Box(Modifier.weight(1f)) {

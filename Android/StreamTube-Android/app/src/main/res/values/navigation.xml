@@ -170,4 +170,7 @@
     <string name="playlist_save_to_library">Save to library</string>
     <string name="playlist_by_uploader">by %1$s</string>
     <string name="playlist_label">Playlist</string>
+    <string name="comments_sort_top">Top</string>
+    <string name="comments_sort_newest">Newest</string>
+    <string name="comments_sort_timed">Timed</string>
 </resources>

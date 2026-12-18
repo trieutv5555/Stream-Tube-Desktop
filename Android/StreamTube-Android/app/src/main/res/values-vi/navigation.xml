@@ -170,4 +170,7 @@
     <string name="playlist_save_to_library">Lưu vào thư viện</string>
     <string name="playlist_by_uploader">bởi %1$s</string>
     <string name="playlist_label">Danh sách phát</string>
+    <string name="comments_sort_top">Hàng đầu</string>
+    <string name="comments_sort_newest">Mới nhất</string>
+    <string name="comments_sort_timed">Theo thời điểm</string>
 </resources>
