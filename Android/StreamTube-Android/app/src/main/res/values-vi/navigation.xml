@@ -206,4 +206,7 @@
     <string name="live_chat_sign_in">Đăng nhập để trò chuyện</string>
     <string name="live_chat_placeholder">Nhắn tin…</string>
     <string name="action_send">Gửi</string>
+    <string name="player_pause">Tạm dừng</string>
+    <string name="player_play">Phát</string>
+    <string name="player_expand">Mở rộng</string>
 </resources>

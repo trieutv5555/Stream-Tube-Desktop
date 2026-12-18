@@ -206,4 +206,7 @@
     <string name="live_chat_sign_in">Sign in to chat</string>
     <string name="live_chat_placeholder">Chat…</string>
     <string name="action_send">Send</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_play">Play</string>
+    <string name="player_expand">Expand</string>
 </resources>
