@@ -185,4 +185,25 @@
     <string name="player_more_videos">Video khác</string>
     <string name="action_close">Đóng</string>
     <string name="shorts_load_failed">Hiện không thể tải Shorts. Vui lòng thử lại.</string>
+    <string name="channels_sort_az">A–Z</string>
+    <string name="channels_sort_recent">Đăng ký gần đây nhất</string>
+    <string name="channels_sort_oldest">Cũ nhất trước</string>
+    <string name="channels_title">Kênh đã đăng ký</string>
+    <string name="channels_count">%1$d kênh</string>
+    <string name="channels_search_hint">Tìm kênh đã đăng ký</string>
+    <string name="channels_empty">Chưa có kênh đăng ký</string>
+    <string name="channels_import_help">Nhập từ YouTube (Google Takeout), NewPipe, FreeTube hoặc tệp OPML.</string>
+    <string name="channels_unsubscribed">Đã hủy đăng ký %1$s</string>
+    <string name="action_import_export">Nhập hoặc xuất</string>
+    <string name="action_sort">Sắp xếp</string>
+    <string name="action_import">Nhập</string>
+    <string name="action_undo">Hoàn tác</string>
+    <string name="live_chat_title">Trò chuyện trực tiếp</string>
+    <string name="live_chat_disabled">Trò chuyện đã bị tắt trong buổi phát này.</string>
+    <string name="live_chat_waiting">Đang chờ tin nhắn…</string>
+    <string name="live_chat_top">Tin nhắn nổi bật</string>
+    <string name="live_chat_empty">Chưa có tin nhắn</string>
+    <string name="live_chat_sign_in">Đăng nhập để trò chuyện</string>
+    <string name="live_chat_placeholder">Nhắn tin…</string>
+    <string name="action_send">Gửi</string>
 </resources>

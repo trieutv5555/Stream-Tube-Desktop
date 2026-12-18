@@ -40,6 +40,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.streamtube.app.R
 import com.streamtube.app.ui.LocalActions
 import com.streamtube.app.ui.LocalContainer
 import com.streamtube.app.ui.components.Avatar
@@ -59,13 +61,13 @@ fun ChannelsScreen() {
     var sort by rememberSaveable { mutableStateOf(0) }
     var sortMenu by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
-    val sorts = listOf("A–Z", "Most recently subscribed", "Oldest first")
+    val sorts = listOf(stringResource(R.string.channels_sort_az), stringResource(R.string.channels_sort_recent), stringResource(R.string.channels_sort_oldest))
 
     Column(Modifier.fillMaxSize()) {
-        BackTopBar("Subscriptions", subs?.let { "${it.size} channels" }) {
-            IconButton(onClick = { actions.openSettings("backup") }) { Icon(Icons.Outlined.FileUpload, "Import or export") }
+        BackTopBar(stringResource(R.string.channels_title), subs?.let { stringResource(R.string.channels_count, it.size) }) {
+            IconButton(onClick = { actions.openSettings("backup") }) { Icon(Icons.Outlined.FileUpload, stringResource(R.string.action_import_export)) }
             Box {
-                IconButton(onClick = { sortMenu = true }) { Icon(Icons.AutoMirrored.Outlined.Sort, "Sort") }
+                IconButton(onClick = { sortMenu = true }) { Icon(Icons.AutoMirrored.Outlined.Sort, stringResource(R.string.action_sort)) }
                 DropdownMenu(sortMenu, { sortMenu = false }) {
                     sorts.forEachIndexed { i, label ->
                         DropdownMenuItem({ Text(label) }, { sort = i; sortMenu = false }, leadingIcon = { RadioButton(sort == i, null) })
@@ -80,7 +82,7 @@ fun ChannelsScreen() {
             Icon(Icons.Outlined.Search, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.width(10.dp))
             Box(Modifier.weight(1f)) {
-                if (query.isEmpty()) Text("Search subscriptions", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (query.isEmpty()) Text(stringResource(R.string.channels_search_hint), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 BasicTextField(
                     query, { query = it }, singleLine = true,
                     textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
@@ -101,9 +103,9 @@ fun ChannelsScreen() {
         when {
             list == null -> Unit
             list.isEmpty() -> StateMessage(
-                Icons.Outlined.Subscriptions, "No subscriptions",
-                "Import them from YouTube (Google Takeout), NewPipe, FreeTube or an OPML file.",
-                actionLabel = "Import", onAction = { actions.openSettings("backup") },
+                Icons.Outlined.Subscriptions, stringResource(R.string.channels_empty),
+                stringResource(R.string.channels_import_help),
+                actionLabel = stringResource(R.string.action_import), onAction = { actions.openSettings("backup") },
             )
             else -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(vertical = 8.dp)) {
                 items(shown, key = { it.channelUrl }) { s ->
@@ -117,7 +119,7 @@ fun ChannelsScreen() {
                         Spacer(Modifier.width(8.dp))
                         SubscribeButton(true, {
                             scope.launch { c.library.unsubscribe(s.channelUrl) }
-                            actions.toast("Unsubscribed from ${s.name}", "Undo") {
+                            actions.toast(c.context.getString(R.string.channels_unsubscribed, s.name), c.context.getString(R.string.action_undo)) {
                                 scope.launch { c.db.subscriptions().upsert(s) }
                             }
                         }, compact = true)
