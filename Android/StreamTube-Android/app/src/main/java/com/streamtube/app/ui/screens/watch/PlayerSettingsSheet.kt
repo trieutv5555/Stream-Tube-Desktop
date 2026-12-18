@@ -104,18 +104,18 @@ fun PlayerSettingsSheet(
                         }
                         if (state.audioTracks.size > 1) MenuRow(Icons.AutoMirrored.Outlined.VolumeUp, stringResource(R.string.player_audio_track), state.audioTracks.firstOrNull { it.id == state.selectedAudio }?.label ?: stringResource(R.string.player_default), isLandscape) { page = Page.Audio }
                         ToggleRow(Icons.Outlined.Loop, stringResource(R.string.player_loop_video), state.loop, isLandscape) { manager.setLoop(it) }
-                        if (state.current?.isLive != true) ToggleRow(Icons.Outlined.Headphones, "Audio only", state.audioOnly, isLandscape) { manager.setAudioOnly(it); onDismiss() }
+                        if (state.current?.isLive != true) ToggleRow(Icons.Outlined.Headphones, stringResource(R.string.player_audio_only), state.audioOnly, isLandscape) { manager.setAudioOnly(it); onDismiss() }
                         ToggleRow(Icons.Outlined.AspectRatio, stringResource(R.string.player_zoom_to_fill), zoom, isLandscape) { onZoom(it) }
                         MenuRow(Icons.Outlined.Bedtime, stringResource(R.string.player_sleep_timer), when {
                             state.sleepAtEnd -> stringResource(R.string.player_end_of_video)
-                            state.sleepAt > 0 -> "${((state.sleepAt - System.currentTimeMillis()) / 60_000 + 1)} min left"
-                            else -> "Off"
+                            state.sleepAt > 0 -> stringResource(R.string.player_minutes_left, ((state.sleepAt - System.currentTimeMillis()) / 60_000 + 1))
+                            else -> stringResource(R.string.player_off)
                         }, isLandscape) { page = Page.Sleep }
                         ToggleRow(Icons.Outlined.Info, stringResource(R.string.player_stats_for_nerds), showStats, isLandscape) { onStats(it); onDismiss() }
                     }
                     Page.Quality -> {
-                        Header("Quality", isLandscape) { page = Page.Main }
-                        Choice("Auto", stringResource(R.string.player_auto_description), state.selectedQuality == 0, isLandscape) { manager.applyQuality(0); onDismiss() }
+                        Header(stringResource(R.string.player_quality), isLandscape) { page = Page.Main }
+                        Choice(stringResource(R.string.player_auto), stringResource(R.string.player_auto_description), state.selectedQuality == 0, isLandscape) { manager.applyQuality(0); onDismiss() }
                         state.qualities.forEach { q ->
                             Choice(q.label, if (q.height >= 2160) "4K" else if (q.height >= 1440) "HD" else if (q.height >= 720) "HD" else null, state.selectedQuality == q.height, isLandscape) {
                                 manager.applyQuality(q.height); onDismiss()
@@ -123,28 +123,28 @@ fun PlayerSettingsSheet(
                         }
                     }
                     Page.Speed -> {
-                        Header("Playback speed", isLandscape) { page = Page.Main }
+                        Header(stringResource(R.string.player_playback_speed), isLandscape) { page = Page.Main }
                         var custom by remember { mutableFloatStateOf(state.speed) }
                         Column(Modifier.padding(horizontal = 24.dp, vertical = 8.dp)) {
                             Text(Format.speed(custom), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.align(Alignment.CenterHorizontally))
                             Slider(value = custom, onValueChange = { custom = (Math.round(it * 20) / 20f) }, valueRange = 0.25f..4f, onValueChangeFinished = { manager.setSpeed(custom) })
                         }
                         listOf(0.25f, 0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f, 3f).forEach { s ->
-                            Choice(if (s == 1f) "Normal" else Format.speed(s), null, state.speed == s, isLandscape) { manager.setSpeed(s); onDismiss() }
+                            Choice(if (s == 1f) stringResource(R.string.player_normal) else Format.speed(s), null, state.speed == s, isLandscape) { manager.setSpeed(s); onDismiss() }
                         }
                     }
                     Page.Captions -> {
-                        Header("Captions", isLandscape) { page = Page.Main }
-                        Choice("Off", null, state.selectedCaption == null, isLandscape) { manager.selectCaption(null); onDismiss() }
+                        Header(stringResource(R.string.player_captions), isLandscape) { page = Page.Main }
+                        Choice(stringResource(R.string.player_off), null, state.selectedCaption == null, isLandscape) { manager.selectCaption(null); onDismiss() }
                         state.captions.forEach { c -> Choice(c.label, null, state.selectedCaption == c.id, isLandscape) { manager.selectCaption(c.id); onDismiss() } }
                     }
                     Page.Audio -> {
-                        Header("Audio track", isLandscape) { page = Page.Main }
+                        Header(stringResource(R.string.player_audio_track), isLandscape) { page = Page.Main }
                         state.audioTracks.forEach { a -> Choice(a.label, null, state.selectedAudio == a.id, isLandscape) { manager.selectAudio(a.id); onDismiss() } }
                     }
                     Page.Sleep -> {
-                        Header("Sleep timer", isLandscape) { page = Page.Main }
-                        Choice("Off", null, state.sleepAt == 0L && !state.sleepAtEnd, isLandscape) { manager.setSleepTimer(0); onDismiss() }
+                        Header(stringResource(R.string.player_sleep_timer), isLandscape) { page = Page.Main }
+                        Choice(stringResource(R.string.player_off), null, state.sleepAt == 0L && !state.sleepAtEnd, isLandscape) { manager.setSleepTimer(0); onDismiss() }
                         listOf(10, 15, 20, 30, 45, 60).forEach { m -> Choice(stringResource(R.string.player_minutes, m), null, false, isLandscape) { manager.setSleepTimer(m); onDismiss() } }
                         Choice("End of video", null, state.sleepAtEnd, isLandscape) { manager.setSleepTimer(-1); onDismiss() }
                     }
