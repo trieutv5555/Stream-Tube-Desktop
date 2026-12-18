@@ -198,7 +198,45 @@ fun categoryItems(key: String, s: AppSettings, env: SettingsEnv): List<PrefItem>
     "network" -> networkItems(s, env)
     "about" -> aboutItems(s, env)
     else -> emptyList()
+}.map { localizePrefItem(it, env.context) }
+
+private fun localizePrefItem(item: PrefItem, context: Context): PrefItem {
+    if (context.resources.configuration.locales[0].language != "vi") return item
+    fun t(v: String) = VI_SETTINGS_TEXT[v] ?: when {
+        v.matches(Regex("\\d+ seconds")) -> v.substringBefore(' ') + " giây"
+        v.matches(Regex("\\d+ columns")) -> v.substringBefore(' ') + " cột"
+        else -> v
+    }
+    return when(item) {
+        is PrefItem.Group -> PrefItem.Group(t(item.title))
+        is PrefItem.Toggle -> PrefItem.Toggle(t(item.title),t(item.summaryOn),t(item.summaryOff),item.checked,item.enabled,item.onChange)
+        is PrefItem.Choice -> PrefItem.Choice(t(item.title),item.options.map(::t),item.selected,item.summary?.let(::t),item.description?.let(::t),item.enabled,item.leading,item.optionDescriptions?.map(::t),item.icon,item.onSelect)
+        is PrefItem.Input -> PrefItem.Input(t(item.title),item.value,t(item.summary),t(item.placeholder),item.numeric,item.enabled,item.onSave)
+        is PrefItem.Action -> PrefItem.Action(t(item.title),item.summary?.let(::t),item.icon,item.destructive,item.confirm?.let(::t),item.enabled,item.onClick)
+        is PrefItem.Custom -> PrefItem.Custom(t(item.title),t(item.search),item.content)
+    }
 }
+private val VI_SETTINGS_TEXT = mapOf(
+"Appearance" to "Giao diện","Layout" to "Bố cục","Theme" to "Chủ đề","Follow system" to "Theo hệ thống","Light" to "Sáng","Dark" to "Tối",
+"Pure black dark theme" to "Giao diện tối đen tuyền","Uses true black backgrounds, which saves power on OLED screens" to "Dùng nền đen hoàn toàn, giúp tiết kiệm pin trên màn hình OLED","Uses YouTube's dark gray" to "Dùng màu xám đậm như YouTube",
+"Material You colors" to "Màu Material You","Colors come from your wallpaper" to "Lấy màu từ hình nền","Uses the accent color below" to "Dùng màu nhấn bên dưới","Accent color" to "Màu nhấn",
+"Rounded thumbnails" to "Ảnh thu nhỏ bo góc","Thumbnails have rounded corners" to "Ảnh thu nhỏ có góc bo tròn","Thumbnails reach the screen edges" to "Ảnh thu nhỏ hiển thị sát mép màn hình",
+"Start page" to "Trang mở đầu","The tab Stream Tube opens on." to "Tab được mở khi khởi động Stream Tube.","Grid columns" to "Số cột lưới","Automatic" to "Tự động",
+"Automatic fits as many columns as the screen width allows." to "Tự động điều chỉnh số cột theo chiều rộng màn hình.","Navigation bar labels" to "Nhãn thanh điều hướng","Labels are shown under the icons" to "Hiển thị nhãn bên dưới biểu tượng","Only icons are shown" to "Chỉ hiển thị biểu tượng",
+"Home" to "Trang chủ","For you" to "Dành cho bạn","Subscriptions only" to "Chỉ kênh đã đăng ký","Home feed" to "Bảng tin trang chủ","Hidden videos" to "Video bị ẩn",
+"Hide Explore chips" to "Ẩn danh mục khám phá","Hide Shorts" to "Ẩn Shorts","Shorts are shown" to "Hiển thị Shorts","Hide Shorts button" to "Ẩn nút Shorts","Hide live streams" to "Ẩn buổi phát trực tiếp","Hide upcoming / premieres" to "Ẩn video sắp công chiếu","Hide watched videos" to "Ẩn video đã xem",
+"Video details" to "Thông tin video","Hide channel avatars" to "Ẩn ảnh đại diện kênh","Hide view counts" to "Ẩn lượt xem","Hide subscriber counts" to "Ẩn số người đăng ký","Watch page" to "Trang xem video","Hide comments" to "Ẩn bình luận","Hide related videos" to "Ẩn video liên quan","Hide description" to "Ẩn mô tả","Hide chapters" to "Ẩn chương video","Filters" to "Bộ lọc","Blocked keywords" to "Từ khóa bị chặn","Blocked channels" to "Kênh bị chặn",
+"Quality" to "Chất lượng","Default quality" to "Chất lượng mặc định","Default quality on Wi-Fi" to "Chất lượng mặc định khi dùng Wi-Fi","Default quality on mobile data" to "Chất lượng mặc định khi dùng dữ liệu di động","Remember last quality" to "Ghi nhớ chất lượng lần trước","Preferred codec" to "Bộ giải mã ưu tiên","Playback" to "Phát video","Default speed" to "Tốc độ mặc định","Remember speed per channel" to "Ghi nhớ tốc độ theo kênh","Autoplay next video" to "Tự động phát video tiếp theo","Loop videos by default" to "Mặc định phát lặp video","Resume where you left off" to "Tiếp tục từ vị trí đã dừng","Audio only by default" to "Mặc định chỉ phát âm thanh",
+"Background play" to "Phát trong nền","Picture-in-picture" to "Hình trong hình","Background & picture-in-picture" to "Chạy nền và hình trong hình","Player layout" to "Bố cục trình phát","Mini player style" to "Kiểu trình phát thu nhỏ","Rotate to fullscreen" to "Xoay ngang để toàn màn hình","Hide controls after" to "Ẩn điều khiển sau","Show video title in player" to "Hiện tiêu đề video trong trình phát","Seek bar preview thumbnails" to "Ảnh xem trước trên thanh tua","Chapters on the seek bar" to "Hiển thị chương trên thanh tua",
+"Taps" to "Thao tác chạm","Double-tap to seek" to "Chạm hai lần để tua","Hold for speed" to "Nhấn giữ để tăng tốc","Hold speed" to "Tốc độ khi nhấn giữ","Swipe controls (fullscreen)" to "Điều khiển vuốt (toàn màn hình)","Swipe for brightness" to "Vuốt để chỉnh độ sáng","Swipe for volume" to "Vuốt để chỉnh âm lượng","Swipe down to exit fullscreen" to "Vuốt xuống để thoát toàn màn hình",
+"Captions on by default" to "Mặc định bật phụ đề","Preferred language" to "Ngôn ngữ ưu tiên","Same as the app" to "Giống ngôn ngữ ứng dụng","Caption size" to "Cỡ chữ phụ đề","Caption background" to "Nền phụ đề","Preview" to "Xem trước",
+"Play next automatically" to "Tự động phát tiếp","Full screen Shorts" to "Shorts toàn màn hình","Open Shorts in the regular player" to "Mở Shorts bằng trình phát thông thường","Dislikes on Shorts" to "Lượt không thích trên Shorts",
+"Enable SponsorBlock" to "Bật SponsorBlock","About SponsorBlock" to "Giới thiệu SponsorBlock","Segments" to "Phân đoạn","Behavior" to "Cách hoạt động","Show skip notifications" to "Hiện thông báo khi bỏ qua","Minimum segment duration" to "Thời lượng phân đoạn tối thiểu","Your contributions" to "Đóng góp của bạn","Your SponsorBlock stats" to "Thống kê SponsorBlock của bạn","Private user ID" to "ID người dùng riêng tư","Change private user ID" to "Thay đổi ID riêng tư","Generate a new ID" to "Tạo ID mới",
+"Show dislikes" to "Hiện lượt không thích","Show as percentage" to "Hiển thị theo phần trăm","DeArrow titles" to "Tiêu đề DeArrow","DeArrow thumbnails" to "Ảnh thu nhỏ DeArrow","Servers" to "Máy chủ","API server" to "Máy chủ API","Thumbnail server" to "Máy chủ ảnh thu nhỏ",
+"Download on Wi-Fi only" to "Chỉ tải xuống bằng Wi-Fi","Save to Downloads folder" to "Lưu vào thư mục Tải xuống","Open downloads" to "Mở mục tải xuống","Watch history" to "Lịch sử xem","Save watch history" to "Lưu lịch sử xem","Clear watch history" to "Xóa lịch sử xem","Search history" to "Lịch sử tìm kiếm","Save search history" to "Lưu lịch sử tìm kiếm","Clear search history" to "Xóa lịch sử tìm kiếm","Privacy" to "Quyền riêng tư",
+"Import" to "Nhập dữ liệu","Export" to "Xuất dữ liệu","Import subscriptions" to "Nhập kênh đăng ký","Restore full backup" to "Khôi phục bản sao lưu đầy đủ","Export full backup" to "Xuất bản sao lưu đầy đủ","Use IPv4 only" to "Chỉ sử dụng IPv4","Proxy" to "Proxy","Proxy type" to "Loại proxy","No proxy" to "Không dùng proxy","Host" to "Máy chủ","Port" to "Cổng","Not set" to "Chưa đặt","Updates" to "Cập nhật","App updates" to "Cập nhật ứng dụng","Check for updates at startup" to "Kiểm tra cập nhật khi khởi động","Delete APK after installation" to "Xóa APK sau khi cài đặt","Built with" to "Được xây dựng bằng","Reset" to "Đặt lại","Reset all settings" to "Đặt lại toàn bộ cài đặt"
+)
+.map { localizePrefItem(it, env.context) }
 
 private fun generalItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
     val context = e.context
