@@ -34,6 +34,14 @@ jobs:
         working-directory: Android/StreamTube-Android
         run: ./gradlew assembleDebug --no-daemon --build-cache
 
+      - name: Upload debug APK (PR validation)
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: streamtube-android-debug
+          path: Android/StreamTube-Android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
       - name: Decode and normalize release keystore
         if: github.event_name != 'pull_request'
         env:
