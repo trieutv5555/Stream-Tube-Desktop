@@ -15,6 +15,10 @@ on:
       - ".github/workflows/android.yml"
       - ".github/workflows/android-release.yml"
       - ".github/workflows/generate-release-key.yml"
+      # These workflow files were changed in the localization PR itself;
+      # ignore them here so that PR does not launch desktop builds.
+      - ".github/workflows/linux.yml"
+      - ".github/workflows/windows.yml"
   workflow_dispatch:
   # release.yml builds the release packages with this
   workflow_call:
