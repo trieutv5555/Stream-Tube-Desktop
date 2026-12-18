@@ -89,4 +89,6 @@
     <string name="search_remove_history_question">Xóa nội dung này khỏi lịch sử tìm kiếm?</string>
     <string name="action_play">Phát</string>
     <string name="action_retry">Thử lại</string>
+    <string name="download_progress_of">%1$s trên tổng %2$s</string>
+    <string name="downloaded_summary">Đã tải %1$d mục • %2$s</string>
 </resources>

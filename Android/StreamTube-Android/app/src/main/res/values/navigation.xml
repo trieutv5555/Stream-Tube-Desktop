@@ -89,4 +89,6 @@
     <string name="search_remove_history_question">Remove from search history?</string>
     <string name="action_play">Play</string>
     <string name="action_retry">Retry</string>
+    <string name="download_progress_of">%1$s of %2$s</string>
+    <string name="downloaded_summary">%1$d downloaded • %2$s</string>
 </resources>

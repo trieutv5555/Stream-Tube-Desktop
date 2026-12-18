@@ -75,7 +75,7 @@ internal fun statusText(d: DownloadEntity, context: android.content.Context): St
     DownloadEntity.QUEUED -> context.getString(R.string.download_waiting)
     DownloadEntity.RUNNING -> buildString {
         append("${(d.progress * 100).toInt()}%")
-        if (d.totalBytes > 0) append(" of ${Format.bytes(d.totalBytes)}")
+        if (d.totalBytes > 0) append(context.getString(R.string.download_progress_of, "${(d.progress * 100).toInt()}%", Format.bytes(d.totalBytes)))
     }
     DownloadEntity.MERGING -> context.getString(R.string.download_finishing)
     DownloadEntity.DONE -> Format.meta(d.qualityLabel, if (d.totalBytes > 0) Format.bytes(d.totalBytes) else null)
@@ -109,7 +109,7 @@ fun DownloadsScreen() {
     }
 
     Column(Modifier.fillMaxSize()) {
-        BackTopBar(stringResource(R.string.downloads_title), list?.let { l -> l.count { it.status == DownloadEntity.DONE }.takeIf { it > 0 }?.let { "$it downloaded • ${Format.bytes(l.filter { d -> d.status == DownloadEntity.DONE }.sumOf { d -> d.totalBytes })}" } })
+        BackTopBar(stringResource(R.string.downloads_title), list?.let { l -> l.count { it.status == DownloadEntity.DONE }.takeIf { it > 0 }?.let { context.getString(R.string.downloaded_summary, it, Format.bytes(l.filter { d -> d.status == DownloadEntity.DONE }.sumOf { d -> d.totalBytes })) } })
         val all = list
         if (all != null && all.isNotEmpty()) ChipRow(listOf(stringResource(R.string.filter_all), stringResource(R.string.download_videos), stringResource(R.string.download_audio)), chip, { chip = it }, Modifier.padding(bottom = 6.dp))
         val shown = remember(all, chip) {
