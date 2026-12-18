@@ -212,4 +212,19 @@
     <string name="player_show_mini_player">Hiện trình phát thu nhỏ</string>
     <string name="channel_unblocked_message">Đã bỏ chặn %1$s</string>
     <string name="channel_blocked_message">Video từ %1$s sẽ không được hiển thị</string>
+    <string name="error_generic">Đã xảy ra lỗi</string>
+    <string name="playlist_save_video_to">Lưu video vào...</string>
+    <string name="playlist_removed_from_named">Đã xóa khỏi %1$s</string>
+    <string name="playlist_saved_to_named">Đã lưu vào %1$s</string>
+    <string name="action_create">Tạo</string>
+    <string name="dialog_name">Tên</string>
+    <string name="action_download">Tải xuống</string>
+    <string name="download_audio_only_m4a">Chỉ âm thanh (M4A)</string>
+    <string name="download_quality_fallback">Nếu không có chất lượng đã chọn, ứng dụng sẽ dùng mức thấp hơn gần nhất.</string>
+    <string name="download_started">Đã bắt đầu tải xuống</string>
+    <string name="action_view">Xem</string>
+    <string name="channel_verified">Đã xác minh</string>
+    <string name="action_subscribe">Đăng ký</string>
+    <string name="action_subscribed">Đã đăng ký</string>
+    <string name="playlist_mix">Bản phối</string>
 </resources>

@@ -212,4 +212,19 @@
     <string name="player_show_mini_player">Show the mini player</string>
     <string name="channel_unblocked_message">%1$s unblocked</string>
     <string name="channel_blocked_message">Videos from %1$s won&apos;t be shown</string>
+    <string name="error_generic">Something went wrong</string>
+    <string name="playlist_save_video_to">Save video to...</string>
+    <string name="playlist_removed_from_named">Removed from %1$s</string>
+    <string name="playlist_saved_to_named">Saved to %1$s</string>
+    <string name="action_create">Create</string>
+    <string name="dialog_name">Name</string>
+    <string name="action_download">Download</string>
+    <string name="download_audio_only_m4a">Audio only (M4A)</string>
+    <string name="download_quality_fallback">If a quality isn&apos;t available, the closest lower one is used.</string>
+    <string name="download_started">Download started</string>
+    <string name="action_view">View</string>
+    <string name="channel_verified">Verified</string>
+    <string name="action_subscribe">Subscribe</string>
+    <string name="action_subscribed">Subscribed</string>
+    <string name="playlist_mix">Mix</string>
 </resources>

@@ -45,6 +45,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import com.streamtube.app.R
 import coil3.compose.AsyncImage
 import com.streamtube.app.data.model.ChannelItem
 import com.streamtube.app.data.model.ContentItem
@@ -203,7 +205,7 @@ fun VideoCard(
                 }
             }
             IconButton(onClick = { actions.showVideoMenu(video) }, modifier = Modifier.offset(y = (-8).dp)) {
-                Icon(Icons.Filled.MoreVert, "More", Modifier.size(20.dp))
+                Icon(Icons.Filled.MoreVert, stringResource(R.string.action_more), Modifier.size(20.dp))
             }
         }
     }
@@ -258,7 +260,7 @@ fun VideoRow(
             if (meta.isNotBlank()) Text(meta, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
         }
         IconButton(onClick = { actions.showVideoMenu(video, playlistId, fromHistory) }, modifier = Modifier.offset(y = (-6).dp)) {
-            Icon(Icons.Filled.MoreVert, "More", Modifier.size(20.dp))
+            Icon(Icons.Filled.MoreVert, stringResource(R.string.action_more), Modifier.size(20.dp))
         }
     }
 }
@@ -322,7 +324,7 @@ fun ChannelRow(channel: ChannelItem, modifier: Modifier = Modifier, subscribed: 
 @Composable
 fun VerifiedBadge() {
     Spacer(Modifier.width(4.dp))
-    Icon(Icons.Filled.CheckCircle, "Verified", Modifier.size(13.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+    Icon(Icons.Filled.CheckCircle, stringResource(R.string.channel_verified), Modifier.size(13.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 @Composable
@@ -373,7 +375,7 @@ fun SubscribeButton(subscribed: Boolean, onClick: () -> Unit, compact: Boolean =
     androidx.compose.material3.Surface(onClick = onClick, shape = RoundedCornerShape(18.dp), color = bg, contentColor = fg) {
         androidx.compose.animation.AnimatedContent(subscribed, label = "sub") { sub ->
             Text(
-                if (sub) "Subscribed" else "Subscribe",
+                if (sub) stringResource(R.string.action_subscribed) else stringResource(R.string.action_subscribe),
                 style = MaterialTheme.typography.labelLarge,
                 modifier = Modifier.padding(horizontal = if (compact) 14.dp else 16.dp, vertical = if (compact) 6.dp else 8.dp),
             )
@@ -429,7 +431,7 @@ fun ShortsShelfHeader(modifier: Modifier = Modifier) {
     Row(modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
         Icon(com.streamtube.app.ui.icons.AppIcons.Shorts, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(24.dp))
         Spacer(Modifier.width(8.dp))
-        Text("Shorts", style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.shorts_title), style = MaterialTheme.typography.titleLarge)
     }
 }
 

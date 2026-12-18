@@ -50,6 +50,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.streamtube.app.R
 import com.streamtube.app.data.db.AppDatabase
 import com.streamtube.app.data.model.VideoItem
 import com.streamtube.app.ui.LocalActions
@@ -169,7 +171,7 @@ fun SaveToPlaylistSheet(video: VideoItem, onDismiss: () -> Unit) {
     var creating by remember { mutableStateOf(false) }
     LaunchedEffect(video.id) { member = c.library.playlistsContaining(video.id) }
     ModalBottomSheet(onDismissRequest = onDismiss) {
-        Text("Save video to...", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
+        Text(stringResource(R.string.playlist_save_video_to), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
         LazyColumn(Modifier.navigationBarsPadding()) {
             items(playlists.filter { it.id != AppDatabase.LIKED }, key = { it.id }) { p ->
                 val on = p.id in member
@@ -178,7 +180,7 @@ fun SaveToPlaylistSheet(video: VideoItem, onDismiss: () -> Unit) {
                         scope.launch {
                             if (on) c.library.removeFromPlaylist(p.id, video.id) else c.library.addToPlaylist(p.id, video)
                             member = c.library.playlistsContaining(video.id)
-                            actions.toast(if (on) "Removed from ${p.name}" else "Saved to ${p.name}")
+                            actions.toast(c.context.getString(if (on) R.string.playlist_removed_from_named else R.string.playlist_saved_to_named, p.name))
                         }
                     }.padding(horizontal = 20.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -189,15 +191,15 @@ fun SaveToPlaylistSheet(video: VideoItem, onDismiss: () -> Unit) {
                     Text("${p.count}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            item { MenuItem(Icons.Outlined.Add, "New playlist") { creating = true } }
+            item { MenuItem(Icons.Outlined.Add, stringResource(R.string.library_new_playlist)) { creating = true } }
         }
     }
-    if (creating) NameDialog("New playlist", "", "Create", onDismiss = { creating = false }) { name ->
+    if (creating) NameDialog(stringResource(R.string.library_new_playlist), "", stringResource(R.string.action_create), onDismiss = { creating = false }) { name ->
         scope.launch {
             val id = c.library.createPlaylist(name)
             c.library.addToPlaylist(id, video)
             member = c.library.playlistsContaining(video.id)
-            actions.toast("Saved to $name")
+            actions.toast(c.context.getString(R.string.playlist_saved_to_named, name))
         }
         creating = false
     }
@@ -209,9 +211,9 @@ fun NameDialog(title: String, initial: String, confirm: String, onDismiss: () ->
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
-        text = { OutlinedTextField(text, { text = it }, singleLine = true, label = { Text("Name") }, modifier = Modifier.fillMaxWidth()) },
+        text = { OutlinedTextField(text, { text = it }, singleLine = true, label = { Text(stringResource(R.string.dialog_name)) }, modifier = Modifier.fillMaxWidth()) },
         confirmButton = { TextButton(onClick = { onConfirm(text.trim()) }, enabled = text.isNotBlank()) { Text(confirm) } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
     )
 }
 
@@ -226,12 +228,12 @@ fun DownloadDialog(video: VideoItem, onDismiss: () -> Unit) {
     var audio by remember { mutableStateOf(s.dlAudioOnly) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Download") },
+        title = { Text(stringResource(R.string.action_download)) },
         text = {
             Column {
                 Text(video.title, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Row(Modifier.fillMaxWidth().clickable { audio = !audio }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("Audio only (M4A)", modifier = Modifier.weight(1f))
+                    Text(stringResource(R.string.download_audio_only_m4a), modifier = Modifier.weight(1f))
                     Switch(audio, { audio = it })
                 }
                 if (!audio) qualities.forEach { q ->
@@ -241,7 +243,7 @@ fun DownloadDialog(video: VideoItem, onDismiss: () -> Unit) {
                     }
                 }
                 Text(
-                    "If a quality isn't available, the closest lower one is used.",
+                    stringResource(R.string.download_quality_fallback),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp),
                 )
             }
@@ -250,9 +252,9 @@ fun DownloadDialog(video: VideoItem, onDismiss: () -> Unit) {
             TextButton(onClick = {
                 // The app scope: closing the dialog would cancel a scope of its own before the download is queued.
                 c.scope.launch { c.downloads.enqueue(video, audio, quality) }
-                actions.toast("Download started", "View") { actions.openDownloads() }
+                actions.toast(c.context.getString(R.string.download_started), c.context.getString(R.string.action_view)) { actions.openDownloads() }
                 onDismiss()
-            }) { Text("Download") }
+            }) { Text(stringResource(R.string.action_download)) }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
     )

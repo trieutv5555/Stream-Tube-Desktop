@@ -56,6 +56,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.streamtube.app.R
 import coil3.compose.AsyncImage
 import com.streamtube.app.ui.theme.StreamTubeTheme
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -123,7 +125,7 @@ fun Chip(label: String, selected: Boolean, leading: ImageVector? = null, onClick
 
 @Composable
 fun ErrorState(message: String, modifier: Modifier = Modifier, onRetry: (() -> Unit)? = null) {
-    StateMessage(Icons.Outlined.CloudOff, "Something went wrong", message, modifier, if (onRetry != null) "Retry" else null, onRetry)
+    StateMessage(Icons.Outlined.CloudOff, stringResource(R.string.error_generic), message, modifier, if (onRetry != null) stringResource(R.string.action_retry) else null, onRetry)
 }
 
 @Composable
@@ -153,7 +155,7 @@ fun StateMessage(
         if (actionLabel != null && onAction != null) {
             Spacer(Modifier.height(20.dp))
             FilledTonalButton(onClick = onAction, shape = RoundedCornerShape(20.dp), colors = ButtonDefaults.filledTonalButtonColors()) {
-                if (actionLabel == "Retry") { Icon(Icons.Rounded.Refresh, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)) }
+                if (actionLabel == stringResource(R.string.action_retry)) { Icon(Icons.Rounded.Refresh, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)) }
                 Text(actionLabel)
             }
         }
