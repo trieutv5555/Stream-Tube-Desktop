@@ -147,6 +147,9 @@ fun PlayerControls(
     onTitleClick: () -> Unit = {},
 ) {
     val appActions = com.streamtube.app.ui.LocalActions.current
+    val autoplayOnToast = stringResource(R.string.player_autoplay_on)
+    val autoplayOffToast = stringResource(R.string.player_autoplay_off)
+    val captionsUnavailableToast = stringResource(R.string.player_captions_unavailable)
     val container = com.streamtube.app.ui.LocalContainer.current
     val uiScope = rememberCoroutineScope()
     val settings = LocalSettings.current
