@@ -1,0 +1,58 @@
+name: Generate Stream Tube release key
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate-key:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Generate release keystore
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p key-output
+          store_password="$(openssl rand -hex 24)"
+          key_password="$(openssl rand -hex 24)"
+          key_alias="streamtube"
+
+          keytool -genkeypair -v \
+            -keystore key-output/streamtube-release.jks \
+            -storepass "$store_password" \
+            -keypass "$key_password" \
+            -alias "$key_alias" \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=Stream Tube, OU=Android, O=Stream Tube, L=Vietnam, ST=Vietnam, C=VN"
+
+          base64 -w 0 key-output/streamtube-release.jks > key-output/ANDROID_KEYSTORE_BASE64.txt
+
+          cat > key-output/GITHUB_SECRETS.txt <<EOF
+          ANDROID_KEYSTORE_BASE64: Copy the entire contents of ANDROID_KEYSTORE_BASE64.txt into this GitHub Secret.
+          ANDROID_STORE_PASSWORD: $store_password
+          ANDROID_KEY_ALIAS: $key_alias
+          ANDROID_KEY_PASSWORD: $key_password
+          EOF
+
+          echo "## Stream Tube release key generated" >> "$GITHUB_STEP_SUMMARY"
+          echo "Download the artifact immediately. It contains the private keystore and its passwords." >> "$GITHUB_STEP_SUMMARY"
+          echo "Keep a secure offline backup. Do not commit or share these files." >> "$GITHUB_STEP_SUMMARY"
+          keytool -list -v -keystore key-output/streamtube-release.jks -storepass "$store_password" | grep -E 'SHA256:|Alias name:|Valid from:'
+
+      - name: Upload keystore and credentials
+        uses: actions/upload-artifact@v7
+        with:
+          name: streamtube-release-key
+          path: key-output/
+          if-no-files-found: error
+          retention-days: 1
