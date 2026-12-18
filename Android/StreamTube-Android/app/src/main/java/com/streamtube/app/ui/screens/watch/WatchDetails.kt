@@ -148,6 +148,8 @@ fun WatchDetails(
 ) {
     val settings = LocalSettings.current
     val actions = LocalActions.current
+    val watchLaterSavedToast = stringResource(R.string.watch_later_saved_toast)
+    val watchLaterRemovedToast = stringResource(R.string.watch_later_removed_toast)
     val d = state.details
     val v = state.current ?: return
     val votes by vm.votes.collectAsState()
@@ -226,7 +228,7 @@ fun WatchDetails(
                 item { ActionPill(Icons.AutoMirrored.Filled.PlaylistAdd, stringResource(R.string.action_save), onClick = onSave) }
                 item {
                     ActionPill(if (watchLater) Icons.Filled.WatchLater else Icons.Outlined.WatchLater, if (watchLater) stringResource(R.string.watch_later_saved) else stringResource(R.string.watch_later)) {
-                        actions.toast(if (!watchLater) stringResource(R.string.watch_later_saved_toast) else stringResource(R.string.watch_later_removed_toast))
+                        actions.toast(if (!watchLater) watchLaterSavedToast else watchLaterRemovedToast)
                         vm.toggleWatchLater(v)
                     }
                 }
