@@ -42,6 +42,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.streamtube.app.R
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -102,6 +105,7 @@ class PlaylistViewModel(private val c: AppContainer, private val url: String) : 
 fun PlaylistScreen(url: String) {
     val c = LocalContainer.current
     val actions = LocalActions.current
+    val context = LocalContext.current
     val vm: PlaylistViewModel = viewModel(key = "playlist:$url") { PlaylistViewModel(c, url) }
     val state by vm.pager.state.collectAsState()
     val saved by vm.saved.collectAsState()
@@ -115,10 +119,10 @@ fun PlaylistScreen(url: String) {
 
     Column(Modifier.fillMaxSize()) {
         BackTopBar(if (listState.firstVisibleItemIndex > 0) title else "") {
-            IconButton(onClick = { vm.toggleSave(); actions.toast(if (saved) "Removed from library" else "Saved to library") }, enabled = d != null) {
-                Icon(if (saved) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder, if (saved) "Remove from library" else "Save to library")
+            IconButton(onClick = { vm.toggleSave(); actions.toast(context.getString(if (saved) R.string.playlist_removed_from_library else R.string.playlist_saved_to_library)) }, enabled = d != null) {
+                Icon(if (saved) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder, stringResource(if (saved) R.string.playlist_remove_from_library else R.string.playlist_save_to_library))
             }
-            IconButton(onClick = { actions.share(title, url) }) { Icon(Icons.Outlined.Share, "Share") }
+            IconButton(onClick = { actions.share(title, url) }) { Icon(Icons.Outlined.Share, stringResource(R.string.action_share)) }
         }
         when {
             state.loading -> Column {
@@ -178,11 +182,11 @@ private fun PlaylistHeader(d: PlaylistDetails, items: List<VideoItem>, shuffling
         ) {
             Avatar(d.uploaderAvatar, 24.dp)
             Spacer(Modifier.width(8.dp))
-            Text("by " + d.uploader, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.playlist_by_uploader, d.uploader), style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Spacer(Modifier.height(4.dp))
         Text(
-            Format.meta("Playlist", if (d.count >= 0) "${d.count} videos" else null),
+            Format.meta(stringResource(R.string.playlist_label), if (d.count >= 0) stringResource(R.string.playlist_video_count, d.count) else null),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         if (d.description.isNotBlank()) {
@@ -196,12 +200,12 @@ private fun PlaylistHeader(d: PlaylistDetails, items: List<VideoItem>, shuffling
         Spacer(Modifier.height(14.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Button(onClick = onPlay, enabled = items.isNotEmpty(), modifier = Modifier.weight(1f), shape = RoundedCornerShape(20.dp)) {
-                Icon(Icons.Filled.PlayArrow, null, Modifier.size(20.dp)); Spacer(Modifier.width(6.dp)); Text("Play all")
+                Icon(Icons.Filled.PlayArrow, null, Modifier.size(20.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.playlist_play_all))
             }
             FilledTonalButton(onClick = onShuffle, enabled = items.isNotEmpty() && !shuffling, modifier = Modifier.weight(1f), shape = RoundedCornerShape(20.dp)) {
                 if (shuffling) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
                 else Icon(Icons.Outlined.Shuffle, null, Modifier.size(20.dp))
-                Spacer(Modifier.width(6.dp)); Text("Shuffle")
+                Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.playlist_shuffle))
             }
         }
     }

@@ -164,4 +164,10 @@
     <string name="player_auto_description">Adjusts to your connection</string>
     <string name="player_minutes">%1$d minutes</string>
     <string name="player_minutes_left">%1$d min left</string>
+    <string name="playlist_removed_from_library">Removed from library</string>
+    <string name="playlist_saved_to_library">Saved to library</string>
+    <string name="playlist_remove_from_library">Remove from library</string>
+    <string name="playlist_save_to_library">Save to library</string>
+    <string name="playlist_by_uploader">by %1$s</string>
+    <string name="playlist_label">Playlist</string>
 </resources>
