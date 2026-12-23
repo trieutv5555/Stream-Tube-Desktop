@@ -66,12 +66,9 @@ class LiveYouTubeTest {
         assertTrue("storyboards", d.storyboards.isNotEmpty())
     }
 
-    @Test fun oldVideoAndComments() = runBlocking {
+    @Test fun oldVideo() = runBlocking {
         val d = c.youtube.video(zoo)
         assertTrue(d.muxedStreams.isNotEmpty() || d.videoStreams.isNotEmpty())
-        val comments = c.youtube.comments(zoo)
-        assertTrue("comments ${comments.items.size}", comments.items.isNotEmpty())
-        assertTrue(comments.items.first().text.isNotBlank())
     }
 
     @Test fun channelTabsAndFeed() = runBlocking {

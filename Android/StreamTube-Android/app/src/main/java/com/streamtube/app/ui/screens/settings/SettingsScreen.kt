@@ -1,13 +1,9 @@
 package com.streamtube.app.ui.screens.settings
 
-import android.content.ActivityNotFoundException
-import android.content.Intent
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.net.Uri
-import android.os.Build
-import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
@@ -142,8 +138,8 @@ private fun settingsCategories(context: Context) = listOf(
     SettingsCategory("about", context.getString(R.string.settings_category_about), context.getString(R.string.settings_category_about_summary), Icons.Outlined.Info),
 )
 
-private val QUALITIES = listOf(0 to "Auto", 2160 to "2160p (4K)", 1440 to "1440p", 1080 to "1080p", 720 to "720p", 480 to "480p", 360 to "360p", 240 to "240p", 144 to "144p")
-private val DL_QUALITIES = listOf(2160 to "2160p (4K)", 1440 to "1440p", 1080 to "1080p", 720 to "720p", 480 to "480p", 360 to "360p")
+private val QUALITIES = listOf(0 to "Auto", 1080 to "1080p", 720 to "720p", 480 to "480p", 360 to "360p", 240 to "240p", 144 to "144p")
+private val DL_QUALITIES = listOf(1080 to "1080p", 720 to "720p", 480 to "480p", 360 to "360p")
 private val LANGUAGES = listOf(
     "" to "", "en" to "English", "es" to "Español", "fr" to "Français", "de" to "Deutsch", "it" to "Italiano",
     "pt" to "Português", "ru" to "Русский", "uk" to "Українська", "pl" to "Polski", "nl" to "Nederlands", "tr" to "Türkçe",
@@ -169,7 +165,7 @@ class SettingsEnv(
     fun copy(label: String, text: String) {
         val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         cm.setPrimaryClip(ClipData.newPlainText(label, text))
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) actions.toast("$label copied")
+        actions.toast("$label copied")
     }
 }
 
@@ -204,7 +200,8 @@ fun categoryItems(key: String, s: AppSettings, env: SettingsEnv): List<PrefItem>
 
 private fun generalItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
     val context = e.context
-    val appLocale = context.resources.configuration.locales[0]
+    @Suppress("DEPRECATION")
+    val appLocale = context.resources.configuration.locale
     val themes = listOf("system" to e.context.getString(R.string.settings_extra_001), "light" to e.context.getString(R.string.settings_extra_002), "dark" to e.context.getString(R.string.settings_extra_003))
     val starts = listOf("home" to e.context.getString(R.string.settings_extra_004), "shorts" to e.context.getString(R.string.settings_extra_005), "subscriptions" to e.context.getString(R.string.settings_extra_006), "library" to e.context.getString(R.string.settings_extra_007))
     val columns = listOf(0 to e.context.getString(R.string.settings_extra_008), 1 to e.context.getString(R.string.settings_extra_009), 2 to e.context.getString(R.string.settings_extra_010), 3 to e.context.getString(R.string.settings_extra_011), 4 to e.context.getString(R.string.settings_extra_012))
@@ -212,12 +209,8 @@ private fun generalItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
         PrefItem.Group(e.context.getString(R.string.settings_001)),
         PrefItem.Choice(e.context.getString(R.string.settings_002), themes.map { it.second }, idx(themes, s.theme)) { e.set(K.theme, themes[it].first) },
         PrefItem.Toggle(e.context.getString(R.string.settings_003), e.context.getString(R.string.settings_004), e.context.getString(R.string.settings_005), s.amoled, enabled = s.theme != "light") { e.set(K.amoled, it) },
-        PrefItem.Toggle(
-            e.context.getString(R.string.settings_006), e.context.getString(R.string.settings_007), e.context.getString(R.string.settings_008),
-            s.dynamicColor, enabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
-        ) { e.set(K.dynamicColor, it) },
         PrefItem.Custom(e.context.getString(R.string.settings_009), ACCENTS.joinToString(" ") { it.second }) {
-            AccentPicker(ACCENTS, s.accent, enabled = !s.dynamicColor) { e.set(K.accent, it) }
+            AccentPicker(ACCENTS, s.accent, enabled = true) { e.set(K.accent, it) }
         },
         PrefItem.Toggle(e.context.getString(R.string.settings_010), e.context.getString(R.string.settings_011), e.context.getString(R.string.settings_012), s.roundedThumbnails) { e.set(K.roundedThumbnails, it) },
         PrefItem.Group(e.context.getString(R.string.settings_013)),
@@ -225,21 +218,6 @@ private fun generalItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
         PrefItem.Choice(e.context.getString(R.string.settings_016), columns.map { it.second }, idx(columns, s.gridColumns), description = e.context.getString(R.string.settings_017)) { e.set(K.gridColumns, columns[it].first) },
         PrefItem.Toggle(e.context.getString(R.string.settings_018), e.context.getString(R.string.settings_019), e.context.getString(R.string.settings_020), s.showNavLabels) { e.set(K.showNavLabels, it) },
         PrefItem.Group(e.context.getString(R.string.settings_language_group)),
-        PrefItem.Action(
-            e.context.getString(R.string.settings_app_language),
-            e.context.getString(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) R.string.settings_app_language_picker else R.string.settings_app_language_system),
-            icon = Icons.Outlined.Translate,
-            enabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU,
-        ) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                val uri = Uri.fromParts("package", context.packageName, null)
-                try {
-                    context.startActivity(Intent(Settings.ACTION_APP_LOCALE_SETTINGS, uri))
-                } catch (_: ActivityNotFoundException) {
-                    e.actions.toast(e.context.getString(R.string.settings_app_language_unavailable))
-                }
-            }
-        },
         PrefItem.Choice(
             e.context.getString(R.string.settings_youtube_language),
             LANGUAGES.map { (code, name) -> if (code.isEmpty()) e.context.getString(R.string.settings_device_language) else name },
@@ -278,7 +256,6 @@ private fun contentItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
         PrefItem.Toggle(e.context.getString(R.string.settings_048), e.context.getString(R.string.settings_049), e.context.getString(R.string.settings_050), s.hideViewCounts) { e.set(K.hideViewCounts, it) },
         PrefItem.Toggle(e.context.getString(R.string.settings_051), e.context.getString(R.string.settings_052), e.context.getString(R.string.settings_053), s.hideSubscriberCounts) { e.set(K.hideSubscriberCounts, it) },
         PrefItem.Group(e.context.getString(R.string.settings_054)),
-        PrefItem.Toggle(e.context.getString(R.string.settings_055), e.context.getString(R.string.settings_056), e.context.getString(R.string.settings_057), s.hideComments) { e.set(K.hideComments, it) },
         PrefItem.Toggle(e.context.getString(R.string.settings_058), e.context.getString(R.string.settings_059), e.context.getString(R.string.settings_060), s.hideRelated) { e.set(K.hideRelated, it) },
         PrefItem.Toggle(e.context.getString(R.string.settings_061), e.context.getString(R.string.settings_062), e.context.getString(R.string.settings_063), s.hideDescription) { e.set(K.hideDescription, it) },
         PrefItem.Toggle(e.context.getString(R.string.settings_064), e.context.getString(R.string.settings_065), e.context.getString(R.string.settings_066), s.hideChapters) { e.set(K.hideChapters, it) },
@@ -296,7 +273,7 @@ private fun contentItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
 }
 
 private fun playerItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
-    val codecs = listOf("auto" to e.context.getString(R.string.settings_extra_008), "av1" to "AV1", "vp9" to "VP9", "h264" to e.context.getString(R.string.settings_extra_015))
+    val codecs = listOf("auto" to e.context.getString(R.string.settings_extra_008), "vp9" to "VP9", "h264" to e.context.getString(R.string.settings_extra_015))
     val timeouts = listOf(2, 3, 4, 5, 8)
     val miniPlayers = listOf("classic" to e.context.getString(R.string.settings_extra_016), "youtube" to e.context.getString(R.string.settings_extra_017))
     return listOf(
@@ -306,7 +283,7 @@ private fun playerItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
         PrefItem.Toggle(e.context.getString(R.string.settings_076), e.context.getString(R.string.settings_077), e.context.getString(R.string.settings_078), s.rememberQuality) { e.set(K.rememberQuality, it) },
         PrefItem.Choice(
             e.context.getString(R.string.settings_079), codecs.map { it.second }, idx(codecs, s.preferredCodec),
-            optionDescriptions = listOf(e.context.getString(R.string.settings_080), e.context.getString(R.string.settings_081), e.context.getString(R.string.settings_082), e.context.getString(R.string.settings_083)),
+            optionDescriptions = listOf(e.context.getString(R.string.settings_080), e.context.getString(R.string.settings_082), e.context.getString(R.string.settings_083)),
         ) { e.set(K.preferredCodec, codecs[it].first) },
         PrefItem.Group(e.context.getString(R.string.settings_084)),
         floatChoice("Default speed", SPEEDS, s.defaultSpeed, { Format.speed(it) }) { e.set(K.defaultSpeed, it) },
@@ -319,7 +296,6 @@ private fun playerItems(s: AppSettings, e: SettingsEnv): List<PrefItem> {
         PrefItem.Toggle(e.context.getString(R.string.settings_103), e.context.getString(R.string.settings_104), e.context.getString(R.string.settings_105), s.forceOriginalAudio) { e.set(K.forceOriginalAudio, it) },
         PrefItem.Group(e.context.getString(R.string.settings_106)),
         PrefItem.Toggle(e.context.getString(R.string.settings_107), e.context.getString(R.string.settings_108), e.context.getString(R.string.settings_109), s.backgroundPlay) { e.set(K.backgroundPlay, it) },
-        PrefItem.Toggle(e.context.getString(R.string.settings_110), e.context.getString(R.string.settings_111), e.context.getString(R.string.settings_112), s.autoPip) { e.set(K.autoPip, it) },
         PrefItem.Group(e.context.getString(R.string.settings_113)),
         PrefItem.Choice(
             e.context.getString(R.string.settings_114), miniPlayers.map { it.second }, idx(miniPlayers, s.miniPlayerStyle),
@@ -427,10 +403,6 @@ private fun downloadItems(s: AppSettings, e: SettingsEnv): List<PrefItem> = list
     PrefItem.Choice(e.context.getString(R.string.settings_210), DL_QUALITIES.map { it.second }, qualityIndex(DL_QUALITIES, s.dlQuality), description = e.context.getString(R.string.settings_211)) { e.set(K.dlQuality, DL_QUALITIES[it].first) },
     PrefItem.Toggle(e.context.getString(R.string.settings_100), e.context.getString(R.string.settings_212), e.context.getString(R.string.settings_213), s.dlAudioOnly) { e.set(K.dlAudioOnly, it) },
     PrefItem.Toggle(e.context.getString(R.string.settings_214), e.context.getString(R.string.settings_215), e.context.getString(R.string.settings_216), s.dlWifiOnly) { e.set(K.dlWifiOnly, it) },
-    PrefItem.Toggle(
-        e.context.getString(R.string.settings_217), e.context.getString(R.string.settings_218), e.context.getString(R.string.settings_219),
-        s.dlPublicFolder, enabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q,
-    ) { e.set(K.dlPublicFolder, it) },
     PrefItem.Action(e.context.getString(R.string.settings_220), null, Icons.AutoMirrored.Outlined.ArrowForward) { e.actions.openDownloads() },
 )
 

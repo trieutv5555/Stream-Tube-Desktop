@@ -75,8 +75,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.boundsInWindow
-import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
@@ -165,7 +163,6 @@ fun PlayerSheet(
     onDownload: () -> Unit,
     onSave: () -> Unit,
     onClosed: () -> Unit,
-    onPipRectChanged: (android.graphics.Rect?) -> Unit = {},
 ) {
     val c = LocalContainer.current
     val settings = LocalSettings.current
@@ -420,9 +417,8 @@ fun PlayerSheet(
                     }
                     Box(Modifier.offset(y = topPad + videoH).width(videoWExpanded).height(fullH - topPad - videoH).graphicsLayer { alpha = detailAlpha }) {
                         val panel = sheet.panel ?: when {
-                            settings.hideComments -> null
-                            state.details?.isLive == true -> WatchPanel.LiveChat
-                            else -> WatchPanel.Comments
+                            settings.hideDescription -> null
+                            else -> WatchPanel.Description
                         }
                         if (panel != null) PanelContent(panel, manager, state, vm, onLink, closable = sheet.panel != null) { sheet.panel = null }
                     }
@@ -440,7 +436,7 @@ fun PlayerSheet(
             }
 
             // Video.
-            // In fullscreen a side panel (comments, chapters, chat) takes the right of the screen and the
+            // In fullscreen a side panel (description, chapters, queue) takes the right of the screen and the
             // picture moves into the space left of it, whole, like YouTube's.
             val panelW = (fullW * 0.42f).coerceIn(300.dp, 440.dp)
             val sideW by androidx.compose.animation.core.animateDpAsState(if (fs && sheet.panel != null) panelW else 0.dp, label = "sidePanel")
@@ -470,10 +466,7 @@ fun PlayerSheet(
                         androidx.compose.runtime.key(manager.player) {
                             VideoSurface(
                                 manager.player,
-                                Modifier.fillMaxSize().onGloballyPositioned { coords ->
-                                    val b = coords.boundsInWindow()
-                                    onPipRectChanged(android.graphics.Rect(b.left.toInt(), b.top.toInt(), b.right.toInt(), b.bottom.toInt()))
-                                },
+                                Modifier.fillMaxSize(),
                                 zoom = zoom,
                                 captionScale = settings.captionScale, captionBackground = settings.captionBackground,
                                 showCaptions = p > 0.5f,
@@ -511,11 +504,6 @@ fun PlayerSheet(
                             fullscreenActions = {
                                 FullscreenActions(
                                     vm, state,
-                                    onComments = {
-                                        val target = if (state.details?.isLive == true) WatchPanel.LiveChat else WatchPanel.Comments
-                                        sheet.panel = if (sheet.panel == target) null else target
-                                    },
-                                    commentsOpen = sheet.panel == WatchPanel.Comments || sheet.panel == WatchPanel.LiveChat,
                                     onSave = onSave,
                                     onMore = { moreVideos = true },
                                 )
@@ -540,7 +528,7 @@ fun PlayerSheet(
                         MoreVideosShelf(related, onPlay = { v -> moreVideos = false; manager.play(v) }, onClose = { moreVideos = false })
                     }
                 }
-                // Fullscreen: chapters, comments and the rest open beside the video, as on YouTube.
+                // Fullscreen: chapters and the rest open beside the video, as on YouTube.
                 androidx.compose.animation.AnimatedVisibility(
                     fs && sheet.panel != null, Modifier.align(Alignment.CenterEnd),
                     enter = androidx.compose.animation.slideInHorizontally { it } + fadeIn(),
@@ -624,10 +612,8 @@ private fun PanelContent(
     val d = state.details
     when (panel) {
         WatchPanel.Description -> if (d != null) DescriptionPanel(d, votes?.likes ?: -1, onLink, close)
-        WatchPanel.Comments -> CommentsPanel(vm, manager, onLink, close)
         WatchPanel.Chapters -> if (d != null) ChaptersPanel(manager, d, close)
         WatchPanel.Queue -> QueuePanel(manager, state, close)
-        WatchPanel.LiveChat -> LiveChatPanel(vm, close)
     }
 }
 

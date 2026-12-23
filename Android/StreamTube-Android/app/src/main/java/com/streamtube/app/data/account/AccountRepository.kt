@@ -78,9 +78,6 @@ class AccountRepository(private val store: SecureStore) {
     /** The account to show: the browser session's, else the TV sign-in's. */
     val account: kotlinx.coroutines.flow.Flow<AccountInfo?> = kotlinx.coroutines.flow.combine(_web, _tv) { w, t -> w ?: t }
 
-    /** For comments: the browser session (what youtube.com itself uses), else the TV sign-in. */
-    suspend fun commentAuth(): InnerTubeAuth? = webAuth() ?: tvAuth()
-
     private fun load(): Stored = runCatching { store.read()?.let { InnerTube.json.decodeFromString(Stored.serializer(), it) } }.getOrNull() ?: Stored()
 
     private fun save(s: Stored) {
@@ -214,53 +211,6 @@ class AccountRepository(private val store: SecureStore) {
         InnerTube.call(if (on) "subscription/subscribe" else "subscription/unsubscribe", client, auth) {
             putJsonArray("channelIds") { add(channelId) }
         }
-    }
-
-    /**
-     * Posts [text] to a live stream's chat as the signed-in account.
-     *
-     * [params] is the send token YouTube itself hands a signed-in viewer with the chat (the only
-     * one it always accepts); without it the token is built by hand. The browser session is tried
-     * first, as youtube.com does, then the TV sign-in, because YouTube answers a sign-in it won't
-     * take for chat with "Precondition check failed".
-     */
-    suspend fun sendLiveChat(channelId: String, videoId: String, text: String, params: String? = null) {
-        val built = com.streamtube.app.data.innertube.LiveChat.sendParams(channelId, videoId)
-        val attempts = buildList<Triple<InnerTube.Client, InnerTubeAuth, String>> {
-            webAuth()?.let { w ->
-                if (params != null) add(Triple(InnerTube.Client.WEB, w, params))
-                add(Triple(InnerTube.Client.WEB, w, built))
-            }
-            tvAuth()?.let { t -> add(Triple(InnerTube.Client.TV, t, built)) }
-        }.distinct()
-        if (attempts.isEmpty()) throw IOException("Sign in to chat")
-        var last: Exception? = null
-        for ((client, auth, p) in attempts) {
-            val r = try {
-                InnerTube.call("live_chat/send_message", client, auth) {
-                    put("params", p)
-                    put("clientMessageId", "st" + System.nanoTime().toString(16))
-                    putJsonObject("richMessage") { putJsonArray("textSegments") { add(buildJsonObject { put("text", text) }) } }
-                }
-            } catch (e: InnerTube.ApiException) {
-                if (e.status in 400..403) { last = e; continue }
-                throw e
-            }
-            val err = J.find(r, "liveChatRestrictedParticipationRenderer") ?: J.find(r, "errorMessage")
-            if (err != null) throw IOException(J.optText(err["message"] ?: err) ?: "YouTube didn't accept the message")
-            return
-        }
-        val msg = last?.message.orEmpty()
-        throw IOException(
-            when {
-                webAuth() == null && (msg.contains("precondition", ignoreCase = true) || (last as? InnerTube.ApiException)?.status == 400) ->
-                    "YouTube only takes chat messages from a Google sign-in on this stream. Sign in with Google to chat."
-                msg.contains("precondition", ignoreCase = true) || (last as? InnerTube.ApiException)?.status == 400 ->
-                    "YouTube didn't let this account chat here. The chat may be for members or subscribers only, or in slow mode."
-                (last as? InnerTube.ApiException)?.status in 401..403 -> "Your Google sign-in expired. Sign in again to chat."
-                else -> msg.ifEmpty { "YouTube didn't accept the message" }
-            }
-        )
     }
 
     /**

@@ -160,26 +160,6 @@ data class VideoDetails(
 }
 
 @Immutable
-data class Comment(
-    val id: String,
-    val author: String,
-    val authorUrl: String,
-    val authorAvatar: String?,
-    val text: String,
-    val isHtml: Boolean,
-    val publishedText: String,
-    val likeCount: Int,
-    val likeText: String?,
-    val replyCount: Int,
-    val replies: Page?,
-    val pinned: Boolean,
-    val hearted: Boolean,
-    val isChannelOwner: Boolean,
-    val verified: Boolean,
-    val edited: Boolean,
-)
-
-@Immutable
 data class ChannelDetails(
     val url: String,
     val id: String,

@@ -59,26 +59,6 @@ class LiveInnerTubeTest {
         assertTrue(home.shelves.all { it.title.isNotBlank() && it.items.isNotEmpty() })
     }
 
-    @Test fun commentsSortAndImages() = runBlocking {
-        val entry = YouTubeWeb.commentsEntry("q6fgVVmdpgY")
-        assertNotNull(entry.token)
-        val top = YouTubeWeb.comments(entry.token!!)
-        assertTrue("comments", top.comments.size >= 10)
-        assertNotNull("sort top", top.sortTopToken)
-        assertNotNull("sort newest", top.sortNewToken)
-        assertTrue(top.comments.all { it.id.isNotEmpty() && it.author.isNotEmpty() })
-        assertTrue("signed out: no own-comment commands", top.comments.all { it.edit == null && it.deleteActions.isEmpty() })
-        val newest = YouTubeWeb.comments(top.sortNewToken!!)
-        assertTrue("newest", newest.comments.isNotEmpty())
-        assertTrue("different order", newest.comments.map { it.id } != top.comments.map { it.id })
-        val withReplies = top.comments.first { it.repliesToken != null }
-        val replies = YouTubeWeb.comments(withReplies.repliesToken!!)
-        assertTrue("replies", replies.comments.isNotEmpty())
-        println("images on first page: " + top.comments.count { it.image != null })
-        val more = YouTubeWeb.comments(top.continuation!!)
-        assertTrue(more.comments.isNotEmpty())
-    }
-
     @Test fun tvSignInCode() = runBlocking {
         val repo = AccountRepository(MemorySecureStore())
         val code = repo.startTvSignIn()

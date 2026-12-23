@@ -119,7 +119,6 @@ class ScreensTest {
     }
 
     private val hooks = object : ActivityHooks {
-        override val isInPictureInPicture = false
         override fun setFullscreen(on: Boolean, portraitVideo: Boolean) {}
         override fun ensureMediaSession() {}
     }
@@ -347,32 +346,6 @@ class ScreensTest {
         assert(c.account.tv.value == null)
     }
 
-    @Test fun commentsLive() {
-        val ctrl = com.streamtube.app.ui.screens.comments.CommentsController(kotlinx.coroutines.MainScope(), c, "dQw4w9WgXcQ")
-        host {
-            com.streamtube.app.ui.screens.comments.CommentsSection(
-                ctrl, onLink = {}, progress = kotlinx.coroutines.flow.MutableStateFlow(com.streamtube.app.player.Progress(positionMs = 120_000)), onSeek = {},
-            )
-        }
-        waitFor { ctrl.state.value.items.isNotEmpty() }
-        settle(4000)
-        shot("comments_top")
-        assert(exists("Sign in to add a comment"))
-        compose.onNode(hasText("Newest")).performClick()
-        waitFor { ctrl.state.value.sort == com.streamtube.app.ui.screens.comments.CommentSort.Newest && ctrl.state.value.items.isNotEmpty() && !ctrl.state.value.loading }
-        settle(3000)
-        shot("comments_newest")
-        compose.onNode(hasText("Timed")).performClick()
-        waitFor { !ctrl.state.value.timedLoading }
-        settle(2000)
-        shot("comments_timed")
-        val firstReplies = ctrl.state.value.items.firstOrNull { it.repliesToken != null }
-        if (firstReplies != null) {
-            ctrl.loadReplies(firstReplies)
-            waitFor { ctrl.replies.value[firstReplies.id]?.items?.isNotEmpty() == true }
-        }
-    }
-
     @Test fun searchFiltersSheet() {
         host { SearchScreen("lofi hip hop") }
         waitFor { exists(" views") }
@@ -388,7 +361,7 @@ class ScreensTest {
 
     @Test fun shortsLive() {
         host { com.streamtube.app.ui.screens.shorts.ShortsScreen(session = null) }
-        waitFor(90_000) { exists("Comments") || exists("Couldn't") }
+        waitFor(90_000) { exists("Share") || exists("Couldn't") }
         settle(5000)
         shot("shorts")
         assert(!exists("Couldn't")) { "Shorts failed to load" }
@@ -430,10 +403,6 @@ class ScreensTest {
         compose.onAllNodes(hasContentDescription("Dislike")).onFirst().performClick()
         settle(1500)
         assert(exists("Remove dislike") || compose.onAllNodes(hasContentDescription("Remove dislike")).fetchSemanticsNodes().isNotEmpty())
-        compose.onAllNodes(hasText("Comments")).onFirst().performClick()
-        waitFor { exists("Newest") }
-        settle(5000)
-        shot("app_watch_comments")
     }
 }
 
@@ -445,7 +414,6 @@ class LightScreensTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
     private val c get() = ApplicationProvider.getApplicationContext<StreamTubeApp>().container
     private val hooks = object : ActivityHooks {
-        override val isInPictureInPicture = false
         override fun setFullscreen(on: Boolean, portraitVideo: Boolean) {}
         override fun ensureMediaSession() {}
     }

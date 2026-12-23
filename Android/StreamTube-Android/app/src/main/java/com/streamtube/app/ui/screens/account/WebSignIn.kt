@@ -91,7 +91,7 @@ internal fun parseCookies(header: String?): Map<String, String> =
     }.toMap()
 
 /**
- * Google's sign-in page in a WebView, for the browser session (comments). Once YouTube shows the
+ * Google's sign-in page in a WebView, for the browser session. Once YouTube shows the
  * signed-in page, its cookies are handed to [AccountRepository.connectWeb] and the WebView's own
  * copy is deleted.
  */

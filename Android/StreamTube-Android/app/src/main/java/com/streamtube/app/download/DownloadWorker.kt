@@ -3,7 +3,6 @@ package com.streamtube.app.download
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
-import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
@@ -13,7 +12,6 @@ import android.media.MediaFormat
 import android.media.MediaMuxer
 import android.os.Build
 import android.os.Environment
-import android.provider.MediaStore
 import androidx.core.app.NotificationCompat
 import androidx.work.CoroutineWorker
 import androidx.work.ForegroundInfo
@@ -189,17 +187,9 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
         }
     }
 
-    /** Moves the finished file to Downloads/StreamTube, or the app's own folder before Android 10. */
+    /** Moves the finished file to the app's own folder on shared storage. */
     private fun publish(file: File, name: String, mime: String): Pair<String?, String?> {
         val ctx = applicationContext
-        if (container.settings.current.dlPublicFolder && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            val uri = DownloadRepository.publicOutput(ctx, name, mime)
-            if (uri != null) {
-                ctx.contentResolver.openOutputStream(uri)?.use { os -> file.inputStream().use { it.copyTo(os) } }
-                ctx.contentResolver.update(uri, ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) }, null, null)
-                return null to uri.toString()
-            }
-        }
         val dir = File(ctx.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: ctx.filesDir, "Stream Tube").apply { mkdirs() }
         val dest = File(dir, name)
         file.copyTo(dest, overwrite = true)

@@ -98,7 +98,7 @@ sealed interface PlayerEvent {
 /**
  * Owns the app's single ExoPlayer: loading videos, the play queue, quality / audio /
  * caption choices, SponsorBlock skipping, resume positions and history.
- * The watch page, mini player, notification and picture-in-picture all show this player.
+ * The watch page, mini player and notification all show this player.
  */
 private const val AUTOPLAY_SECONDS = 5
 
@@ -135,9 +135,6 @@ class PlayerManager(
 
     private val _events = MutableSharedFlow<PlayerEvent>(extraBufferCapacity = 8)
     val events: SharedFlow<PlayerEvent> = _events
-
-    /** Set by the activity: while in picture-in-picture the app counts as visible. */
-    @Volatile var inPictureInPicture = false
 
     private var loadJob: Job? = null
     private var tickJob: Job? = null
@@ -208,9 +205,9 @@ class PlayerManager(
             override fun onStop(owner: LifecycleOwner) {
                 savePosition()
                 val s = settings.current
-                if (!inPictureInPicture && !s.backgroundPlay && player.isPlaying) {
+                if (!s.backgroundPlay && player.isPlaying) {
                     player.pause()
-                } else if (!inPictureInPicture && s.backgroundPlay) {
+                } else if (s.backgroundPlay) {
                     // Drop video decoding while playing in the background so audio stays smooth and saves battery.
                     trackSelector.parameters = trackSelector.buildUponParameters()
                         .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, true)
@@ -557,7 +554,6 @@ class PlayerManager(
     fun applyTrackPreferences() {
         val s = settings.current
         val mimes = when (s.preferredCodec) {
-            "av1" -> arrayOf(MimeTypes.VIDEO_AV1, MimeTypes.VIDEO_VP9, MimeTypes.VIDEO_H264)
             "vp9" -> arrayOf(MimeTypes.VIDEO_VP9, MimeTypes.VIDEO_H264)
             "h264" -> arrayOf(MimeTypes.VIDEO_H264)
             else -> emptyArray()

@@ -2,13 +2,8 @@ package com.streamtube.app.ui
 
 import androidx.compose.ui.res.stringResource
 import com.streamtube.app.R
-import android.Manifest
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.content.res.Configuration
-import android.os.Build
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -65,7 +60,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.content.ContextCompat
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -96,17 +90,14 @@ import com.streamtube.app.ui.screens.shorts.ShortsScreen
 import com.streamtube.app.ui.screens.subscriptions.SubscriptionsScreen
 import com.streamtube.app.ui.screens.watch.PlayerSheet
 import com.streamtube.app.ui.screens.watch.PlayerSheetState
-import com.streamtube.app.ui.screens.watch.VideoSurface
 import com.streamtube.app.ui.theme.StreamTubeTheme
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
-/** What the activity does for the UI: fullscreen, picture-in-picture, the media session. */
+/** What the activity does for the UI: fullscreen, the media session. */
 interface ActivityHooks {
-    val isInPictureInPicture: Boolean
     fun setFullscreen(on: Boolean, portraitVideo: Boolean)
     fun ensureMediaSession()
-    fun setPipSourceRect(rect: android.graphics.Rect?) {}
     /** Emits when the device is turned upright during landscape fullscreen (#488). */
     val exitFullscreen: kotlinx.coroutines.flow.Flow<Unit> get() = kotlinx.coroutines.flow.emptyFlow()
 }
@@ -144,7 +135,6 @@ fun StreamTubeRoot(container: AppContainer, hooks: ActivityHooks, links: Flow<St
             }
         }
 
-        val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
         val actions = remember(nav) {
             object : AppActions {
@@ -223,9 +213,6 @@ fun StreamTubeRoot(container: AppContainer, hooks: ActivityHooks, links: Flow<St
         LaunchedEffect(hasPlayer) {
             if (hasPlayer) {
                 hooks.ensureMediaSession()
-                if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-                    notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
-                }
             } else {
                 sheet.fullscreen = false
                 sheet.progress.snapTo(1f)
@@ -246,12 +233,6 @@ fun StreamTubeRoot(container: AppContainer, hooks: ActivityHooks, links: Flow<St
         }
 
         CompositionLocalProvider(LocalContainer provides container, LocalSettings provides settings, LocalActions provides actions, LocalTabReselect provides reselect) {
-            if (hooks.isInPictureInPicture && hasPlayer) {
-                Box(Modifier.fillMaxSize().background(Color.Black)) {
-                    VideoSurface(manager.player, Modifier.fillMaxSize(), captionScale = settings.captionScale * 0.8f, captionBackground = settings.captionBackground)
-                }
-                return@CompositionLocalProvider
-            }
             val backStack by nav.currentBackStackEntryAsState()
             val dest = backStack?.destination
             val showBottomBar = dest != null && !(dest.hasRoute<SearchRoute>() || dest.hasRoute<SettingsRoute>() || dest.hasRoute<ShortsViewerRoute>() || (settings.shortsFullscreen && dest.hasRoute<ShortsRoute>()) || dest.hasRoute<WebSignInRoute>() || dest.hasRoute<AccountRoute>())
@@ -361,8 +342,7 @@ fun StreamTubeRoot(container: AppContainer, hooks: ActivityHooks, links: Flow<St
                         manager, sheet, bottomBarHeight = barHeight,
                         onDownload = { playerState.current?.let { downloadFor = it } },
                         onSave = { playerState.current?.let { saveFor = it } },
-                        onClosed = { hooks.setPipSourceRect(null) },
-                        onPipRectChanged = { rect -> hooks.setPipSourceRect(rect) },
+                        onClosed = {},
                     )
                 }
 

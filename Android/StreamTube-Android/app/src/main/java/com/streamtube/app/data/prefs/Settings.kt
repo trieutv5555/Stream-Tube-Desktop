@@ -62,7 +62,6 @@ data class AppSettings(
     // Appearance
     val theme: String = "system",
     val amoled: Boolean = false,
-    val dynamicColor: Boolean = false,
     val accent: Long = 0xFFFF0033,
     val roundedThumbnails: Boolean = true,
     val startPage: String = "home",
@@ -81,7 +80,6 @@ data class AppSettings(
     val hideSubscriberCounts: Boolean = false,
     val hideExplore: Boolean = false,
     val hideShortsNavButton: Boolean = false,
-    val hideComments: Boolean = false,
     val hideRelated: Boolean = false,
     val hideDescription: Boolean = false,
     val hideChapters: Boolean = false,
@@ -91,11 +89,11 @@ data class AppSettings(
     /** Videos marked "Not interested": kept out of every feed. */
     val notInterested: Set<String> = emptySet(),
     // Player
-    val qualityWifi: Int = 0,
+    val qualityWifi: Int = 720,
     val qualityMobile: Int = 480,
     val rememberQuality: Boolean = false,
     val lastQuality: Int = 0,
-    val preferredCodec: String = "auto",
+    val preferredCodec: String = "h264",
     val audioOnly: Boolean = false,
     val defaultSpeed: Float = 1f,
     val rememberSpeedPerChannel: Boolean = false,
@@ -104,7 +102,6 @@ data class AppSettings(
     val loop: Boolean = false,
     val resumePlayback: Boolean = true,
     val backgroundPlay: Boolean = true,
-    val autoPip: Boolean = true,
     val doubleTapSeekSec: Int = 10,
     val holdForSpeed: Boolean = true,
     val holdSpeed: Float = 2f,
@@ -144,10 +141,9 @@ data class AppSettings(
     val daServer: String = "https://sponsor.ajay.app",
     val daThumbServer: String = "https://dearrow-thumb.ajay.app",
     // Downloads
-    val dlQuality: Int = 720,
+    val dlQuality: Int = 480,
     val dlAudioOnly: Boolean = false,
     val dlWifiOnly: Boolean = false,
-    val dlPublicFolder: Boolean = true,
     // History & privacy
     val saveWatchHistory: Boolean = true,
     val saveSearchHistory: Boolean = true,
@@ -166,7 +162,6 @@ data class AppSettings(
 object K {
     val theme = stringPreferencesKey("theme")
     val amoled = booleanPreferencesKey("amoled")
-    val dynamicColor = booleanPreferencesKey("dynamic_color")
     val accent = longPreferencesKey("accent")
     val roundedThumbnails = booleanPreferencesKey("rounded_thumbnails")
     val startPage = stringPreferencesKey("start_page")
@@ -184,7 +179,6 @@ object K {
     val hideSubscriberCounts = booleanPreferencesKey("hide_subscriber_counts")
     val hideExplore = booleanPreferencesKey("hide_explore")
     val hideShortsNavButton = booleanPreferencesKey("hide_shorts_nav")
-    val hideComments = booleanPreferencesKey("hide_comments")
     val hideRelated = booleanPreferencesKey("hide_related")
     val hideDescription = booleanPreferencesKey("hide_description")
     val hideChapters = booleanPreferencesKey("hide_chapters")
@@ -204,7 +198,6 @@ object K {
     val loop = booleanPreferencesKey("loop")
     val resumePlayback = booleanPreferencesKey("resume_playback")
     val backgroundPlay = booleanPreferencesKey("background_play")
-    val autoPip = booleanPreferencesKey("auto_pip")
     val doubleTapSeekSec = intPreferencesKey("double_tap_seek")
     val holdForSpeed = booleanPreferencesKey("hold_for_speed")
     val holdSpeed = floatPreferencesKey("hold_speed")
@@ -241,7 +234,6 @@ object K {
     val dlQuality = intPreferencesKey("dl_quality")
     val dlAudioOnly = booleanPreferencesKey("dl_audio_only")
     val dlWifiOnly = booleanPreferencesKey("dl_wifi_only")
-    val dlPublicFolder = booleanPreferencesKey("dl_public_folder")
     val saveWatchHistory = booleanPreferencesKey("save_watch_history")
     val saveSearchHistory = booleanPreferencesKey("save_search_history")
     val ipv4Only = booleanPreferencesKey("ipv4_only")
@@ -270,7 +262,6 @@ fun Preferences.toSettings(): AppSettings {
     return AppSettings(
         theme = this[K.theme] ?: d.theme,
         amoled = this[K.amoled] ?: d.amoled,
-        dynamicColor = this[K.dynamicColor] ?: d.dynamicColor,
         accent = this[K.accent] ?: d.accent,
         roundedThumbnails = this[K.roundedThumbnails] ?: d.roundedThumbnails,
         startPage = this[K.startPage] ?: d.startPage,
@@ -288,7 +279,6 @@ fun Preferences.toSettings(): AppSettings {
         hideSubscriberCounts = this[K.hideSubscriberCounts] ?: d.hideSubscriberCounts,
         hideExplore = this[K.hideExplore] ?: d.hideExplore,
         hideShortsNavButton = this[K.hideShortsNavButton] ?: d.hideShortsNavButton,
-        hideComments = this[K.hideComments] ?: d.hideComments,
         hideRelated = this[K.hideRelated] ?: d.hideRelated,
         hideDescription = this[K.hideDescription] ?: d.hideDescription,
         hideChapters = this[K.hideChapters] ?: d.hideChapters,
@@ -308,7 +298,6 @@ fun Preferences.toSettings(): AppSettings {
         loop = this[K.loop] ?: d.loop,
         resumePlayback = this[K.resumePlayback] ?: d.resumePlayback,
         backgroundPlay = this[K.backgroundPlay] ?: d.backgroundPlay,
-        autoPip = this[K.autoPip] ?: d.autoPip,
         doubleTapSeekSec = this[K.doubleTapSeekSec] ?: d.doubleTapSeekSec,
         holdForSpeed = this[K.holdForSpeed] ?: d.holdForSpeed,
         holdSpeed = this[K.holdSpeed] ?: d.holdSpeed,
@@ -345,7 +334,6 @@ fun Preferences.toSettings(): AppSettings {
         dlQuality = this[K.dlQuality] ?: d.dlQuality,
         dlAudioOnly = this[K.dlAudioOnly] ?: d.dlAudioOnly,
         dlWifiOnly = this[K.dlWifiOnly] ?: d.dlWifiOnly,
-        dlPublicFolder = this[K.dlPublicFolder] ?: d.dlPublicFolder,
         saveWatchHistory = this[K.saveWatchHistory] ?: d.saveWatchHistory,
         saveSearchHistory = this[K.saveSearchHistory] ?: d.saveSearchHistory,
         ipv4Only = this[K.ipv4Only] ?: d.ipv4Only,

@@ -95,7 +95,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
-import com.streamtube.app.data.model.Comment
 import com.streamtube.app.data.model.VideoDetails
 import com.streamtube.app.data.model.VideoItem
 import com.streamtube.app.player.PlayerManager
@@ -117,9 +116,9 @@ import com.streamtube.app.ui.components.shimmer
 import com.streamtube.app.ui.theme.StreamTubeTheme
 import com.streamtube.app.util.Format
 
-enum class WatchPanel { Description, Comments, Chapters, Queue, LiveChat }
+enum class WatchPanel { Description, Chapters, Queue }
 
-/** Returns a handler for links in descriptions and comments. */
+/** Returns a handler for links in descriptions. */
 @Composable
 fun rememberLinkHandler(manager: PlayerManager, onSeek: () -> Unit): (String) -> Unit {
     val actions = LocalActions.current
@@ -161,7 +160,6 @@ fun WatchDetails(
     val cue = remember(cues, progress.positionMs / 500) { cues.firstOrNull { progress.positionMs in it.startMs..(it.endMs + 1500) } }
     LaunchedEffect(vm) { vm.messages.collect { actions.toast(it) } }
     val watchLater by vm.inWatchLater.collectAsState()
-    val commentsCtrl by vm.comments.collectAsState()
     val branding = rememberBranding(v)
     val listState = rememberLazyListState()
     val related = remember(d) { d?.related?.filterIsInstance<VideoItem>().orEmpty() }
@@ -236,18 +234,6 @@ fun WatchDetails(
                     ActionPill(Icons.Outlined.Headphones, if (state.audioOnly) stringResource(R.string.ui_watch_audio_only_on) else stringResource(R.string.ui_player_audio_only), selected = state.audioOnly) { manager.setAudioOnly(!state.audioOnly) }
                 }
                 if (state.queue.size > 1) item { ActionPill(Icons.AutoMirrored.Outlined.QueueMusic, stringResource(R.string.ui_watch_queue_count, state.queueIndex + 1, state.queue.size)) { onPanel(WatchPanel.Queue) } }
-            }
-        }
-        if (!settings.hideComments) item(key = "comments") {
-            val live = vm.liveChat.collectAsState().value
-            if (live != null) LiveChatTeaser(live) { onPanel(WatchPanel.LiveChat) }
-            else commentsCtrl?.let { ctrl ->
-                val cs by ctrl.state.collectAsState()
-                CommentsTeaser(
-                    count = cs.countText?.let { t -> t.filter(Char::isDigit).toLongOrNull()?.takeIf { t.none(Char::isLetter) }?.let(Format::compact) ?: t } ?: cs.items.size.takeIf { it > 0 }?.let { if (cs.endReached) "$it" else "$it+" },
-                    first = cs.items.firstOrNull(), loading = cs.loading,
-                    disabled = cs.disabled, onClick = { onPanel(WatchPanel.Comments) },
-                )
             }
         }
         val chapters = d?.chapters.orEmpty()
@@ -335,32 +321,6 @@ private fun GlowBox(active: Boolean, shape: androidx.compose.ui.graphics.Shape, 
         Modifier.graphicsLayer { val k = 1f + 0.04f * strength * wave; scaleX = k; scaleY = k }
             .then(if (strength > 0.01f) Modifier.border((1.5f + 1.5f * wave).dp, color.copy(alpha = strength * (0.55f + 0.45f * wave)), shape) else Modifier),
     ) { content() }
-}
-
-@Composable
-private fun CommentsTeaser(count: String?, first: com.streamtube.app.data.innertube.WebComment?, loading: Boolean, disabled: Boolean, onClick: () -> Unit) {
-    Surface(
-        onClick = onClick, enabled = !disabled, shape = RoundedCornerShape(12.dp), color = StreamTubeTheme.extra.chip,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
-    ) {
-        Column(Modifier.padding(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.ui_watch_comments), style = MaterialTheme.typography.titleSmall)
-                if (count != null) { Spacer(Modifier.width(6.dp)); Text(count, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-            }
-            Spacer(Modifier.height(8.dp))
-            when {
-                disabled -> Text(stringResource(R.string.ui_watch_comments_off), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                first != null -> Row(verticalAlignment = Alignment.CenterVertically) {
-                    Avatar(first.authorAvatar, 24.dp)
-                    Spacer(Modifier.width(8.dp))
-                    Text(first.text.ifEmpty { "GIF" }, style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                }
-                loading -> Box(Modifier.fillMaxWidth(0.8f).height(14.dp).shimmer())
-                else -> Text(stringResource(R.string.ui_watch_no_comments), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-    }
 }
 
 private fun plain(text: String, html: Boolean): String =
@@ -484,20 +444,6 @@ private fun Stat(value: String, label: String) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
-}
-
-@Composable
-fun CommentsPanel(vm: WatchViewModel, manager: PlayerManager, onLink: (String) -> Unit, onClose: () -> Unit) {
-    val ctrl by vm.comments.collectAsState()
-    val c = ctrl ?: return
-    val st by c.state.collectAsState()
-    val playerState by manager.state.collectAsState()
-    val creatorAvatar = playerState.details?.channelAvatar ?: playerState.current?.channelAvatar
-    PanelScaffold(stringResource(R.string.ui_watch_comments), subtitle = st.countText, onClose = onClose) {
-        com.streamtube.app.ui.screens.comments.CommentsSection(
-            c, onLink, progress = manager.progress, onSeek = { manager.seekTo(it) }, creatorAvatar = creatorAvatar,
-        )
     }
 }
 

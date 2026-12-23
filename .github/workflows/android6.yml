@@ -1,0 +1,46 @@
+name: Android 6
+
+# The android-6 branch only: builds the signed APK, then starts it on an Android 6.0 emulator.
+on:
+  push:
+    branches: ["android-6"]
+    paths: ["Android/**", ".github/workflows/android6.yml", ".github/workflows/android.yml", "scripts/android6_smoke_test.sh"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android6-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    uses: ./.github/workflows/android.yml
+    secrets: inherit
+
+  emulator:
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: streamtube-android
+          path: dist
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools emulator system-images;android-23;google_apis;x86_64
+      - name: Allow hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install and start the app on Android 6.0
+        run: bash scripts/android6_smoke_test.sh dist/*.apk
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: android6-emulator
+          path: smoke/

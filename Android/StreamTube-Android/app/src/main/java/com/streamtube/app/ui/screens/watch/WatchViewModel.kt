@@ -10,7 +10,6 @@ import com.streamtube.app.data.db.AppDatabase
 import com.streamtube.app.data.prefs.K
 import com.streamtube.app.data.services.Votes
 import com.streamtube.app.ui.describe
-import com.streamtube.app.ui.screens.comments.CommentsController
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,7 +25,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-/** Per-video extras around the player: rating, votes, comments, calls to action and library state. */
+/** Per-video extras around the player: rating, votes, calls to action and library state. */
 @OptIn(ExperimentalCoroutinesApi::class)
 class WatchViewModel(private val c: AppContainer) : ViewModel() {
     private val videoId = c.player.state.map { it.current?.id }.distinctUntilChanged()
@@ -34,14 +33,6 @@ class WatchViewModel(private val c: AppContainer) : ViewModel() {
 
     private val _votes = MutableStateFlow<Votes?>(null)
     val votes: StateFlow<Votes?> = _votes.asStateFlow()
-
-    private val _comments = MutableStateFlow<CommentsController?>(null)
-    /** The current video's comment section. */
-    val comments: StateFlow<CommentsController?> = _comments.asStateFlow()
-
-    private val _liveChat = MutableStateFlow<LiveChatController?>(null)
-    /** The chat of the current video when it is a live stream. */
-    val liveChat: StateFlow<LiveChatController?> = _liveChat.asStateFlow()
 
     private val _endScreen = MutableStateFlow<List<com.streamtube.app.data.innertube.EndScreenElement>>(emptyList())
     /** The creator's end screen cards for the current video. */
@@ -70,19 +61,9 @@ class WatchViewModel(private val c: AppContainer) : ViewModel() {
             videoId.collect { id ->
                 _votes.value = null
                 _endScreen.value = emptyList()
-                _comments.value = id?.let { CommentsController(viewModelScope, c, it) }
                 if (id == null) return@collect
                 val s = c.settings.current
                 if (s.rydEnabled) launch { _votes.value = runCatching { c.dislikes.votes(id) }.getOrNull() }
-                if (!s.hideComments) _comments.value?.load()
-            }
-        }
-        viewModelScope.launch {
-            c.player.state.map { d -> d.details?.takeIf { it.isLive }?.let { it.id to it.channelUrl } }.distinctUntilChanged().collect { live ->
-                _liveChat.value?.stop()
-                _liveChat.value = live?.takeIf { !c.settings.current.hideComments }?.let { (id, url) ->
-                    LiveChatController(viewModelScope, c, id, url).also { it.start() }
-                }
             }
         }
         // End screens only matter in a video's last seconds: read them once it gets close.

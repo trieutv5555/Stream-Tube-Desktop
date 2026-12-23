@@ -154,7 +154,7 @@ private fun SignedOut(onWebSignIn: () -> Unit, onCode: () -> Unit, busy: Boolean
         AppLogo()
         Spacer(Modifier.height(8.dp))
         Text(
-            "Sign in to like and dislike, subscribe, comment and reply, and get your own recommendations.",
+            "Sign in to like and dislike, subscribe, and get your own recommendations.",
             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(28.dp))
@@ -279,7 +279,7 @@ private fun SignedIn(
         Spacer(Modifier.height(20.dp))
         SessionRow(
             Icons.Outlined.Language, "Google session",
-            if (web != null) "Connected · comments, replies and comment likes" else "Needed to comment and reply",
+            if (web != null) "Connected · likes, subscriptions and your home feed" else "Optional · if the page doesn't open, use the code sign-in",
             action = if (web != null) "Remove" else "Sign in", onAction = if (web != null) onDisconnectWeb else onWebSignIn,
         )
         SessionRow(

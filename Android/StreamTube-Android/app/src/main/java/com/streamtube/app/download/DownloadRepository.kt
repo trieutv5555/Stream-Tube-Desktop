@@ -1,10 +1,7 @@
 package com.streamtube.app.download
 
-import android.content.ContentValues
 import android.content.Context
 import android.net.Uri
-import android.os.Build
-import android.provider.MediaStore
 import androidx.work.Constraints
 import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
@@ -74,17 +71,5 @@ class DownloadRepository(
     companion object {
         fun sanitize(name: String): String =
             name.replace(Regex("[\\\\/:*?\"<>|\\p{Cntrl}]"), "_").trim().take(120).ifBlank { "video" }
-
-        /** Inserts a pending entry in the public Downloads/StreamTube folder (Android 10+). */
-        fun publicOutput(context: Context, fileName: String, mime: String): Uri? {
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return null
-            val values = ContentValues().apply {
-                put(MediaStore.Downloads.DISPLAY_NAME, fileName)
-                put(MediaStore.Downloads.MIME_TYPE, mime)
-                put(MediaStore.Downloads.RELATIVE_PATH, "Download/Stream Tube")
-                put(MediaStore.Downloads.IS_PENDING, 1)
-            }
-            return context.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
-        }
     }
 }

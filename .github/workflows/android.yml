@@ -59,7 +59,6 @@ jobs:
             --tests "com.streamtube.app.NewFeaturesTest" \
             --tests "com.streamtube.app.ScreensTest" \
             --tests "com.streamtube.app.AccountSyncTest" \
-            --tests "com.streamtube.app.LiveChatTest" \
             --tests "com.streamtube.app.EndScreenTest" \
             --tests "com.streamtube.app.LocaleParseTest" \
             --tests "com.streamtube.app.RotationExitTest" \
@@ -164,18 +163,18 @@ jobs:
           version=$(grep -m1 'versionName' app/build.gradle.kts | cut -d'"' -f2)
           mkdir -p ../../dist
           apk=$(find app/build/outputs/apk/release -name "*.apk" | head -n1)
-          cp "$apk" "../../dist/StreamTube-Android-${version}.apk"
+          cp "$apk" "../../dist/StreamTube-Android6-${version}.apk"
           ls -lh "../../dist/"
 
       - name: Verify APK signature
         if: github.event_name != 'pull_request'
         run: |
           apksigner=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n1)
-          "$apksigner" verify --verbose dist/StreamTube-Android-*.apk
+          "$apksigner" verify --verbose --min-sdk-version 23 dist/StreamTube-Android6-*.apk
 
       - uses: actions/upload-artifact@v7
         if: github.event_name != 'pull_request'
         with:
           name: streamtube-android
-          path: dist/StreamTube-Android-*.apk
+          path: dist/StreamTube-Android6-*.apk
           if-no-files-found: error

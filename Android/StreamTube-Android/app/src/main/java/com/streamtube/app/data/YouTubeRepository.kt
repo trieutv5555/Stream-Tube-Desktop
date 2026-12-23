@@ -5,7 +5,6 @@ import com.streamtube.app.data.model.ChannelDetails
 import com.streamtube.app.data.model.ChannelItem
 import com.streamtube.app.data.model.ChannelTab
 import com.streamtube.app.data.model.Chapter
-import com.streamtube.app.data.model.Comment
 import com.streamtube.app.data.model.ContentItem
 import com.streamtube.app.data.model.MediaStream
 import com.streamtube.app.data.model.PagedResult
@@ -27,8 +26,6 @@ import org.schabi.newpipe.extractor.channel.ChannelInfo
 import org.schabi.newpipe.extractor.channel.ChannelInfoItem
 import org.schabi.newpipe.extractor.channel.tabs.ChannelTabInfo
 import org.schabi.newpipe.extractor.channel.tabs.ChannelTabs
-import org.schabi.newpipe.extractor.comments.CommentsInfo
-import org.schabi.newpipe.extractor.comments.CommentsInfoItem
 import org.schabi.newpipe.extractor.feed.FeedInfo
 import org.schabi.newpipe.extractor.kiosk.KioskInfo
 import org.schabi.newpipe.extractor.linkhandler.ListLinkHandler
@@ -123,17 +120,6 @@ class YouTubeRepository {
                 d.channelAvatar?.let { channelAvatarCache[d.channelUrl] = it }
             }
         }
-    }
-
-    suspend fun comments(videoId: String): PagedResult<Comment> = io {
-        val info = CommentsInfo.getInfo(yt, "https://www.youtube.com/watch?v=$videoId")
-        if (info.isCommentsDisabled) throw CommentsDisabledException()
-        PagedResult(info.relatedItems.map(::mapComment), info.nextPage)
-    }
-
-    suspend fun commentsMore(videoId: String, page: Page): PagedResult<Comment> = io {
-        val more = CommentsInfo.getMoreItems(yt, "https://www.youtube.com/watch?v=$videoId", page)
-        PagedResult(more.items.map(::mapComment), more.nextPage)
     }
 
     suspend fun channel(url: String): ChannelDetails = io {
@@ -332,25 +318,6 @@ class YouTubeRepository {
         )
     }
 
-    private fun mapComment(c: CommentsInfoItem) = Comment(
-        id = c.commentId ?: c.url.orEmpty(),
-        author = c.uploaderName.orEmpty(),
-        authorUrl = c.uploaderUrl.orEmpty(),
-        authorAvatar = best(c.uploaderAvatars, 88),
-        text = c.commentText.content,
-        isHtml = c.commentText.type == Description.Type.HTML,
-        publishedText = c.textualUploadDate.orEmpty(),
-        likeCount = c.likeCount,
-        likeText = c.textualLikeCount,
-        replyCount = c.replyCount.coerceAtLeast(0),
-        replies = c.replies,
-        pinned = c.isPinned,
-        hearted = c.isHeartedByUploader,
-        isChannelOwner = c.isChannelOwner,
-        verified = c.isUploaderVerified,
-        edited = c.isEdited,
-    )
-
     fun mapItem(item: InfoItem): ContentItem? = when (item) {
         is StreamInfoItem -> mapStream(item)
         is ChannelInfoItem -> ChannelItem(
@@ -413,8 +380,6 @@ class YouTubeRepository {
         }
     }
 }
-
-class CommentsDisabledException : Exception("Comments are turned off")
 
 sealed interface ResolvedLink {
     data class Video(val id: String, val startSec: Long) : ResolvedLink

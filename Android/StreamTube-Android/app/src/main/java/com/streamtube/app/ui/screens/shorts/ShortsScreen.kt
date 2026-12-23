@@ -39,7 +39,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.Comment
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
@@ -90,7 +89,6 @@ import androidx.media3.exoplayer.ExoPlayer
 import coil3.compose.AsyncImage
 import com.streamtube.app.AppContainer
 import com.streamtube.app.data.SearchFilter
-import com.streamtube.app.data.model.Comment
 import com.streamtube.app.data.model.VideoDetails
 import com.streamtube.app.data.model.VideoItem
 import com.streamtube.app.data.services.Votes
@@ -256,7 +254,6 @@ fun ShortsScreen(session: ShortsSession?) {
     val loading by vm.loading.collectAsState()
     val error by vm.error.collectAsState()
     val shorts = remember(c) { ShortsPlayer(c) }
-    var commentsFor by remember { mutableStateOf<VideoItem?>(null) }
     var descriptionFor by remember { mutableStateOf<VideoItem?>(null) }
 
     // Settings â€º Shorts â€º Full screen Shorts: hide the status and navigation bars while here.
@@ -304,7 +301,7 @@ fun ShortsScreen(session: ShortsSession?) {
                     onDispose { shorts.player.removeListener(l) }
                 }
                 VerticalPager(pager, Modifier.fillMaxSize(), beyondViewportPageCount = 1, key = { items[it].id }) { page ->
-                    ShortPage(items[page], active = pager.currentPage == page, shorts = shorts, onComments = { commentsFor = it }, onDescription = { descriptionFor = it })
+                    ShortPage(items[page], active = pager.currentPage == page, shorts = shorts, onDescription = { descriptionFor = it })
                 }
             }
         }
@@ -314,13 +311,12 @@ fun ShortsScreen(session: ShortsSession?) {
             Spacer(Modifier.weight(1f))
             IconButton(onClick = { actions.openSearch() }) { Icon(Icons.Outlined.Search, stringResource(R.string.app_common_search), tint = Color.White) }
         }
-        ShortsSheet(commentsFor, onDismiss = { commentsFor = null }) { v -> ShortsComments(c, v) { commentsFor = null } }
         ShortsSheet(descriptionFor, onDismiss = { descriptionFor = null }) { v -> ShortsDescription(c, v) { descriptionFor = null } }
     }
 }
 
 /**
- * A panel over the bottom of the Short (comments, description): a fixed height, so its list
+ * A panel over the bottom of the Short (the description): a fixed height, so its list
  * scrolls on its own instead of fighting a resizing sheet. Swipe it down, tap above it or go back to close.
  */
 @Composable
@@ -351,7 +347,7 @@ private fun androidx.compose.foundation.layout.BoxScope.ShortsSheet(target: Vide
 }
 
 @Composable
-private fun ShortPage(video: VideoItem, active: Boolean, shorts: ShortsPlayer, onComments: (VideoItem) -> Unit, onDescription: (VideoItem) -> Unit) {
+private fun ShortPage(video: VideoItem, active: Boolean, shorts: ShortsPlayer, onDescription: (VideoItem) -> Unit) {
     val c = LocalContainer.current
     val actions = LocalActions.current
     val settings = LocalSettings.current
@@ -461,7 +457,6 @@ private fun ShortPage(video: VideoItem, active: Boolean, shorts: ShortsPlayer, o
             RailButton(Icons.Filled.ThumbDown, votes?.dislikes?.takeIf { it >= 0 }?.let { Format.compact(it + if (disliked) 1 else 0) } ?: stringResource(R.string.app_common_dislike), active = disliked) {
                 rate(if (disliked) com.streamtube.app.data.Rating.None else com.streamtube.app.data.Rating.Disliked)
             }
-            if (!settings.hideComments) RailButton(Icons.AutoMirrored.Filled.Comment, stringResource(R.string.app_common_comments)) { onComments(video) }
             RailButton(Icons.Filled.Share, "Share") { actions.share(video.title, "https://youtube.com/shorts/${video.id}") }
             RailButton(Icons.Filled.MoreVert, "") { actions.showVideoMenu(details?.toVideoItem()?.copy(isShort = true) ?: video) }
         }
@@ -583,25 +578,6 @@ private fun RailButton(icon: ImageVector, label: String, active: Boolean = false
             Box(contentAlignment = Alignment.Center) { Icon(icon, label, tint = if (active) Color.Black else Color.White, modifier = Modifier.size(22.dp)) }
         }
         if (label.isNotEmpty()) Text(label, color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Medium)
-    }
-}
-
-@Composable
-private fun ShortsComments(c: AppContainer, video: VideoItem, onDismiss: () -> Unit) {
-    val scope = rememberCoroutineScope()
-    val ctrl = remember(video.id) { com.streamtube.app.ui.screens.comments.CommentsController(scope, c, video.id) }
-    val state by ctrl.state.collectAsState()
-    val actions = LocalActions.current
-    val onLink: (String) -> Unit = { if (!actions.handleLink(it)) actions.openUrl(it) }
-    androidx.activity.compose.BackHandler(onBack = onDismiss)
-    com.streamtube.app.ui.screens.watch.PanelScaffold(stringResource(R.string.app_common_comments), subtitle = state.countText, onClose = onDismiss) {
-        com.streamtube.app.ui.screens.comments.CommentsSection(
-            ctrl = ctrl,
-            onLink = onLink,
-            modifier = Modifier.fillMaxSize(),
-            onSignIn = { onDismiss(); actions.openAccount() },
-            creatorAvatar = c.youtube.cachedDetails(video.id)?.channelAvatar ?: video.channelAvatar,
-        )
     }
 }
 

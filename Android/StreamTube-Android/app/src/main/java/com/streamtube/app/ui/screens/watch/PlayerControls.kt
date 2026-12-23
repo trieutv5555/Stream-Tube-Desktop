@@ -133,7 +133,7 @@ fun PlayerControls(
     onOpenSettings: () -> Unit,
     onOpenChapters: () -> Unit,
     modifier: Modifier = Modifier,
-    /** Like, dislike, comments, save and share, under the seek bar in fullscreen (as on YouTube). */
+    /** Like, dislike, save and share, under the seek bar in fullscreen (as on YouTube). */
     fullscreenActions: (@Composable () -> Unit)? = null,
     /** Fullscreen: swiping up on the video shows More videos. */
     onSwipeUp: () -> Unit = {},

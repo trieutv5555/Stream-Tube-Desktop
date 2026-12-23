@@ -19,8 +19,8 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.streamtube.app"
-        minSdk = 26
+        applicationId = "com.streamtube.app.android6"
+        minSdk = 23
         targetSdk = 36
         versionCode = 7
         versionName = "1.2.3"
@@ -95,7 +95,10 @@ android {
         }
     }
     lint {
-        abortOnError = false
+        // Calls that don't exist on Android 6 must fail the build, not the phone.
+        checkOnly += "NewApi"
+        fatal += "NewApi"
+        abortOnError = true
         checkReleaseBuilds = true
     }
 }
@@ -138,7 +141,6 @@ dependencies {
 
     implementation(libs.coil.compose)
     implementation(libs.coil.okhttp)
-    implementation(libs.coil.gif)
     implementation(libs.okhttp)
     implementation(libs.serialization.json)
     implementation(libs.coroutines.android)

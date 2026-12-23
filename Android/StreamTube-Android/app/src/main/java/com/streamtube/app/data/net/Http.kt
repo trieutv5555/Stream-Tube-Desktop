@@ -1,5 +1,6 @@
 package com.streamtube.app.data.net
 
+import android.content.Context
 import okhttp3.Cache
 import okhttp3.Dns
 import okhttp3.OkHttpClient
@@ -56,8 +57,11 @@ object Http {
 
     @Volatile private var cacheDir: File? = null
 
-    fun init(cacheDir: File) {
-        this.cacheDir = cacheDir
+    @Volatile private var trust: LegacyTrust? = null
+
+    fun init(context: Context) {
+        cacheDir = context.cacheDir
+        trust = LegacyTrust.create(context)
     }
 
     /** Client for API calls (YouTube, SponsorBlock, DeArrow, RYD). */
@@ -68,6 +72,7 @@ object Http {
             .connectTimeout(15, TimeUnit.SECONDS)
             .readTimeout(30, TimeUnit.SECONDS)
             .retryOnConnectionFailure(true)
+            .apply { trust?.let { sslSocketFactory(it.socketFactory, it.manager) } }
             .apply { cacheDir?.let { cache(Cache(File(it, "http"), 32L * 1024 * 1024)) } }
             .build()
     }

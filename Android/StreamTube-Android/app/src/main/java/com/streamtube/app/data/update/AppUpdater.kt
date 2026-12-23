@@ -74,7 +74,7 @@ class AppUpdater(
         if (!settings.current.deleteApkAfterInstall) return
         scope.launch(Dispatchers.IO) {
             runCatching {
-                val dir = File(context.filesDir, "updates")
+                val dir = updatesDir()
                 if (dir.exists()) dir.deleteRecursively()
             }
         }
@@ -134,7 +134,9 @@ class AppUpdater(
             context.startActivity(permIntent)
             return false
         }
-        val uri = FileProvider.getUriForFile(context, "${BuildConfig.APPLICATION_ID}.files", file)
+        // Android 6's installer only opens file:// links; Android 7 and newer only allow content://.
+        val uri = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) FileProvider.getUriForFile(context, "${BuildConfig.APPLICATION_ID}.files", file)
+        else Uri.fromFile(file)
         val intent = Intent(Intent.ACTION_VIEW).apply {
             setDataAndType(uri, "application/vnd.android.package-archive")
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -143,9 +145,15 @@ class AppUpdater(
         return true
     }
 
+    /** The Android 6 installer is another app: it can only read an APK on shared storage. */
+    private fun updatesDir(): File {
+        val base = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) context.externalCacheDir else null
+        return File(base ?: context.filesDir, "updates")
+    }
+
     private fun fetchLatestAndroidRelease(): Result<AppRelease?> = runCatching {
         val req = Request.Builder()
-            .url("https://api.github.com/repos/$REPO/releases?per_page=15")
+            .url("https://api.github.com/repos/$REPO/releases?per_page=30")
             .header("Accept", "application/vnd.github+json")
             .header("User-Agent", Http.BROWSER_UA)
             .build()
@@ -159,14 +167,11 @@ class AppUpdater(
             val obj = item.jsonObject
             if (obj["draft"]?.jsonPrimitive?.booleanOrNull == true) continue
             val tag = obj["tag_name"]?.jsonPrimitive?.content ?: continue
+            if (!tag.startsWith(TAG_PREFIX)) continue
             val assets = obj["assets"] as? JsonArray ?: continue
             val parsed = pickApkAsset(tag, obj, assets) ?: continue
             if (!isNewer(parsed.version, BuildConfig.VERSION_NAME)) continue
-            // The same APK may also be attached to a desktop release: its own Android release has the right notes.
-            val cmp = if (best == null) 1 else compareVersions(parsed.version, best.version)
-            if (cmp > 0 || (cmp == 0 && best != null && parsed.tag.startsWith("android-") && !best.tag.startsWith("android-"))) {
-                best = parsed
-            }
+            if (best == null || compareVersions(parsed.version, best.version) > 0) best = parsed
         }
         best
     }
@@ -224,7 +229,7 @@ class AppUpdater(
     }
 
     private fun downloadVerifiedApk(release: AppRelease): Result<File> = runCatching {
-        val dir = File(context.filesDir, "updates").apply {
+        val dir = updatesDir().apply {
             if (exists()) deleteRecursively()
             mkdirs()
         }
@@ -272,8 +277,10 @@ class AppUpdater(
     }
 
     companion object {
-        private const val REPO = "Avaneesh-Inamdar/Stream-Tube-Desktop"
-        private val ALLOWED_REPOS = listOf(REPO, "StreamTubeProject/Stream-Tube-Desktop")
+        /** This build's own channel: releases tagged android6-v<version>, never the Android 8+ APKs. */
+        private const val REPO = "trieutv5555/Stream-Tube-Desktop"
+        private const val TAG_PREFIX = "android6-v"
+        private val ALLOWED_REPOS = listOf(REPO)
 
         internal fun extractApkVersion(fileName: String): String? {
             val stem = fileName.removeSuffix(".apk").removeSuffix(".APK")
