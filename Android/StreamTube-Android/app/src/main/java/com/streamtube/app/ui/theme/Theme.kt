@@ -149,7 +149,6 @@ fun isAppDark(settings: AppSettings): Boolean = when (settings.theme) {
 
 // The platform's scrims behind the 3-button navigation bar. `enableEdgeToEdge()`
 // picks them from the system theme; the app theme can differ.
-private val NavBarLightScrim = 0xe6FFFFFF.toInt()
 private val NavBarDarkScrim = 0x801B1B1B.toInt()
 
 @Composable
@@ -168,7 +167,8 @@ fun StreamTubeTheme(settings: AppSettings, content: @Composable () -> Unit) {
             // app theme instead, so a dark app on a light system doesn't get a light
             // navigation bar scrim behind its light icons (and the reverse). The
             // gesture navigation bar ignores this colour and stays transparent.
-            window.navigationBarColor = if (dark) NavBarDarkScrim else NavBarLightScrim
+            // Android 6 always draws light navigation buttons, so the bar stays dark.
+            window.navigationBarColor = NavBarDarkScrim
             val controller = WindowCompat.getInsetsController(window, view)
             controller.isAppearanceLightStatusBars = !dark
             controller.isAppearanceLightNavigationBars = !dark
