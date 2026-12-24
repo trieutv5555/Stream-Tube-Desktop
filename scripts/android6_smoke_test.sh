@@ -14,7 +14,7 @@ echo no | "$avd" create avd -n a6 -k "system-images;android-23;google_apis;x86_6
 trap 'adb emu kill || true' EXIT
 timeout 180 adb wait-for-device || { cat smoke/emulator.txt; echo "::error::The emulator did not start"; exit 1; }
 for _ in $(seq 150); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done
-sleep 15
+sleep 45
 ls -l "$apk"
 echo "Android $(adb shell getprop ro.build.version.release)"
 adb install -r "$apk" | tee smoke/install.txt
@@ -30,12 +30,16 @@ shot() {
   grep -oE '(text|content-desc)="[^"]+"' "smoke/$1.xml" | cut -d'"' -f2 | head -40 | paste -sd'|' - || true
   adb shell dumpsys media_session | grep -E "state=PlaybackState|description=" | head -4 || true
 }
+# The lines that explain a crash of the app or of Android itself.
+why() {
+  grep -nE "FATAL|Fatal signal|WATCHDOG|Watchdog|SystemServer|Abort message|backtrace|#[0-9]+ pc|$pkg|AndroidRuntime|has died|Exit zygote|Shutting down VM" smoke/logcat.txt | grep -vE "RuntimeInit uid 0|CheckJNI|Calling main" | cut -c1-300 | head -90
+}
 check() {
   adb logcat -d -v time > smoke/logcat.txt
   if grep -A40 "FATAL EXCEPTION" smoke/logcat.txt | grep -q "$pkg"; then
     grep -A60 "FATAL EXCEPTION" smoke/logcat.txt; echo "::error::The app crashed ($1)"; exit 1
   fi
-  adb shell ps | grep -q "$pkg" || { tail -80 smoke/logcat.txt; echo "::error::The app is not running ($1)"; exit 1; }
+  adb shell ps | grep -q "$pkg" || { why; echo "::error::The app is not running ($1)"; exit 1; }
 }
 adb shell input keyevent 82
 adb shell am start -W -n "$pkg/com.streamtube.app.MainActivity"
