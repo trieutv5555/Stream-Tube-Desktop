@@ -11,6 +11,7 @@ trap 'adb emu kill || true' EXIT
 timeout 300 adb wait-for-device
 for _ in $(seq 150); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done
 sleep 15
+ls -l "$apk"
 echo "Android $(adb shell getprop ro.build.version.release)"
 adb install -r "$apk" | tee smoke/install.txt
 grep -q Success smoke/install.txt
