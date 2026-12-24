@@ -8,7 +8,7 @@ import coil3.disk.DiskCache
 import coil3.disk.directory
 import coil3.memory.MemoryCache
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
-import coil3.request.crossfade
+import coil3.request.allowRgb565
 import com.streamtube.app.data.net.Http
 import com.streamtube.app.data.net.NewPipeDownloader
 import org.schabi.newpipe.extractor.NewPipe
@@ -28,8 +28,9 @@ class StreamTubeApp : Application(), SingletonImageLoader.Factory {
         .components {
             add(OkHttpNetworkFetcherFactory(callFactory = { Http.client }))
         }
-        .memoryCache { MemoryCache.Builder().maxSizePercent(context, 0.2).build() }
-        .diskCache { DiskCache.Builder().directory(cacheDir.resolve("images")).maxSizeBytes(200L * 1024 * 1024).build() }
-        .crossfade(180)
+        .memoryCache { MemoryCache.Builder().maxSizePercent(context, 0.1).build() }
+        .diskCache { DiskCache.Builder().directory(cacheDir.resolve("images")).maxSizeBytes(100L * 1024 * 1024).build() }
+        // Half the memory of a normal picture; thumbnails have no transparency.
+        .allowRgb565(true)
         .build()
 }

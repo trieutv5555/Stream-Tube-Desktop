@@ -118,6 +118,9 @@ class PlayerManager(
         .setLoadControl(
             DefaultLoadControl.Builder()
                 .setBufferDurationsMs(15_000, 50_000, 1_000, 2_000)
+                // The default allows over 100 MB; this keeps a long buffer at 480p and a shorter one above.
+                .setTargetBufferBytes(16 * 1024 * 1024)
+                .setPrioritizeTimeOverSizeThresholds(false)
                 .build()
         )
         .setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(), true)

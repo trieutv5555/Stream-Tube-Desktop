@@ -2,7 +2,7 @@
 # Installs the APK on an Android 6.0 emulator, opens the main screens and a video, and fails on a crash.
 set -euo pipefail
 apk="$1"
-pkg=com.streamtube.app.android6
+pkg=com.streamtube.app.android6lite
 mkdir -p smoke
 # avdmanager and the emulator look in different places by default on GitHub's runners.
 export ANDROID_AVD_HOME="$HOME/.android/avd"
@@ -52,6 +52,18 @@ adb shell dumpsys notification > smoke/notification.txt
 adb shell am start -W -n "$pkg/com.streamtube.app.MainActivity"
 sleep 5; shot 4-back; check resume
 adb shell input keyevent 4; sleep 3; shot 5-mini; check mini
+# A car screen: 1280x720, landscape, 2 GB of memory.
+adb shell wm size 1280x720; adb shell wm density 160; sleep 8
+adb shell am force-stop "$pkg"
+adb shell am start -W -n "$pkg/com.streamtube.app.MainActivity" | grep TotalTime
+sleep 25; shot 6-car-home; check car-home
+adb shell am start -W -a android.intent.action.VIEW -d "https://www.youtube.com/watch?v=jNQXAC9IVRw" "$pkg" > /dev/null
+sleep 15; shot 7-car-video; check car-video
+adb shell dumpsys meminfo "$pkg" | grep -E "TOTAL|Native Heap|Dalvik Heap" | head -4 || true
+# Small copies in the log, for when the artifact can't be downloaded.
+for n in 1-home 2-video 6-car-home 7-car-video; do
+  echo "IMG $n $(convert "smoke/$n.png" -resize 640x640 -quality 45 jpg:- | base64 -w0)"
+done
 echo "--- app warnings"
 grep -iE "NoClassDefFound|NoSuchMethod|SSLHandshake|CertPath|LegacyTrust|ExoPlaybackException|PlaybackException|VerifyError|UnknownHost" smoke/logcat.txt | sort | uniq -c | sort -rn | cut -c1-260 | head -40 || true
 echo "No crash on Android 6.0"

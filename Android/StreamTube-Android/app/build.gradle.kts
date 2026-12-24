@@ -19,7 +19,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.streamtube.app.android6"
+        applicationId = "com.streamtube.app.android6lite"
         minSdk = 23
         targetSdk = 36
         versionCode = 7

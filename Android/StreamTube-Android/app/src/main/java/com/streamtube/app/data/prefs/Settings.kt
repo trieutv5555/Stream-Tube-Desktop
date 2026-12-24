@@ -71,7 +71,7 @@ data class AppSettings(
     val contentLanguage: String = "",
     // Feed & layout
     val homeFeed: String = "foryou",
-    val hideShorts: Boolean = false,
+    val hideShorts: Boolean = true,
     val hideLive: Boolean = false,
     val hideUpcoming: Boolean = false,
     val hideWatched: Boolean = false,
@@ -79,7 +79,7 @@ data class AppSettings(
     val hideViewCounts: Boolean = false,
     val hideSubscriberCounts: Boolean = false,
     val hideExplore: Boolean = false,
-    val hideShortsNavButton: Boolean = false,
+    val hideShortsNavButton: Boolean = true,
     val hideRelated: Boolean = false,
     val hideDescription: Boolean = false,
     val hideChapters: Boolean = false,
@@ -89,7 +89,7 @@ data class AppSettings(
     /** Videos marked "Not interested": kept out of every feed. */
     val notInterested: Set<String> = emptySet(),
     // Player
-    val qualityWifi: Int = 720,
+    val qualityWifi: Int = 480,
     val qualityMobile: Int = 480,
     val rememberQuality: Boolean = false,
     val lastQuality: Int = 0,
@@ -123,7 +123,7 @@ data class AppSettings(
     // Shorts
     val shortsAutoAdvance: Boolean = false,
     val shortsFullscreen: Boolean = false,
-    val shortsInRegularPlayer: Boolean = false,
+    val shortsInRegularPlayer: Boolean = true,
     // SponsorBlock
     val sbEnabled: Boolean = true,
     val sbActions: Map<String, SegmentAction> = SbCategory.entries.associate { it.key to it.default },

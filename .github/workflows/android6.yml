@@ -1,9 +1,9 @@
 name: Android 6
 
-# The android-6 branch only: builds the signed APK, then starts it on an Android 6.0 emulator (API 23).
+# The android-6-lite branch only: builds the signed APK, then starts it on an Android 6.0 emulator (API 23).
 on:
   push:
-    branches: ["android-6"]
+    branches: ["android-6-lite"]
     paths: ["Android/**", ".github/workflows/android6.yml", ".github/workflows/android.yml"]
   workflow_dispatch:
 

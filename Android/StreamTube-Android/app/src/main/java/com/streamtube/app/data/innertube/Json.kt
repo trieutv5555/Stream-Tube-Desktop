@@ -86,13 +86,13 @@ internal object J {
 
     private fun thumbs(v: JsonElement?): List<JsonElement> = arr(v["thumbnails"] ?: v["sources"])
 
-    /** The smallest thumbnail that still fills a phone-wide card, else the largest. */
+    /** The smallest thumbnail that is sharp enough for a card on a 720p screen, else the largest. */
     fun bestThumb(v: JsonElement?): String? {
         val list = thumbs(v)
         if (list.isEmpty()) return null
         fun w(t: JsonElement) = long(t["width"]) ?: 0
         fun h(t: JsonElement) = long(t["height"]) ?: 0
-        val best = list.filter { w(it) >= 600 || h(it) >= 700 }.minByOrNull { w(it) * maxOf(h(it), 1) }
+        val best = list.filter { w(it) >= 336 || h(it) >= 480 }.minByOrNull { w(it) * maxOf(h(it), 1) }
             ?: list.maxByOrNull { w(it) }
         return str(best["url"])?.let(::fixUrl)?.let(::limitAvatar)
     }

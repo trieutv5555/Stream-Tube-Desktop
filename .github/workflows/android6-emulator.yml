@@ -3,7 +3,7 @@ name: Android 6 emulator
 # Runs a changed smoke test against the newest APK already built, without building again.
 on:
   push:
-    branches: ["android-6"]
+    branches: ["android-6-lite"]
     paths: ["scripts/android6_smoke_test.sh"]
 
 permissions:
@@ -20,7 +20,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          run_id="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=streamtube-android&per_page=50" -q '[.artifacts[]|select(.workflow_run.head_branch=="android-6" and (.expired|not))][0].workflow_run.id')"
+          run_id="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=streamtube-android&per_page=50" -q '[.artifacts[]|select(.workflow_run.head_branch=="android-6-lite" and (.expired|not))][0].workflow_run.id')"
           gh run download "$run_id" -R "$GITHUB_REPOSITORY" -n streamtube-android -D dist
       - uses: android-actions/setup-android@v4
         with:

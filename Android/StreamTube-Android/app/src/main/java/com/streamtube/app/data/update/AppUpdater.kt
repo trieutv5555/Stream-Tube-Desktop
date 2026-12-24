@@ -277,9 +277,9 @@ class AppUpdater(
     }
 
     companion object {
-        /** This build's own channel: releases tagged android6-v<version>, never the Android 8+ APKs. */
+        /** This build's own channel: releases tagged android6-lite-v<version>, never the Android 8+ APKs. */
         private const val REPO = "trieutv5555/Stream-Tube-Desktop"
-        private const val TAG_PREFIX = "android6-v"
+        private const val TAG_PREFIX = "android6-lite-v"
         private val ALLOWED_REPOS = listOf(REPO)
 
         internal fun extractApkVersion(fileName: String): String? {

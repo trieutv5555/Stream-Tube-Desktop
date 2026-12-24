@@ -10,6 +10,10 @@ import android.view.OrientationEventListener
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.MotionDurationScale
+import androidx.compose.ui.platform.compositionContext
+import androidx.compose.ui.platform.createLifecycleAwareWindowRecomposer
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -24,6 +28,10 @@ import com.streamtube.app.ui.RotationExit
 import com.streamtube.app.ui.StreamTubeRoot
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
+
+private object NoMotion : MotionDurationScale {
+    override val scaleFactor = 0f
+}
 
 class MainActivity : ComponentActivity(), ActivityHooks {
     private val container get() = (application as StreamTubeApp).container
@@ -47,10 +55,14 @@ class MainActivity : ComponentActivity(), ActivityHooks {
     override val exitFullscreen get() = exitFullscreenFlow
     private var fullscreen = false
 
+    @OptIn(ExperimentalComposeUiApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) handleIntent(intent)
+        // No animations anywhere: transitions, placeholders and the player's moves jump to their end.
+        // Scrolling keeps its fling, and loading spinners (Spinner.kt) keep turning.
+        window.decorView.compositionContext = window.decorView.createLifecycleAwareWindowRecomposer(NoMotion, lifecycle)
         setContent {
             StreamTubeRoot(container, this, links, openPlayer, openDownloads)
         }

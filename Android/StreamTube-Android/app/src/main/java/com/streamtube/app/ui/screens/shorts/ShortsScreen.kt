@@ -47,7 +47,7 @@ import androidx.compose.material.icons.filled.ThumbDown
 import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.VideocamOff
-import androidx.compose.material3.CircularProgressIndicator
+import com.streamtube.app.ui.components.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -591,7 +591,7 @@ private fun ShortsDescription(c: AppContainer, video: VideoItem, onDismiss: () -
     val d = details
     if (d == null) {
         com.streamtube.app.ui.screens.watch.PanelScaffold(stringResource(R.string.app_common_description), onClose = onDismiss) {
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { androidx.compose.material3.CircularProgressIndicator() }
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         }
     } else {
         com.streamtube.app.ui.screens.watch.DescriptionPanel(
