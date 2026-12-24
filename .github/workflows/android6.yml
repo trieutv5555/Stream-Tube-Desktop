@@ -1,6 +1,6 @@
 name: Android 6
 
-# The android-6 branch only: builds the signed APK, then starts it on an Android 6.0 emulator.
+# The android-6 branch only: builds the signed APK, then starts it on an Android 6.0 emulator (API 23).
 on:
   push:
     branches: ["android-6"]
