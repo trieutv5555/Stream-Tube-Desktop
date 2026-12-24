@@ -4,11 +4,15 @@ set -euo pipefail
 apk="$1"
 pkg=com.streamtube.app.android6
 mkdir -p smoke
+# avdmanager and the emulator look in different places by default on GitHub's runners.
+export ANDROID_AVD_HOME="$HOME/.android/avd"
+mkdir -p "$ANDROID_AVD_HOME"
+export PATH="$ANDROID_HOME/platform-tools:$PATH"
 avd="$(find "$ANDROID_HOME/cmdline-tools" -name avdmanager | sort -V | tail -n1)"
 echo no | "$avd" create avd -n a6 -k "system-images;android-23;google_apis;x86_64" --device "Nexus 5" --force
 "$ANDROID_HOME/emulator/emulator" -avd a6 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 2048 > smoke/emulator.txt 2>&1 &
 trap 'adb emu kill || true' EXIT
-timeout 300 adb wait-for-device
+timeout 180 adb wait-for-device || { cat smoke/emulator.txt; echo "::error::The emulator did not start"; exit 1; }
 for _ in $(seq 150); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done
 sleep 15
 ls -l "$apk"

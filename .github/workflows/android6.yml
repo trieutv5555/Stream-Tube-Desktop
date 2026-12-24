@@ -4,7 +4,7 @@ name: Android 6
 on:
   push:
     branches: ["android-6"]
-    paths: ["Android/**", ".github/workflows/android6.yml", ".github/workflows/android.yml", "scripts/android6_smoke_test.sh"]
+    paths: ["Android/**", ".github/workflows/android6.yml", ".github/workflows/android.yml"]
   workflow_dispatch:
 
 permissions:
