@@ -17,7 +17,15 @@ adb install -r "$apk" | tee smoke/install.txt
 grep -q Success smoke/install.txt
 adb logcat -c || true
 
-shot() { adb shell screencap -p /sdcard/s.png && adb pull /sdcard/s.png "smoke/$1.png" > /dev/null; }
+# Saves a screenshot and prints the words on screen and the playback state to the log.
+shot() {
+  adb shell screencap -p /sdcard/s.png && adb pull /sdcard/s.png "smoke/$1.png" > /dev/null
+  echo "--- $1"
+  adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1 || true
+  adb pull /sdcard/ui.xml "smoke/$1.xml" > /dev/null 2>&1 || true
+  grep -oE '(text|content-desc)="[^"]+"' "smoke/$1.xml" | cut -d'"' -f2 | head -40 | paste -sd'|' - || true
+  adb shell dumpsys media_session | grep -E "state=PlaybackState|description=" | head -4 || true
+}
 check() {
   adb logcat -d -v time > smoke/logcat.txt
   if grep -A40 "FATAL EXCEPTION" smoke/logcat.txt | grep -q "$pkg"; then
@@ -36,4 +44,6 @@ adb shell dumpsys notification > smoke/notification.txt
 adb shell am start -W -n "$pkg/com.streamtube.app.MainActivity"
 sleep 5; shot 4-back; check resume
 adb shell input keyevent 4; sleep 3; shot 5-mini; check mini
+echo "--- app warnings"
+grep -iE "NoClassDefFound|NoSuchMethod|SSLHandshake|CertPath|LegacyTrust|ExoPlaybackException|PlaybackException|VerifyError|UnknownHost" smoke/logcat.txt | sort | uniq -c | sort -rn | cut -c1-260 | head -40 || true
 echo "No crash on Android 6.0"
