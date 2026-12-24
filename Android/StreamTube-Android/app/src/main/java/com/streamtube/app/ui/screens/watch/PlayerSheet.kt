@@ -208,13 +208,14 @@ fun PlayerSheet(
         val p = sheet.progress.value
         val fullW = maxWidth
         val fullH = maxHeight
-        val wide = !fs && fullW > 700.dp
+        // Any landscape window, too: a car screen can be under 700 dp wide, with no room for details below the video.
+        val wide = !fs && (fullW > 700.dp || fullW > fullH)
         val videoWExpanded = if (fs) fullW else if (wide) fullW * 0.62f else fullW
         val aspect = state.aspectRatio.coerceIn(0.5f, 2.5f)
         val videoHExpanded = when {
             fs -> fullH
             wide -> (videoWExpanded / 16f * 9f).coerceAtMost(fullH * 0.62f)
-            else -> (videoWExpanded / aspect).coerceIn(videoWExpanded * 9f / 16f, fullH * 0.6f)
+            else -> (videoWExpanded / aspect).coerceIn((videoWExpanded * 9f / 16f).coerceAtMost(fullH * 0.6f), fullH * 0.6f)
         }
         // "youtube": the floating window of YouTube's app; else the classic bar docked above the tabs.
         val floating = settings.miniPlayerStyle == "youtube"

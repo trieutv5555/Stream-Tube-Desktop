@@ -11,7 +11,13 @@ export PATH="$ANDROID_HOME/platform-tools:$PATH"
 avd="$(find "$ANDROID_HOME/cmdline-tools" -name avdmanager | sort -V | tail -n1)"
 echo no | "$avd" create avd -n a6 -k "system-images;android-23;google_apis;x86_64" --device "Nexus 5" --force
 "$ANDROID_HOME/emulator/emulator" -avd a6 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 2048 > smoke/emulator.txt 2>&1 &
-trap 'adb emu kill || true' EXIT
+# Small copies of the screenshots go in the log, for when the artifact can't be downloaded.
+finish() {
+  adb emu kill || true
+  command -v convert > /dev/null || sudo apt-get install -y -qq imagemagick > /dev/null 2>&1 || true
+  for f in smoke/*.png; do echo "IMG $(basename "$f" .png) $(convert "$f" -resize 640x640 -quality 45 jpg:- | base64 -w0)"; done || true
+}
+trap finish EXIT
 timeout 180 adb wait-for-device || { cat smoke/emulator.txt; echo "::error::The emulator did not start"; exit 1; }
 for _ in $(seq 150); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done
 sleep 45
@@ -52,18 +58,18 @@ adb shell dumpsys notification > smoke/notification.txt
 adb shell am start -W -n "$pkg/com.streamtube.app.MainActivity"
 sleep 5; shot 4-back; check resume
 adb shell input keyevent 4; sleep 3; shot 5-mini; check mini
-# A car screen: 1280x720, landscape, 2 GB of memory.
-adb shell wm size 1280x720; adb shell wm density 160; sleep 8
-adb shell am force-stop "$pkg"
-adb shell am start -W -n "$pkg/com.streamtube.app.MainActivity" | grep TotalTime
-sleep 25; shot 6-car-home; check car-home
-adb shell am start -W -a android.intent.action.VIEW -d "https://www.youtube.com/watch?v=jNQXAC9IVRw" "$pkg" > /dev/null
-sleep 15; shot 7-car-video; check car-video
+# Car screens, landscape: 1280x720, then 1024x600 with large text (683x400 dp).
+car() {
+  adb shell wm size "$2"; adb shell wm density "$3"; sleep 8; check "$1-resize"
+  adb shell am force-stop "$pkg"
+  adb shell am start -W -n "$pkg/com.streamtube.app.MainActivity" | grep TotalTime
+  sleep 25; shot "$1-home"; check "$1-home"
+  adb shell am start -W -a android.intent.action.VIEW -d "https://www.youtube.com/watch?v=jNQXAC9IVRw" "$pkg" > /dev/null
+  sleep 15; shot "$1-video"; check "$1-video"
+}
+car 6-car720 1280x720 160
+car 7-car600 1024x600 240
 adb shell dumpsys meminfo "$pkg" | grep -E "TOTAL|Native Heap|Dalvik Heap" | head -4 || true
-# Small copies in the log, for when the artifact can't be downloaded.
-for n in 1-home 2-video 6-car-home 7-car-video; do
-  echo "IMG $n $(convert "smoke/$n.png" -resize 640x640 -quality 45 jpg:- | base64 -w0)"
-done
 echo "--- app warnings"
 grep -iE "NoClassDefFound|NoSuchMethod|SSLHandshake|CertPath|LegacyTrust|ExoPlaybackException|PlaybackException|VerifyError|UnknownHost" smoke/logcat.txt | sort | uniq -c | sort -rn | cut -c1-260 | head -40 || true
 echo "No crash on Android 6.0"
