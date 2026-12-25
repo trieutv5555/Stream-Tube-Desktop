@@ -1,0 +1,54 @@
+name: Android 6 Lite release
+
+# Pushing a tag android6-lite-v<version> publishes the signed APK that the "Android 6" workflow
+# already built and tested. Never marked "Latest": that label stays with the main Android app.
+on:
+  push:
+    tags: ["android6-lite-v*"]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Get the tested APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#android6-lite-v}"
+          read -r run_id sha < <(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/android6.yml/runs?branch=android-6-lite&status=success&per_page=1" -q '.workflow_runs[0]|"\(.id) \(.head_sha)"')
+          echo "Run $run_id built $sha"
+          # The app's code must be the same in the tested build and in the tag.
+          git diff --quiet "$sha" HEAD -- Android || { echo "::error::The app changed after the last tested build"; exit 1; }
+          gh run download "$run_id" -R "$GITHUB_REPOSITORY" -n streamtube-android -D dist
+          test -f "dist/StreamTube-Android6-Lite-${version}.apk"
+          cd dist && sha256sum "StreamTube-Android6-Lite-${version}.apk" | tee SHA256SUMS.txt
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#android6-lite-v}"
+          cat > notes.md <<'N'
+          **Bản thử nghiệm** cho máy Android 6 trở lên có cấu hình yếu và màn hình ô tô.
+
+          - Video vẽ bằng SurfaceView, bộ đệm tối đa 16 MB, mặc định 480p và H.264.
+          - Ảnh thu nhỏ nhẹ hơn, tắt hiệu ứng chuyển động, ẩn sẵn Shorts.
+          - Không có bình luận, chat trực tiếp, cửa sổ nổi (PiP), AV1, 1440p và 4K.
+          - Sửa lỗi văng ở trang xem video trên màn hình ngang và thấp.
+
+          Đã cài và mở được trên máy ảo Android 6.0. Chưa kiểm tra phát video, tải video và đăng nhập trên máy thật.
+
+          Cài song song được với bản Stream Tube chính.
+          N
+          gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --verify-tag --latest=false \
+            --title "Stream Tube Lite ${version} (Android 6)" --notes-file notes.md \
+            "dist/StreamTube-Android6-Lite-${version}.apk" dist/SHA256SUMS.txt
